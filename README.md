@@ -1,55 +1,43 @@
-# Innovation Repository Template
+# Astro Starter Kit: Minimal
 
-This repository serves as a template for creating new repositories within the New Jersey State
-Office of Innovation. It provides a standardized structure and guidelines to follow when developing
-software or documents.
+```sh
+pnpm create astro@latest -- --template minimal
+```
 
-To get started with this repository, have an Innovation GitHub admin clone this template repository
-for you. We'll need the following information from you:
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-- the intended name for the GitHub repository
-- the visibility of the repository (public, private, internal)
-- the permissions for the repository, either:
-  - explicit permissions for the new repository
-  - another repository from which we can mirror the permissions
+## 🚀 Project Structure
 
-## Table of Contents
+Inside of your Astro project, you'll see the following folders and files:
 
-1. [Using](#using)
-2. [Contributing](#contributing)
-3. [License](#license)
-4. [Acknowledgements](#acknowledgements)
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
 
-## Using
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
 
-Once this template is mirrored to the new repository, you'll need to perform the following steps:
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
 
-- Delete this `README.md` file, then rename the `README.template.md` file to take its place.
-- Pin the major versions of the packages in `package.json`.
-  - `npm`: `npm update --save`
-  - `yarn` doesn't do this. Reinstall each of the packages.
-  - `pnpm`: `pnpm up -L`
-- Modify the `package.json` file to set the appropriate version and repository information.
-- Update the supported versions in `SECURITY.md`.
+Any static assets, like images, can be placed in the `public/` directory.
 
-## Contributing
+## 🧞 Commands
 
-Contributions are welcome!
+All commands are run from the root of the project, from a terminal:
 
-1. Clone the repository (`gh repo clone newjersey/innovation-repo-template`)
-2. Create your feature branch (`git checkout -b your_gh_username/NewConfig`)
-3. Commit your changes (`git commit -S -m 'Change some config'`)
-4. Push to the Branch (`git push origin your_gh_username/NewConfig`)
-5. Open a pull request
-6. Post to `#engineering-all` for feedback
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `pnpm install`             | Installs dependencies                            |
+| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
+| `pnpm build`           | Build your production site to `./dist/`          |
+| `pnpm preview`         | Preview your build locally, before deploying     |
+| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `pnpm astro -- --help` | Get help using the Astro CLI                     |
 
-## Acknowledgements
+## 👀 Want to learn more?
 
-Credit goes to [Sanni](https://github.com/sannidhishukla) for kicking off the conversation that led
-to this template repository.
-
-## Disclaimer
-
-This project utilizes certain tools and technologies for development purposes. The inclusion of
-these tools does not imply endorsement or recommendation. Users are encouraged to evaluate the
-suitability of these tools for their own use.
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
