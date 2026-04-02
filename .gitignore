@@ -209,3 +209,6 @@ dist/
 # generated types
 .astro/
 
+## IDE Specific
+.idea
+
