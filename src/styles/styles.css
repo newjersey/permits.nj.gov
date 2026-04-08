@@ -1,0 +1,25 @@
+.flex-grow {
+  flex-grow: 1;
+}
+.width-full {
+  width: 100%;
+  max-width: none;
+}
+
+.margin-bottom-2 {
+  margin-bottom: 1rem;
+}
+
+.margin-bottom-0 {
+  margin-bottom: 0;
+}
+
+.promotion-description-section {
+  max-width: 70%;
+  padding: 4rem 2rem 2rem 2rem;
+  margin: auto auto 0;
+}
+
+#hero-image-background {
+  background-image: url("../assets/construction_phone.png");
+}
