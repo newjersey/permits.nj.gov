@@ -1,0 +1,75 @@
+{
+  "hero": {
+    "hero_cta_title": "Check Eligibility and Apply",
+    "hero_cta_body_text": "New Jersey is piloting a tool that helps developers track their permits. We're selecting 10 projects in [timeframe] to help us [do TKTK]."
+  },
+  "program_description": {
+    "description_header": "About this Pilot Program",
+    "description_text": "Construction projects in New Jersey often require permits from the Department of Environmental Protection (DEP), Department of Transportation (DOT) and the Department of Community Affairs (DCA). Each agency has its own permitting system. This pilot brings those agencies together to coordinate permits for construction projects.",
+    "description_text_2": "During the [spring 2026] pilot, the [Cross-Agency Permitting Team] will bring DEP, DOT, and DCA together to support 10 development projects. Selected projects will meet with [the name of the person/team] to learn which permits they need. After that, the [name of the person/team] will help applicants submit each permit and track its progress.",
+    "description_text_3": "This pilot builds on Governor Mikie Sherril's commitment to make state government work better for businesses and business owners."
+  },
+  "banner": {
+    "dropdown_title": "Submit Your Project"
+  },
+  "who_can_apply_section": {
+    "title": "Who Can Apply",
+    "description": "The pilot includes 10 large construction projects that require permits from multiple state agencies. To be eligible for this pilot, a project must:",
+    "bullet_point_1": "[Do what type of work] in [industry 1], [industry 2], [industry 3]",
+    "bullet_point_2": "Require permits from DEP, DOT, or DCA",
+    "bullet_point_3": "Include housing, commercial real estate, or energy projects",
+    "bullet_point_4": "[Selection criteria: demonstrate impact through affordable housing units, job creation, or energy generation capacity",
+    "submission_suggestion": "If you think you're eligible, put together [X documents] and submit your application"
+  },
+  "how_to_apply_section": {
+    "title": "How to Apply",
+    "description": "The [name] is selecting 10 projects for the first pilot phase. Here's how to apply.",
+    "cta_button": "Submit Your Project",
+    "step_1": {
+      "title": "Step 1: Submit Your Project",
+      "description": "Tell us [list exactly what they'll need to tell us] for your project."
+    },
+    "step_2": {
+      "title": "Step 2: Get Selected",
+      "description": "[Who will review their project] will review your project and [do exactly what]."
+    },
+    "step_3": {
+      "title": "Step 3: Work with a NJ coordinator",
+      "description": "If selected, we'll help you understand which permits you need for your project and help you apply."
+    },
+    "step_4": {
+      "title": "Step 4: See your dashboard",
+      "description": "Your coordinator will help you apply for permits. They will track your applications and help you get approved so you can start building."
+    },
+    "step_5": {
+      "title": "Step 5: Apply for permits",
+      "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat"
+    },
+    "step_6": {
+      "title": "Step 6: Track your permits",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do euismod tempor incididunt ut labore et dolore magna aliqua"
+    }
+  },
+  "looking_ahead_section": {
+    "title": "Looking Ahead",
+    "cta_button_text": "Express Your Interest",
+    "description": "This pilot will inform how New Jersey scales this tracking system to serve additional projects statewide. In future phases, the [permit system name] will help applicants identify required permits and check permit status. Through this tool, applicants will:",
+    "item_1": "Learn what permits you need for your project",
+    "item_2": "View the status of permits across DEP, DOT, and DCA in one place",
+    "item_3": "Get coordinated reviews through [a specific thing]",
+    "post_description": "The [name of the agency/project] is building this tool in phases. If your project requires multiple state construction permits, we want to hear from you to help us plan future phases of the program."
+  },
+  "bottom_callout": {
+    "header": "Ready to Get Started?",
+    "description": "Apply to join our [timeframe] pilot program. If selected, we'll assign you a coordinator to help you apply for permits and get approved faster.",
+    "cta_button_text": "Submit Your Application"
+  },
+  "footer_bar": {
+    "nav_links": {
+      "documentation": "Documentation",
+      "features": "Features",
+      "getting_started": "Getting Started",
+      "about_us": "About Us"
+    }
+  }
+}
