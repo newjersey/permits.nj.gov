@@ -13,12 +13,13 @@ import * as Config from "../content/config.json"
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MQW66RVY5X"></script>
 <script>
-  const dataLayer = window.dataLayer || [];
-  function gtag(...args: any[]){dataLayer.push(args);}
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
   gtag('config', 'G-MQW66RVY5X');
 </script>
+
 
 <body>
 <section class="nj-banner" aria-label="Official government website">
