@@ -16,7 +16,7 @@
 }
 
 #hero-image-background {
-  background-image: url("../../public/construction_phone.png");
+  background-image: url("../construction_phone.png");
 }
 
 #nj-logo-img {
@@ -36,11 +36,11 @@
 
 #hero-callout {
   max-width: 60%;
-  background-color: #313285;
+  background-color: rgb(31 32 85);
 }
 
 .secondary_section {
-  background-color: #dfe1e2;
+  background-color: rgb(238 238 254);
 }
 
 .font-size-large {
@@ -67,8 +67,12 @@
 }
 
 .graphic_grid_section {
-  background-color: #313285;
+  background-color: rgb(31 32 85);
   color: white;
+
+  svg {
+    margin-bottom: 1rem;
+  }
 
   .graphic_grid_header {
     margin-left: auto;
@@ -77,7 +81,7 @@
     padding: 1rem;
   }
   .grid-media-container {
-    background-color: #272871;
+    background-color: rgb(27 28 71);
     padding: 2rem;
     margin-right: 1rem;
     margin-bottom: 1rem;
@@ -99,4 +103,12 @@
 
 .text-accent-light-blue {
   color: rgb(162 175 232);
+}
+
+.text-header-governor {
+  color: rgb(31 32 85);
+}
+
+.cta-button-primary {
+  background-color: rgb(69 90 246);
 }
