@@ -47,7 +47,7 @@
 }
 
 .end_footer_section {
-  background-color: #262728;
+  background-color: rgb(26 27 28);
   color: white;
 
   a {
@@ -112,4 +112,9 @@
   margin-right: auto;
   padding-left: 2rem;
   padding-right: 2rem;
+}
+
+.nj-header-bar {
+  height: auto;
+  min-height: auto;
 }
