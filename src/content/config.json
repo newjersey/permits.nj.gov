@@ -72,11 +72,15 @@
     "answer_selection_1": "The State will review all applicants and make sure projects meet the eligibility requirements. Projects will then be selected using a numbered lottery. The State will randomly pick 4 housing projects, 3 commercial projects, and 3 energy projects. At least 2 projects will be from South Jersey (Atlantic, Burlington, Camden, Cape May, Cumberland, Gloucester, and Salem counties). You can submit more than 1 project, but only 1 of your projects can be chosen for the pilot.",
     "answer_selection_2": "If there are not enough eligible applications in a specific category or region, the State may fill the remaining spots from other categories or regions.",
     "question_eligibility": "What are the eligibility criteria for participating in the pilot?",
-    "answer_eligibility": "To be eligible, applicants must be up to date on State taxes and comply with employment laws. Review the Who Can Apply section above for the complete list of requirements.",
+    "answer_eligibility_1": "To be eligible, applicants must be up to date on State taxes and comply with employment laws. Review the",
+    "answer_eligibility_2": " section above for the complete list of requirements.",
     "question_other_states": "What if I require permits from other State agencies or local governments?",
     "answer_other_states": "You can still apply for the pilot. However, permits from agencies or local governments outside of DEP, DOT, or DCA may not appear in the pilot dashboard.",
     "question_not_selected": "What happens if I am not selected for the pilot, or don’t have an eligible project?",
-    "answer_not_selected": "The Governor's Office will stay in touch with you and may reach out for feedback. We will follow up with more details after the selection process. If you are not eligible for the pilot, please still contact us at permits@nj.gov. We welcome your input on how to improve the State permitting process."
+    "answer_not_selected_1": "The Governor's Office will stay in touch with you and may reach out for feedback. We will follow up with more details after the selection process. If you are not eligible for the pilot, please still ",
+    "answer_not_selected_2": "We welcome your input on how to improve the State permitting process.",
+    "who_can_apply_anchor_text": "Who Can Apply",
+    "contact_us_text": "contact us at permits@nj.gov."
   },
   "stay_informed_section": {
     "title": "Stay Informed About Future Phases",
@@ -114,5 +118,9 @@
     "visit_text": "Visit NJ.gov",
     "visit_link": "https://nj.gov/",
     "more_info_text": "Looking for New Jersey government information and services?"
+  },
+  "page": {
+    "title": "New Jersey Permitting Dashboard | Apply for the Pilot",
+    "description": "The New Jersey Permitting Dashboard helps developers, businesses, and nonprofits track permits across State agencies. Apply for the 2026 pilot by May 21."
   }
 }

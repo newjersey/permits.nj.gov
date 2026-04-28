@@ -20,6 +20,11 @@ import * as Config from "../content/config.json"
   gtag('config', 'G-MQW66RVY5X');
 </script>
 
+<head>
+  <title>{Config.page.title}</title>
+  <meta name="description" content={Config.page.description} />
+</head>
+
 
 <body>
 <section class="nj-banner" aria-label="Official government website">
@@ -82,7 +87,7 @@ import * as Config from "../content/config.json"
         <p class="width-full usa-prose">{Config.program_description.description_text_3}</p>
       </div>
     </section>
-    <section class="secondary_section">
+    <section id="who_can_apply_section" class="secondary_section">
       <div class="grid-row grid-container usa-section padding-top-8 padding-bottom-2 margin-x-auto bullet-point-container">
         <div class="width-full margin-bottom-2">
           <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0">{Config.who_can_apply_section.title}</h2>
@@ -275,7 +280,7 @@ import * as Config from "../content/config.json"
         </div>
         <div class="margin-y-1">
           <p class="usa-prose width-full text-bold">{Config.faq_section.question_eligibility}</p>
-          <p class="usa-prose width-full">{Config.faq_section.answer_eligibility}</p>
+          <p class="usa-prose width-full">{Config.faq_section.answer_eligibility_1} <a href="#who_can_apply_section">{Config.faq_section.who_can_apply_anchor_text}</a> {Config.faq_section.answer_eligibility_2}</p>
         </div>
         <div class="margin-y-1">
           <p class="usa-prose width-full text-bold">{Config.faq_section.question_other_states}</p>
@@ -283,7 +288,7 @@ import * as Config from "../content/config.json"
         </div>
         <div class="margin-y-1">
           <p class="usa-prose width-full text-bold">{Config.faq_section.question_not_selected}</p>
-          <p class="usa-prose width-full">{Config.faq_section.answer_not_selected}</p>
+          <p class="usa-prose width-full">{Config.faq_section.answer_not_selected_1} <a href="mailto:permits@nj.gov">{Config.faq_section.contact_us_text}</a> {Config.faq_section.answer_not_selected_2}</p>
         </div>
 
       </div>
