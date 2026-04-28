@@ -32,7 +32,7 @@ import * as Config from "../content/config.json"
 <section class="nj-banner" aria-label="Official government website">
   <div class="nj-banner__header">
     <div class="padding-x-2">
-      <div class="nj-banner__inner">
+      <div class="nj-banner__inner constrained-width">
         <div class="grid-col-auto">
           <img class="nj-banner__header-seal" src="/src/nj_state_seal.png" alt="NJ flag" />
         </div>
@@ -48,7 +48,7 @@ import * as Config from "../content/config.json"
           <li class="grid-col-auto">
             <a class="display-flex flex-align-center" href="https://public.govdelivery.com/accounts/NJGOV/signup/49470">
               <svg class="usa-icon usa-icon--size-3 nj-banner__mail-icon margin-x-1" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              Contact Us
+              Get Updates
             </a>
           </li>
         </ul>
@@ -56,8 +56,8 @@ import * as Config from "../content/config.json"
     </div>
   </div>
 </section>
-<section class="margin-y-4 display-flex flex-row">
-  <img id="nj-logo-img" class="nj-banner__header-seal" src="/src/nj_state_logo.png" alt="NJ logo" />
+<section class="margin-y-4 display-flex flex-row constrained-width">
+  <img class="nj-banner__header-seal small-square" src="/src/nj_state_logo.png" alt="NJ logo" />
   <span class="display-flex flex-column">
     <span class="font-size-large">State of New Jersey</span>
     <span class="font-size-large text-bold text-header-governor">Governor Mikie Sherill</span>
@@ -302,7 +302,7 @@ import * as Config from "../content/config.json"
       </div>
       <p class="usa-prose width-full">{Config.stay_informed_section.description}</p>
       <div class="margin-y-3">
-        <a class="usa-button secondary_button">{Config.stay_informed_section.email_signup_cta_text}</a>
+        <a href={Config.stay_informed_section.email_signup_cta_link} class="usa-button secondary_button">{Config.stay_informed_section.email_signup_cta_text}</a>
       </div>
     </div>
   </section>
@@ -330,19 +330,19 @@ import * as Config from "../content/config.json"
       <p class="margin-y-0 text-bold">{Config.footer_bar.site_description}</p>
     </div>
     <div class="grid-container grid-gap display-flex margin-y-1">
-      <a class="grid-col-4">{Config.footer_bar.governor_text}</a>
-      <a class="grid-col-4">{Config.footer_bar.lt_governor_text}</a>
-      <a class="grid-col-4">{Config.footer_bar.nj_home_text}</a>
+      <a href={Config.footer_bar.governor_link} class="grid-col-4">{Config.footer_bar.governor_text}</a>
+      <a href={Config.footer_bar.lt_governor_link} class="grid-col-4">{Config.footer_bar.lt_governor_text}</a>
+      <a href={Config.footer_bar.nj_home_link} class="grid-col-4">{Config.footer_bar.nj_home_text}</a>
     </div>
     <div class="grid-container grid-gap display-flex margin-y-1">
-      <a class="grid-col-4">{Config.footer_bar.services_text}</a>
-      <a class="grid-col-4">{Config.footer_bar.faq_text}</a>
-      <a class="grid-col-4">{Config.footer_bar.contact_us_text}</a>
+      <a href={Config.footer_bar.services_link} class="grid-col-4">{Config.footer_bar.services_text}</a>
+      <a href={Config.footer_bar.faq_link} class="grid-col-4">{Config.footer_bar.faq_text}</a>
+      <a href={Config.footer_bar.contact_us_link} class="grid-col-4">{Config.footer_bar.contact_us_text}</a>
     </div>
     <div class="grid-container grid-gap display-flex margin-y-1">
-      <a class="grid-col-4">{Config.footer_bar.privacy_text}</a>
-      <a class="grid-col-4">{Config.footer_bar.legal_text}</a>
-      <a class="grid-col-4">{Config.footer_bar.accessibility_text}</a>
+      <a href={Config.footer_bar.privacy_link} class="grid-col-4">{Config.footer_bar.privacy_text}</a>
+      <a href={Config.footer_bar.legal_link} class="grid-col-4">{Config.footer_bar.legal_text}</a>
+      <a href={Config.footer_bar.accessibility_link} class="grid-col-4">{Config.footer_bar.accessibility_text}</a>
     </div>
     <div class="grid-container padding-top-2">
       <p class="usa-prose width-full">{Config.footer_bar.more_info_text} <a href={Config.footer_bar.visit_link} class="text-bold">{Config.footer_bar.visit_text}</a></p>
