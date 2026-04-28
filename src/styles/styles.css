@@ -1,9 +1,10 @@
-.flex-grow {
-  flex-grow: 1;
-}
 .width-full {
   width: 100%;
   max-width: none;
+}
+
+.width-70 {
+  max-width: 70%;
 }
 
 .margin-bottom-2 {
@@ -14,12 +15,88 @@
   margin-bottom: 0;
 }
 
-.promotion-description-section {
-  max-width: 70%;
-  padding: 4rem 2rem 2rem 2rem;
-  margin: auto auto 0;
-}
-
 #hero-image-background {
   background-image: url("../assets/construction_phone.png");
+}
+
+#nj-logo-img {
+  width: 60px;
+  height: 60px;
+  margin-left: 15%;
+}
+
+.small-square {
+  width: 60px;
+  height: 60px;
+}
+
+#hero-callout-container {
+  margin: auto;
+}
+
+#hero-callout {
+  max-width: 60%;
+  background-color: #313285;
+}
+
+.secondary_section {
+  background-color: #dfe1e2;
+}
+
+.font-size-large {
+  font-size: 1.5rem;
+}
+
+.secondary_button {
+  background-color: white;
+  color: #162e51;
+  border: 0.15rem solid #162e51;
+}
+
+.end_footer_section {
+  background-color: #262728;
+  color: white;
+
+  a {
+    color: white;
+  }
+}
+
+.end_footer_link_grid {
+  width: 70%;
+}
+
+.graphic_grid_section {
+  background-color: #313285;
+  color: white;
+
+  .graphic_grid_header {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 64rem;
+    padding: 1rem;
+  }
+  .grid-media-container {
+    background-color: #272871;
+    padding: 2rem;
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.bullet-point-container {
+  li:first-child {
+    margin-top: 0.5rem;
+  }
+  li {
+    margin-top: 0;
+  }
+  ul {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+}
+
+.text-accent-light-blue {
+  color: rgb(162 175 232);
 }
