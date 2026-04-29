@@ -3,61 +3,71 @@
     "hero_cta_title": "Check Eligibility and Apply",
     "hero_cta_link": "https://forms.cloud.microsoft/g/Q9qgbJ5mvi",
     "hero_cta_body_text_1": "New Jersey is piloting an online permitting dashboard that helps developers, businesses, and nonprofits track their permit applications in one place. The dashboard will focus on housing, energy, and commercial real estate projects. It will expand to include more project types over time.",
-    "hero_cta_body_text_2": "Your participation in this pilot will help us understand how to make the permitting process faster and easier. The State will randomly select up to 10 projects for this pilot to help us build and improve the dashboard. Apply by May 21, 2026, to be considered.",
+    "hero_cta_body_text_2": "Your participation in this pilot will help us understand how to make the permitting process faster and easier. The State will randomly select up to 10 projects for this pilot to help us build and improve the dashboard. Submit a completed application by 11:59pm on May 21, 2026, to be considered.",
     "hero_title": "Apply for the New Jersey Permitting Dashboard Pilot"
   },
   "program_description": {
     "description_header": "About the New Jersey Permitting Dashboard Pilot",
     "description_text": "Development projects in New Jersey often need multiple permits from various State agencies. The application and review process can be long and complex. When permits take too long to process, projects cost more money and take longer to finish. This slows down critical projects across the State, like affordable housing and power generation.",
-    "description_text_2": "The NJ Permitting Dashboard will make the permitting process for developers, businesses, and nonprofits more transparent and accountable. Applicants can track permit applications across State agencies in one place. The dashboard will show you target due dates, next steps, and status updates for each of your permits. This will help reduce permitting delays, saving time and money so important projects get built faster across New Jersey.",
-    "description_text_3": "The NJ Permitting Dashboard will be piloted in summer 2026 with up to 10 energy, housing, and commercial real estate development projects. This pilot will track permits from the Department of Environmental Protection (DEP), Department of Transportation (DOT), and Department of Community Affairs (DCA).",
-    "sub_image_text": "We are still developing the permit dashboard. The dashboard may change. Participant feedback will help us make this dashboard better."
+    "description_text_2": "The New Jersey Permitting Dashboard aims to make the permitting process for developers, businesses, nonprofits, and other applicants more transparent and accountable. Applicants will be able to track permit applications across State agencies in one place. The dashboard will show you target due dates, next steps, and status updates for each of your permits. This will help reduce permitting delays, saving time and money so important projects get built faster across New Jersey.",
+    "description_text_3": "The New Jersey Permitting Dashboard will be piloted in summer 2026 with up to 10 energy, housing, and commercial real estate development projects. This pilot will track permits from the New Jersey Department of Environmental Protection (DEP), New Jersey Department of Transportation (DOT), and New Jersey Department of Community Affairs (DCA).",
+    "sub_image_text": "This image shows a sample of what the Permitting Dashboard pilot could look like for a solar energy project. The dashboard is still being built and may change before public release. Participant feedback will help us make the dashboard better."
   },
   "who_can_apply_section": {
     "title": "Who Can Apply",
-    "description": "This pilot is for projects that require many permits and that will have a significant economic impact. To be eligible for this pilot, your project must:",
+    "description": "This pilot is limited to projects that require multiple permits and will have a significant economic impact in the State. To be eligible for this pilot, your project must:",
     "requirements": {
-      "title": "Meet 1 of these requirements:",
-      "bullet_point_1": "Need permits from at least 2 agencies: Department of Environmental Protection (DEP), Department of Transportation (DOT), or Department of Community Affairs (DCA), or",
-      "bullet_point_2": "Need at least 3 permits from DEP, DOT, or DCA. Permits must be from the same agency"
+      "title": "Meet 1 of these permitting criteria:",
+      "bullet_point_1": "Need permits from at least 2 of these agencies: New Jersey Department of Environmental Protection (DEP), New Jersey Department of Transportation (DOT), or New Jersey Department of Community Affairs (DCA), or",
+      "bullet_point_2": "Need at least 3 permits from any 1 of these agencies: DEP, DOT, or DCA"
     },
     "project_types": {
-      "title": "Be 1 of these projects types in New Jersey:",
-      "bullet_point_1": "Multi-family residential or mixed-use housing with at least 25 units",
-      "bullet_point_2": "Commercial real estate projects that create at least 10 permanent jobs, 25 temporary construction jobs, or both",
-      "bullet_point_3": "Solar projects, storage projects, or a combination of both, that generate at least 500 kilowatts of new power"
+      "title": "Be 1 of these project types in New Jersey:",
+      "bullet_point_1": "Multi-family or mixed-use residential development that will include at least 25 housing units",
+      "bullet_point_2": "Commercial real estate development that creates jobs at the project site. A project must create at least 10 permanent, full-time jobs or 25 temporary construction jobs",
+      "bullet_point_3": "Solar energy project, battery storage energy project, or a combination of both. Projects must generate or store at least 1 megawatt of new power"
+    },
+    "timelines": {
+      "title": "Meet 1 of these permit application timelines:",
+      "bullet_point_1": "Plan to submit at least 1 permit application to DEP, DOT, or DCA by July 31, 2026, or",
+      "bullet_point_2": "Have recently submitted an initial permit application to DEP, DOT, or DCA on or after April 1, 2026"
     },
     "application_agreements": {
       "title": "By applying, you agree to:",
-      "bullet_point_1": "Share feedback about your experience with the State permitting team",
-      "bullet_point_2": "Share public data about your project, which may be shown on https://permits.nj.gov. The State will only share data that is already in the public domain"
+      "bullet_point_1": "Share feedback about your experience with the State permitting team ",
+      "bullet_point_2_1": "Share public data about your project, which may be shown on",
+      "bullet_point_2_2": "The State will only share data that is already in the public domain",
+      "link": "https://permits.nj.gov",
+      "link_title": "https://permits.nj.gov."
     },
-    "submission_date": "If your project meets these requirements, submit your application by May 21, 2026.",
+    "submission_date": "If your project meets these requirements, submit your completed application by 11:59pm on May 21, 2026.",
     "cta_button_text": "Apply for the Permitting Dashboard Pilot",
     "cta_button_link": "https://forms.cloud.microsoft/g/Q9qgbJ5mvi"
   },
   "how_to_apply_section": {
     "title": "Your Path Through the Pilot",
-    "description": "The State will randomly select up to 10 qualifying projects for the first phase of the pilot. The steps below explain the application, selection, and permit review process.",
+    "description": "After the application process closes, the State will randomly select up to 10 qualifying projects for the pilot. Of these 10 projects, 4 will be housing projects, 3 will be commercial projects, and 3 will be energy projects. The steps below explain the application, selection, and permit review process.",
     "step_1": {
-      "title": "Apply",
-      "description": "Complete and submit the application form for your project."
+      "title": "Apply to Join the Dashboard Pilot",
+      "description": " application form for your project.",
+      "link": "https://forms.cloud.microsoft/g/Q9qgbJ5mvi",
+      "link_text": "Complete and submit the Dashboard Pilot"
     },
     "step_2": {
-      "title": "Find Out if You're Selected",
-      "description": "The State will review all project applications to confirm that they meet the eligibility criteria. Eligible projects will then be randomly selected by the end of May using a numbered lottery. If your project is selected, we will notify you and schedule a kickoff meeting."
+      "title": "Find Out if You’re Selected",
+      "description": "The State will review all project applications to confirm that they meet the eligibility criteria. Eligible projects will then be randomly selected by the end of May using a numbered lottery. If your project is selected, we will notify you and schedule an onboarding meeting."
     },
     "step_3": {
       "title": "Have Your Onboarding Meeting",
-      "description": "You will meet with Governor's Office representatives and agency Permit Coordinators for an initial onboarding meeting about the permit dashboard process. After this meeting, your project will be added to the dashboard."
+      "description": "You will meet with Governor’s Office representatives and agency Permit Coordinators. This meeting will walk you through the permit dashboard process. After this meeting, your project will be added to the dashboard pilot."
     },
     "step_4": {
       "title": "Prepare and Submit Your Permit Pre-Applications",
-      "description": "You will submit a pre-application checklist for any agency relevant to your project. Each agency will then schedule a pre-application meeting with you to talk about what permits you need and how to apply. You can track all these steps on your dashboard."
+      "description": "You will submit a pre-application checklist for any agency relevant to your project. Each agency will then schedule a pre-application meeting with you to talk about what permits you need and how to apply. You can track all these steps on the dashboard pilot."
     },
     "step_5": {
       "title": "Apply for Your Permits",
-      "description": "After your pre-application meetings, your required permits will appear on your dashboard. The dashboard will show you next steps, expected timelines, and progress updates. Permit Coordinators will guide you through applying for each permit following the normal application process."
+      "description": "After your pre-application meetings, your required permits will appear on the dashboard. The dashboard will show you your next steps, expected timelines, and progress updates. You will apply for each permit following the normal application process."
     },
     "step_6": {
       "title": "Track Your Permits",
@@ -66,40 +76,49 @@
   },
   "additional_engagement_section": {
     "title": "Additional Opportunities for Engagement",
-    "description_1": "All eligible projects that apply for the pilot can participate in the broader advisory group. This group is open to all applicants, even if your project is not selected for the dashboard project. The goal of this group is to get feedback to improve the State permitting process. If you are not eligible for the pilot but still want to share your thoughts, ",
+    "description_1": "All eligible projects that apply for the pilot can participate in the broader advisory group. This group is open to all applicants, even if your project is not selected for the permitting dashboard pilot. The goal of this group is to get feedback to improve the State permitting process. If you are not eligible for the pilot but still want to share your thoughts, ",
     "link_destination": "mailto:permits@nj.gov",
     "link_text": "contact us at permits@nj.gov.",
-    "description_2": "We welcome your input on how to improve the State permitting process. "
+    "description_2": "We welcome your input on how to improve the State permitting process."
   },
   "faq_section": {
     "title": "Frequently Asked Questions",
-    "question_approval": "Will my project get approved faster if I join the pilot?",
-    "answer_approval": "The dashboard helps you track your permits and boosts transparency and accountability in the review process. It does not speed up approvals. If selected for this pilot, you will follow the normal permit application process and timelines for your project. All permit applications must continue to meet standard permit requirements.",
+    "question_approval": "Will my project get approved faster if I am selected for the pilot?",
+    "answer_approval": "The dashboard will help track permits and boost transparency and accountability in the review process. Feedback from this pilot will help the Governor’s Office identify ways to reduce delays and costs in the future. This dashboard is not expected to speed up approvals in this initial pilot phase. If selected for this pilot, you will follow the normal permit application process for your project. All permit applications must continue to meet standard permit requirements.",
     "question_selection": "How will you select projects for this pilot?",
-    "answer_selection_1": "The State will review all applicants and make sure projects meet the eligibility requirements. Projects will then be selected using a numbered lottery. The State will randomly pick 4 housing projects, 3 commercial projects, and 3 energy projects. At least 2 projects will be from South Jersey (Atlantic, Burlington, Camden, Cape May, Cumberland, Gloucester, and Salem counties). You can submit more than 1 project, but only 1 of your projects can be chosen for the pilot.",
-    "answer_selection_2": "If there are not enough eligible applications in a specific category or region, the State may fill the remaining spots from other categories or regions.",
+    "answer_selection_1": "The State will review all applications and make sure projects meet the eligibility requirements. Projects will then be selected using a numbered lottery. The State will randomly pick 4 housing projects, 3 commercial projects, and 3 energy projects.",
+    "answer_selection_2": "To maintain regional diversity, the State will design the lottery to ensure that at least 2 projects are randomly selected from among South Jersey applicants (from Atlantic, Burlington, Camden, Cape May, Cumberland, Gloucester, and Salem counties). No more than 2 projects from any single county may be selected statewide.",
+    "answer_selection_3": "Developers, businesses, nonprofits, and other organizations may apply for this pilot. Applicants can submit more than 1 project, but only 1 project per applicant can be chosen for the pilot. This helps the State include a diverse range of projects during the pilot.",
+    "answer_selection_4": "If there are not enough eligible applications in a specific category or region, the State may fill the remaining spots by randomly drawing from other categories or regions.",
     "question_eligibility": "What are the eligibility criteria for participating in the pilot?",
-    "answer_eligibility_1": "To be eligible, applicants must be up to date on State taxes and comply with employment laws. Review the",
+    "answer_eligibility_1": "Applicants must be up to date on State taxes and comply with State and federal employment and labor laws. Review the",
     "answer_eligibility_2": " section above for the complete list of requirements.",
     "question_other_states": "What if I require permits from other State agencies or local governments?",
-    "answer_other_states": "You can still apply for the pilot. However, permits from agencies or local governments outside of DEP, DOT, or DCA may not appear in the pilot dashboard.",
-    "question_not_selected": "What happens if I am not selected for the pilot, or don't have an eligible project?",
-    "answer_not_selected_1": "The Governor's Office will stay in touch with you and may reach out for feedback. We will follow up with more details after the selection process. If you are not eligible for the pilot, please still ",
-    "answer_not_selected_2": "We welcome your input on how to improve the State permitting process.",
+    "answer_other_states": "You can still apply for the pilot. However, permits from agencies or local governments outside of DEP, DOT, or DCA may not appear in the dashboard pilot.",
+    "question_not_selected": "What happens if I am not selected for the pilot or do not have an eligible project? ",
+    "answer_not_selected_1": "All eligible projects that apply for the pilot can participate in the broader advisory group. Review the ",
+    "answer_not_selected_2": "above for more information.",
+    "answer_not_selected_3": "If you believe that your project was mistakenly declared ineligible for the pilot based on the established criteria, you can also ",
     "who_can_apply_anchor_text": "Who Can Apply",
-    "contact_us_text": "contact us at permits@nj.gov."
+    "additional_oppurtunities_anchor_text": "Additional Opportunities for Engagement section",
+    "contact_us_text": "contact the Governor’s Office at permits@nj.gov.",
+    "mail_link": "mailto:permits@nj.gov"
   },
   "stay_informed_section": {
     "title": "Stay Informed About Future Phases",
-    "description": "Sign up to receive email updates as New Jersey expands the permitting dashboard to more projects in the future. We'll send you information with updates on the permitting dashboard or other key state permitting announcements.",
+    "description": "Sign up to receive email updates as New Jersey expands the permitting dashboard to more projects in the future. We'll send you information with updates on the permitting dashboard or other key State permitting announcements.",
     "email_signup_cta_text": "Sign Up for Emails",
     "email_signup_cta_link": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
   },
   "bottom_callout": {
     "header": "Ready to Get Started?",
-    "description": "Apply to join the 2026 permitting dashboard pilot. If selected, you will be able to see your permits across agencies on one page, allowing you to transparently track requirements and progress throughout the permit review process.",
+    "description_1": "Apply to join the 2026 permitting dashboard pilot. If selected, you will be able to see your permits across agencies on one page, allowing you to track requirements and progress throughout your permit review process.",
+    "description_2_1": "Reach out to ",
+    "description_2_2": " with questions or input related to the permitting dashboard or pilot process. This mailbox is not able to address questions about specific permit applications or agency-specific matters. For those inquiries, please contact the appropriate State agency directly. ",
     "cta_button_text": "Submit Your Application",
-    "cta_button_link": "https://forms.cloud.microsoft/g/Q9qgbJ5mvi"
+    "cta_button_link": "https://forms.cloud.microsoft/g/Q9qgbJ5mvi",
+    "link_text": "permits@nj.gov",
+    "mail_link": "mailto:permits@nj.gov"
   },
   "footer_bar": {
     "site_name": "Permits.NJ.gov",

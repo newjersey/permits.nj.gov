@@ -72,7 +72,7 @@ import * as Config from "../content/config.json"
         <h1 class="usa-hero__heading">
           <span class="usa-hero__heading--alt">{Config.hero.hero_title}</span>
         </h1>
-        <p>{Config.hero.hero_cta_body_text_1}</p>
+        <p class="margin-top-105em">{Config.hero.hero_cta_body_text_1}</p>
         <p>{Config.hero.hero_cta_body_text_2}</p>
         <a class="usa-button cta-button-primary mobile-top-margin" href={Config.hero.hero_cta_link}>{Config.hero.hero_cta_title}</a>
       </div>
@@ -112,10 +112,21 @@ import * as Config from "../content/config.json"
         </ul>
       </div>
       <div>
+        <p class="usa-prose text-bold">{Config.who_can_apply_section.timelines.title}</p>
+        <ul class="flex-grow usa-prose margin-x-1">
+          <li>{Config.who_can_apply_section.timelines.bullet_point_1}</li>
+          <li>{Config.who_can_apply_section.timelines.bullet_point_2}</li>
+        </ul>
+      </div>
+      <div>
         <p class="usa-prose text-bold">{Config.who_can_apply_section.application_agreements.title}</p>
         <ul class="flex-grow usa-prose margin-x-1">
           <li>{Config.who_can_apply_section.application_agreements.bullet_point_1}</li>
-          <li>{Config.who_can_apply_section.application_agreements.bullet_point_2}</li>
+          <li>
+            {Config.who_can_apply_section.application_agreements.bullet_point_2_1}
+            <a href={Config.who_can_apply_section.application_agreements.link}>{Config.who_can_apply_section.application_agreements.link_title}</a>
+            {Config.who_can_apply_section.application_agreements.bullet_point_2_2}
+          </li>
         </ul>
       </div>
       <p class="usa-prose width-full">{Config.who_can_apply_section.submission_date}</p>
@@ -141,6 +152,7 @@ import * as Config from "../content/config.json"
               {Config.how_to_apply_section.step_1.title}
             </h2>
             <p>
+              <a href={Config.how_to_apply_section.step_1.link}>{Config.how_to_apply_section.step_1.link_text}</a>
               {Config.how_to_apply_section.step_1.description}
             </p>
           </div>
@@ -293,6 +305,8 @@ import * as Config from "../content/config.json"
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_selection}</p>
         <p class="usa-prose width-full">{Config.faq_section.answer_selection_1}</p>
         <p class="usa-prose width-full">{Config.faq_section.answer_selection_2}</p>
+        <p class="usa-prose width-full">{Config.faq_section.answer_selection_3}</p>
+        <p class="usa-prose width-full">{Config.faq_section.answer_selection_4}</p>
       </div>
       <div class="margin-y-1">
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_eligibility}</p>
@@ -304,7 +318,8 @@ import * as Config from "../content/config.json"
       </div>
       <div class="margin-y-1">
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_not_selected}</p>
-        <p class="usa-prose width-full">{Config.faq_section.answer_not_selected_1} <a href="mailto:permits@nj.gov">{Config.faq_section.contact_us_text}</a> {Config.faq_section.answer_not_selected_2}</p>
+        <p class="usa-prose width-full">{Config.faq_section.answer_not_selected_1} <a href="#additional_oppurtunities">{Config.faq_section.additional_oppurtunities_anchor_text}</a> {Config.faq_section.answer_not_selected_2}</p>
+        <p class="usa-prose width-full">{Config.faq_section.answer_not_selected_3} <a href={Config.faq_section.mail_link}>{Config.faq_section.contact_us_text}</a></p>
       </div>
 
     </div>
@@ -324,7 +339,8 @@ import * as Config from "../content/config.json"
     <div id="get-started-section" class="grid-container display-flex">
       <div id="get-started-description" class="margin-bottom-2 grid-gap">
         <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0 text-accent-light-blue">{Config.bottom_callout.header}</h2>
-        <p class="width-full margin-bottom-2">{Config.bottom_callout.description}</p>
+        <p class="width-full margin-bottom-2">{Config.bottom_callout.description_1}</p>
+        <p class="width-full margin-bottom-2">{Config.bottom_callout.description_2_1}<a href={Config.bottom_callout.mail_link}>{Config.bottom_callout.link_text}</a>{Config.bottom_callout.description_2_2}</p>
       </div>
       <div class="get-started-button">
         <a href={Config.bottom_callout.cta_button_link} class="usa-button cta-button-primary">{Config.bottom_callout.cta_button_text}</a>
