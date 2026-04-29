@@ -5,7 +5,7 @@
 
 .section-sub-heading {
   @media screen and (min-width: 600px) {
-    max-width: 70%;
+    max-width: 100%;
   }
 
   @media screen and (max-width: 600px) {

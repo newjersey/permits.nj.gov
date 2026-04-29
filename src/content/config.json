@@ -64,6 +64,13 @@
       "description": "Use the dashboard to track updates on your permits and monitor progress."
     }
   },
+  "additional_engagement_section": {
+    "title": "Additional Opportunities for Engagement",
+    "description_1": "All eligible projects that apply for the pilot can participate in the broader advisory group. This group is open to all applicants, even if your project is not selected for the dashboard project. The goal of this group is to get feedback to improve the State permitting process. If you are not eligible for the pilot but still want to share your thoughts, ",
+    "link_destination": "mailto:permits@nj.gov",
+    "link_text": "contact us at permits@nj.gov.",
+    "description_2": "We welcome your input on how to improve the State permitting process. "
+  },
   "faq_section": {
     "title": "Frequently Asked Questions",
     "question_approval": "Will my project get approved faster if I join the pilot?",
