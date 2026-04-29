@@ -25,13 +25,14 @@ import * as Config from "../content/config.json"
   <title>{Config.page.title}</title>
   <meta charset="UTF-8">
   <meta name="lang" content="en" />
+    <meta name="viewport" content="width=device-width" />
   <meta name="description" content={Config.page.description} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 </head>
   <body>
-<section class="nj-banner nj-header-bar" aria-label="Official government website">
+<section class="nj-banner" aria-label="Official government website">
   <div class="nj-banner__header">
-    <div class="padding-x-2">
+    <div class="">
       <div class="nj-banner__inner constrained-width">
         <div class="grid-col-auto">
           <img class="nj-banner__header-seal" src="/nj_state_seal.png" alt="NJ flag" />
@@ -58,7 +59,7 @@ import * as Config from "../content/config.json"
 </section>
 <section class="margin-y-4 display-flex flex-row constrained-width">
   <img class="nj-banner__header-seal small-square" src="/nj_state_logo.png" alt="NJ logo" />
-  <span class="display-flex flex-column">
+  <span class="display-flex flex-column ">
     <span class="font-size-large">State of New Jersey</span>
     <span class="font-size-large text-bold text-header-governor">Governor Mikie Sherrill</span>
   </span>
@@ -73,7 +74,7 @@ import * as Config from "../content/config.json"
         </h1>
         <p>{Config.hero.hero_cta_body_text_1}</p>
         <p>{Config.hero.hero_cta_body_text_2}</p>
-        <a class="usa-button cta-button-primary" href={Config.hero.hero_cta_link}>{Config.hero.hero_cta_title}</a>
+        <a class="usa-button cta-button-primary mobile-top-margin" href={Config.hero.hero_cta_link}>{Config.hero.hero_cta_title}</a>
       </div>
     </div>
   </section>
@@ -85,7 +86,7 @@ import * as Config from "../content/config.json"
       <p class="width-full usa-prose">{Config.program_description.description_text}</p>
       <p class="width-full usa-prose">{Config.program_description.description_text_2}</p>
       <img id="permit_dashboard_demo_model" class="display-flex flex-align-center margin-x-auto" src="/permit_dashboard_demo_model.png" alt="permitting dashboard" />
-      <p class="text-italic display-flex flex-justify-center width-full margin-y-1">{Config.program_description.sub_image_text}</p>
+      <p class="text-italic display-flex flex-justify-center width-full margin-y-1 mobile-top-margin">{Config.program_description.sub_image_text}</p>
       <p class="width-full usa-prose">{Config.program_description.description_text_3}</p>
     </div>
   </section>
@@ -124,7 +125,7 @@ import * as Config from "../content/config.json"
   <section class="usa-graphic-list usa-section graphic_grid_section padding-y-4">
     <div class="margin-bottom-2 graphic_grid_header">
       <h2 class="font-heading-xl text-accent-light-blue">{Config.how_to_apply_section.title}</h2>
-      <p class="usa-prose width-70">{Config.how_to_apply_section.description}</p>
+      <p class="usa-prose section-sub-heading">{Config.how_to_apply_section.description}</p>
     </div>
     <div class="grid-container">
       <div class="usa-graphic-list__row grid-row grid-gap">
@@ -301,18 +302,18 @@ import * as Config from "../content/config.json"
         <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0">{Config.stay_informed_section.title}</h2>
       </div>
       <p class="usa-prose width-full">{Config.stay_informed_section.description}</p>
-      <div class="margin-y-3">
+      <div class="margin-y-3 full-mobile-button-container">
         <a href={Config.stay_informed_section.email_signup_cta_link} class="usa-button">{Config.stay_informed_section.email_signup_cta_text}</a>
       </div>
     </div>
   </section>
   <section class="usa-section graphic_grid_section">
-    <div class="grid-container display-flex ">
-      <div class="margin-bottom-2 grid-col-7 grid-gap">
+    <div id="get-started-section" class="grid-container display-flex">
+      <div id="get-started-description" class="margin-bottom-2 grid-gap">
         <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0 text-accent-light-blue">{Config.bottom_callout.header}</h2>
         <p class="width-full margin-bottom-2">{Config.bottom_callout.description}</p>
       </div>
-      <div class="grid-col-3 grid-row margin-y-auto margin-x-auto">
+      <div class="get-started-button">
         <a href={Config.bottom_callout.cta_button_link} class="usa-button cta-button-primary">{Config.bottom_callout.cta_button_text}</a>
       </div>
     </div>
@@ -331,20 +332,20 @@ import * as Config from "../content/config.json"
     </div>
     <nav aria-label="Footer navigation">
       <div>
-        <div class="grid-container grid-gap display-flex margin-y-2">
-          <a href={Config.footer_bar.governor_link} class="grid-col-4">{Config.footer_bar.governor_text}</a>
-          <a href={Config.footer_bar.lt_governor_link} class="grid-col-4">{Config.footer_bar.lt_governor_text}</a>
-          <a href={Config.footer_bar.nj_home_link} class="grid-col-4">{Config.footer_bar.nj_home_text}</a>
+        <div class="grid-container grid-gap display-flex nav-footer-link-container">
+          <a href={Config.footer_bar.governor_link} class="nav-footer-link">{Config.footer_bar.governor_text}</a>
+          <a href={Config.footer_bar.lt_governor_link} class="nav-footer-link">{Config.footer_bar.lt_governor_text}</a>
+          <a href={Config.footer_bar.nj_home_link} class="nav-footer-link">{Config.footer_bar.nj_home_text}</a>
         </div>
-        <div class="grid-container grid-gap display-flex margin-y-2">
-          <a href={Config.footer_bar.services_link} class="grid-col-4">{Config.footer_bar.services_text}</a>
-          <a href={Config.footer_bar.faq_link} class="grid-col-4">{Config.footer_bar.faq_text}</a>
-          <a href={Config.footer_bar.contact_us_link} class="grid-col-4">{Config.footer_bar.contact_us_text}</a>
+        <div class="grid-container grid-gap display-flex nav-footer-link-container">
+          <a href={Config.footer_bar.services_link} class="nav-footer-link">{Config.footer_bar.services_text}</a>
+          <a href={Config.footer_bar.faq_link} class="nav-footer-link">{Config.footer_bar.faq_text}</a>
+          <a href={Config.footer_bar.contact_us_link} class="nav-footer-link">{Config.footer_bar.contact_us_text}</a>
         </div>
-        <div class="grid-container grid-gap display-flex margin-y-1">
-          <a href={Config.footer_bar.privacy_link} class="grid-col-4">{Config.footer_bar.privacy_text}</a>
-          <a href={Config.footer_bar.legal_link} class="grid-col-4">{Config.footer_bar.legal_text}</a>
-          <a href={Config.footer_bar.accessibility_link} class="grid-col-4">{Config.footer_bar.accessibility_text}</a>
+        <div class="grid-container grid-gap display-flex nav-footer-link-container">
+          <a href={Config.footer_bar.privacy_link} class="nav-footer-link">{Config.footer_bar.privacy_text}</a>
+          <a href={Config.footer_bar.legal_link} class="nav-footer-link">{Config.footer_bar.legal_text}</a>
+          <a href={Config.footer_bar.accessibility_link} class="nav-footer-link">{Config.footer_bar.accessibility_text}</a>
         </div>
       </div>
     </nav>

@@ -3,8 +3,16 @@
   max-width: none;
 }
 
-.width-70 {
-  max-width: 70%;
+.section-sub-heading {
+  @media screen and (min-width: 600px) {
+    max-width: 70%;
+  }
+
+  @media screen and (max-width: 600px) {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
+  }
 }
 
 .margin-bottom-2 {
@@ -19,23 +27,28 @@
   background-image: url("../construction_phone.png");
 }
 
-#nj-logo-img {
-  width: 60px;
-  height: 60px;
-}
-
 .small-square {
-  width: 60px;
   height: 60px;
 }
 
 #hero-callout-container {
   margin: auto;
+  @media screen and (max-width: 600px) {
+    display: flex;
+    justify-content: center;
+  }
 }
 
 #hero-callout {
-  max-width: 60%;
-  background-color: rgb(31 32 85);
+  @media screen and (min-width: 600px) {
+    max-width: 60%;
+    background-color: rgb(31 32 85);
+  }
+
+  @media screen and (max-width: 600px) {
+    max-width: 80%;
+    background-color: rgb(31 32 85);
+  }
 }
 
 .secondary_section {
@@ -107,14 +120,85 @@
 }
 
 .constrained-width {
-  max-width: 64rem;
+  @media screen and (min-width: 600px) {
+    max-width: 64rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  @media screen and (max-width: 600px) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
   margin-left: auto;
   margin-right: auto;
-  padding-left: 2rem;
-  padding-right: 2rem;
 }
 
-.nj-header-bar {
-  height: auto;
-  min-height: auto;
+.get-started-button {
+  @media screen and (max-width: 600px) {
+    width: 100%;
+  }
+
+  @media screen and (min-width: 600px) {
+    flex: 0 1 auto;
+    width: 25%;
+    display: flex;
+    flex-wrap: wrap;
+    margin: auto;
+  }
+}
+
+.full-mobile-button-container {
+  @media screen and (max-width: 600px) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+.mobile-top-margin {
+  @media screen and (max-width: 600px) {
+    margin-top: 2rem;
+  }
+}
+
+#get-started-section {
+  @media screen and (max-width: 600px) {
+    flex-direction: column;
+  }
+}
+
+#get-started-description {
+  @media screen and (max-width: 600px) {
+    width: 100%;
+    flex-grow: 1;
+  }
+
+  @media screen and (min-width: 600px) {
+    flex: 0 1 auto;
+    width: 58.3333333333%;
+  }
+}
+
+.nav-footer-link {
+  flex: 0 1 auto;
+  @media screen and (max-width: 600px) {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  @media screen and (min-width: 600px) {
+    width: 33.3333333333%;
+  }
+}
+
+.nav-footer-link-container {
+  @media screen and (max-width: 600px) {
+    flex-direction: column;
+  }
+  @media screen and (min-width: 600px) {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
 }
