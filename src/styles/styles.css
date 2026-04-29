@@ -210,3 +210,11 @@ main {
     padding-bottom: 2rem;
   }
 }
+
+a.white-links {
+  color: white;
+}
+
+a.white-links:visited {
+  color: #b8c8ff;
+}
