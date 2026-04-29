@@ -78,7 +78,7 @@ import * as Config from "../content/config.json"
         </h1>
         <p class="margin-top-105em">{Config.hero.hero_cta_body_text_1}</p>
         <p>{Config.hero.hero_cta_body_text_2}</p>
-        <a class="usa-button cta-button-primary mobile-top-margin" href={Config.hero.hero_cta_link}>{Config.hero.hero_cta_title}</a>
+        <a target="_blank" class="usa-button cta-button-primary mobile-top-margin" href={Config.hero.hero_cta_link}>{Config.hero.hero_cta_title}</a>
       </div>
     </div>
   </section>
@@ -134,7 +134,7 @@ import * as Config from "../content/config.json"
         </ul>
       </div>
       <p class="usa-prose width-full">{Config.who_can_apply_section.submission_date}</p>
-      <a href={Config.who_can_apply_section.cta_button_link} class="usa-button cta-button-primary margin-top-3">{Config.who_can_apply_section.cta_button_text}</a>
+      <a target="_blank" href={Config.who_can_apply_section.cta_button_link} class="usa-button cta-button-primary margin-top-3">{Config.who_can_apply_section.cta_button_text}</a>
     </div>
   </section>
   <section id="project_journey" class="usa-graphic-list graphic_grid_section">
@@ -157,7 +157,7 @@ import * as Config from "../content/config.json"
                 {Config.how_to_apply_section.step_1.title}
               </h2>
               <p>
-                <a href={Config.how_to_apply_section.step_1.link}>{Config.how_to_apply_section.step_1.link_text}</a>
+                <a target="_blank" href={Config.how_to_apply_section.step_1.link}>{Config.how_to_apply_section.step_1.link_text}</a>
                 {Config.how_to_apply_section.step_1.description}
               </p>
             </div>
@@ -349,8 +349,8 @@ import * as Config from "../content/config.json"
         <p class="width-full usa-prose margin-top-3">{Config.bottom_callout.description_1}</p>
         <p class="width-full usa-prose ">{Config.bottom_callout.description_2_1}<a href={Config.bottom_callout.mail_link}>{Config.bottom_callout.link_text}</a>{Config.bottom_callout.description_2_2}</p>
       </div>
-      <div class="get-started-button">
-        <a href={Config.bottom_callout.cta_button_link} class="usa-button cta-button-primary">{Config.bottom_callout.cta_button_text}</a>
+      <div class="get-started-button mobile-top-margin">
+        <a target="_blank" href={Config.bottom_callout.cta_button_link} class="usa-button cta-button-primary">{Config.bottom_callout.cta_button_text}</a>
       </div>
     </div>
 
