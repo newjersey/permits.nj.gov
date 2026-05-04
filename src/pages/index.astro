@@ -46,17 +46,17 @@ import * as Config from "../content/config.json"
           <img class="nj-banner__header-seal" src="/nj_state_seal.png" alt="NJ flag" />
         </div>
         <div class="grid-col-fill">
-          <a href="https://nj.gov">Official Site of the State of New Jersey</a>
+          <a target="_blank" id="official-site-of-nj-link" href="https://nj.gov">Official Site of the State of New Jersey</a>
         </div>
         <ul class="grid-col-auto display-flex flex-align-center">
           <li>
-            <a href="https://nj.gov/governor/" target="_blank">
+            <a id="governor-and-lt-governor-header-link" href="https://nj.gov/governor/" target="_blank">
               Governor Mikie Sherrill &bull; Lt. Governor Dr. Dale G. Caldwell
               <span class="usa-sr-only">(opens in new tab)</span>
             </a>
           </li>
           <li class="grid-col-auto">
-            <a class="display-flex flex-align-center" href="https://public.govdelivery.com/accounts/NJGOV/signup/49470">
+            <a id="get-updates-link" target="_blank" class="display-flex flex-align-center" href="https://public.govdelivery.com/accounts/NJGOV/signup/49470">
               <svg class="usa-icon usa-icon--size-3 nj-banner__mail-icon margin-x-1" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
               Get Updates
             </a>
@@ -83,7 +83,7 @@ import * as Config from "../content/config.json"
         </h1>
         <p class="margin-top-105em">{Config.hero.hero_cta_body_text_1}</p>
         <p>{Config.hero.hero_cta_body_text_2}</p>
-        <a target="_blank" class="usa-button cta-button-primary mobile-top-margin" href={Config.hero.hero_cta_link}>{Config.hero.hero_cta_title}<span class="usa-sr-only">(opens in new tab)</span></a>
+        <a id="hero-cta" target="_blank" class="usa-button cta-button-primary mobile-top-margin" href={Config.hero.hero_cta_link}>{Config.hero.hero_cta_title}<span class="usa-sr-only">(opens in new tab)</span></a>
       </div>
     </div>
   </section>
@@ -133,13 +133,13 @@ import * as Config from "../content/config.json"
           <li>{Config.who_can_apply_section.application_agreements.bullet_point_1}</li>
           <li>
             {Config.who_can_apply_section.application_agreements.bullet_point_2_1}
-            <a href={Config.who_can_apply_section.application_agreements.link}>{Config.who_can_apply_section.application_agreements.link_title}</a>
+            <a id="who-can-apply-self-link" href={Config.who_can_apply_section.application_agreements.link}>{Config.who_can_apply_section.application_agreements.link_title}</a>
             {Config.who_can_apply_section.application_agreements.bullet_point_2_2}
           </li>
         </ul>
       </div>
       <p class="usa-prose width-full">{Config.who_can_apply_section.submission_date}</p>
-      <a target="_blank" href={Config.who_can_apply_section.cta_button_link} class="usa-button cta-button-primary margin-top-3">{Config.who_can_apply_section.cta_button_text}<span class="usa-sr-only">(opens in new tab)</span></a>
+      <a id="who-can-apply-cta" target="_blank" href={Config.who_can_apply_section.cta_button_link} class="usa-button cta-button-primary margin-top-3">{Config.who_can_apply_section.cta_button_text}<span class="usa-sr-only">(opens in new tab)</span></a>
     </div>
   </section>
   <section id="project_journey" class="usa-graphic-list graphic_grid_section">
@@ -162,7 +162,7 @@ import * as Config from "../content/config.json"
                 {Config.how_to_apply_section.step_1.title}
               </h2>
               <p>
-                <a class="white-links" target="_blank" href={Config.how_to_apply_section.step_1.link}>{Config.how_to_apply_section.step_1.link_text}<span class="usa-sr-only">(opens in new tab)</span></a>
+                <a id="path-step-1-link" class="white-links" target="_blank" href={Config.how_to_apply_section.step_1.link}>{Config.how_to_apply_section.step_1.link_text}<span class="usa-sr-only">(opens in new tab)</span></a>
                 {Config.how_to_apply_section.step_1.description}
               </p>
             </div>
@@ -299,7 +299,7 @@ import * as Config from "../content/config.json"
       </div>
       <p class="usa-prose width-full margin-top-3">
         {Config.additional_engagement_section.description_1}
-        <a href={Config.additional_engagement_section.link_destination}>{Config.additional_engagement_section.link_text}</a>
+        <a id="additional-engagement-contact-link" href={Config.additional_engagement_section.link_destination}>{Config.additional_engagement_section.link_text}</a>
         {Config.additional_engagement_section.description_2}
       </p>
     </div>
@@ -322,7 +322,7 @@ import * as Config from "../content/config.json"
       </div>
       <div class="margin-y-1">
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_eligibility}</p>
-        <p class="usa-prose width-full">{Config.faq_section.answer_eligibility_1} <a href="#who_can_apply">{Config.faq_section.who_can_apply_anchor_text}</a> {Config.faq_section.answer_eligibility_2}</p>
+        <p class="usa-prose width-full">{Config.faq_section.answer_eligibility_1} <a id="faq-self-link-to-who-can-apply" href="#who_can_apply">{Config.faq_section.who_can_apply_anchor_text}</a> {Config.faq_section.answer_eligibility_2}</p>
       </div>
       <div class="margin-y-1">
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_other_states}</p>
@@ -330,8 +330,8 @@ import * as Config from "../content/config.json"
       </div>
       <div class="margin-y-1">
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_not_selected}</p>
-        <p class="usa-prose width-full">{Config.faq_section.answer_not_selected_1} <a href="#additional_oppurtunities">{Config.faq_section.additional_oppurtunities_anchor_text}</a> {Config.faq_section.answer_not_selected_2}</p>
-        <p class="usa-prose width-full">{Config.faq_section.answer_not_selected_3} <a href={Config.faq_section.mail_link}>{Config.faq_section.contact_us_text}</a></p>
+        <p class="usa-prose width-full">{Config.faq_section.answer_not_selected_1} <a id="faq-self-link-to-additional-oppurtunities" href="#additional_oppurtunities">{Config.faq_section.additional_oppurtunities_anchor_text}</a> {Config.faq_section.answer_not_selected_2}</p>
+        <p class="usa-prose width-full">{Config.faq_section.answer_not_selected_3} <a id="faq-contact-us-link" href={Config.faq_section.mail_link}>{Config.faq_section.contact_us_text}</a></p>
       </div>
 
     </div>
@@ -343,7 +343,7 @@ import * as Config from "../content/config.json"
       </div>
       <p class="usa-prose width-full margin-y-3">{Config.stay_informed_section.description}</p>
       <div class="full-mobile-button-container">
-        <a target="_blank" href={Config.stay_informed_section.email_signup_cta_link} class="usa-button cta-button-primary">{Config.stay_informed_section.email_signup_cta_text}<span class="usa-sr-only">(opens in new tab)</span></a>
+        <a id="stay-informed-cta" target="_blank" href={Config.stay_informed_section.email_signup_cta_link} class="usa-button cta-button-primary">{Config.stay_informed_section.email_signup_cta_text}<span class="usa-sr-only">(opens in new tab)</span></a>
       </div>
     </div>
   </section>
@@ -352,10 +352,10 @@ import * as Config from "../content/config.json"
       <div id="get-started-description" class=" grid-gap">
         <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0 text-accent-light-blue">{Config.bottom_callout.header}</h2>
         <p class="width-full usa-prose margin-top-3">{Config.bottom_callout.description_1}</p>
-        <p class="width-full usa-prose ">{Config.bottom_callout.description_2_1}<a class="white-links" href={Config.bottom_callout.mail_link}>{Config.bottom_callout.link_text}</a>{Config.bottom_callout.description_2_2}</p>
+        <p class="width-full usa-prose ">{Config.bottom_callout.description_2_1}<a id="get-started-contact-link" class="white-links" href={Config.bottom_callout.mail_link}>{Config.bottom_callout.link_text}</a>{Config.bottom_callout.description_2_2}</p>
       </div>
       <div class="get-started-button mobile-top-margin">
-        <a target="_blank" href={Config.bottom_callout.cta_button_link} class="usa-button cta-button-primary">{Config.bottom_callout.cta_button_text}<span class="usa-sr-only">(opens in new tab)</span></a>
+        <a id="get-started-cta-link" target="_blank" href={Config.bottom_callout.cta_button_link} class="usa-button cta-button-primary">{Config.bottom_callout.cta_button_text}<span class="usa-sr-only">(opens in new tab)</span></a>
       </div>
     </div>
 
@@ -363,7 +363,7 @@ import * as Config from "../content/config.json"
 </main>
 <footer class="usa-footer">
   <div class="grid-container usa-footer__return-to-top">
-    <a href="#">Return to top</a>
+    <a id="footer-self-link-return-to-top" href="#">Return to top</a>
   </div>
   <div class="end_footer_section padding-y-3">
     <div class="grid-container padding-y-0 margin-bottom-2">
@@ -374,24 +374,24 @@ import * as Config from "../content/config.json"
     <nav aria-label="Footer navigation">
       <div>
         <div class="grid-container grid-gap display-flex nav-footer-link-container">
-          <a href={Config.footer_bar.governor_link} class="nav-footer-link">{Config.footer_bar.governor_text}</a>
-          <a href={Config.footer_bar.lt_governor_link} class="nav-footer-link">{Config.footer_bar.lt_governor_text}</a>
-          <a href={Config.footer_bar.nj_home_link} class="nav-footer-link">{Config.footer_bar.nj_home_text}</a>
+          <a id="footer-bar-governor-link" href={Config.footer_bar.governor_link} class="nav-footer-link">{Config.footer_bar.governor_text}</a>
+          <a id="footer-bar-lt-governor-link" href={Config.footer_bar.lt_governor_link} class="nav-footer-link">{Config.footer_bar.lt_governor_text}</a>
+          <a id="footer-bar-nj-home-link" href={Config.footer_bar.nj_home_link} class="nav-footer-link">{Config.footer_bar.nj_home_text}</a>
         </div>
         <div class="grid-container grid-gap display-flex nav-footer-link-container">
-          <a href={Config.footer_bar.services_link} class="nav-footer-link">{Config.footer_bar.services_text}</a>
-          <a href={Config.footer_bar.faq_link} class="nav-footer-link">{Config.footer_bar.faq_text}</a>
-          <a href={Config.footer_bar.contact_us_link} class="nav-footer-link">{Config.footer_bar.contact_us_text}</a>
+          <a id="footer-bar-services-link" href={Config.footer_bar.services_link} class="nav-footer-link">{Config.footer_bar.services_text}</a>
+          <a id="footer-bar-faq-link" href={Config.footer_bar.faq_link} class="nav-footer-link">{Config.footer_bar.faq_text}</a>
+          <a id="footer-bar-contact-us-link" href={Config.footer_bar.contact_us_link} class="nav-footer-link">{Config.footer_bar.contact_us_text}</a>
         </div>
         <div class="grid-container grid-gap display-flex nav-footer-link-container">
-          <a href={Config.footer_bar.privacy_link} class="nav-footer-link">{Config.footer_bar.privacy_text}</a>
-          <a href={Config.footer_bar.legal_link} class="nav-footer-link">{Config.footer_bar.legal_text}</a>
-          <a href={Config.footer_bar.accessibility_link} class="nav-footer-link">{Config.footer_bar.accessibility_text}</a>
+          <a id="footer-bar-privacy-link" href={Config.footer_bar.privacy_link} class="nav-footer-link">{Config.footer_bar.privacy_text}</a>
+          <a id="footer-bar-legal-statement-link" href={Config.footer_bar.legal_link} class="nav-footer-link">{Config.footer_bar.legal_text}</a>
+          <a id="footer-bar-accessibility-link" href={Config.footer_bar.accessibility_link} class="nav-footer-link">{Config.footer_bar.accessibility_text}</a>
         </div>
       </div>
     </nav>
     <div class="grid-container padding-top-2">
-      <p class="usa-prose width-full">{Config.footer_bar.more_info_text} <a href={Config.footer_bar.visit_link} class="text-bold">{Config.footer_bar.visit_text}</a></p>
+      <p class="usa-prose width-full">{Config.footer_bar.more_info_text} <a id="footer-bar-visit-nj-link" href={Config.footer_bar.visit_link} class="text-bold">{Config.footer_bar.visit_text}</a></p>
       <p class="usa-prose width-full">{Config.footer_bar.disclaimer_text}</p>
     </div>
 
