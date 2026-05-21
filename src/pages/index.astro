@@ -96,10 +96,32 @@ import * as Config from "../content/config.json"
       <p class="width-full usa-prose">{Config.program_description.description_text_2}</p>
       <img id="permit_dashboard_demo_model" class="display-flex flex-align-center margin-x-auto" src="/permit_dashboard_demo_model.png" alt="permitting dashboard" />
       <p class="text-italic display-flex flex-justify-center width-full margin-y-1 mobile-top-margin">{Config.program_description.sub_image_text}</p>
-      <p class="width-full usa-prose">{Config.program_description.description_text_3}</p>
     </div>
   </section>
-  <section id="who_can_apply" class="secondary_section">
+  <section id="get_started" class="secondary_section">
+    <div class="grid-row grid-container usa-section padding-y-4 margin-x-auto">
+      <div class="width-full">
+        <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0">{Config.pilot_information_section.title}</h2>
+      </div>
+      <p class="usa-prose width-full">{Config.pilot_information_section.top_level_description}</p>
+      <div class="margin-top-0">
+        <ul class="usa-prose margin-x-1 bullet-point-container">
+          <li>{Config.pilot_information_section.agency_1}</li>
+          <li>{Config.pilot_information_section.agency_2}</li>
+          <li>{Config.pilot_information_section.agency_3}</li>
+        </ul>
+      </div>
+      <div class="width-full">
+        <h3 class="text-bold usa-prose">{Config.pilot_information_section.phase_1.header}</h3>
+        <p class="usa-prose width-full">{Config.pilot_information_section.phase_1.body}</p>
+      </div>
+      <div class="width-full">
+        <h3 class="text-bold usa-prose">{Config.pilot_information_section.phase_2.header}</h3>
+        <p class="usa-prose width-full">{Config.pilot_information_section.phase_2.body}</p>
+      </div>
+    </div>
+  </section>
+  <section id="who_can_apply">
     <div class="grid-row grid-container margin-x-auto bullet-point-container padding-y-4">
       <div class="width-full">
         <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0">{Config.who_can_apply_section.title}</h2>
@@ -127,19 +149,7 @@ import * as Config from "../content/config.json"
           <li>{Config.who_can_apply_section.timelines.bullet_point_2}</li>
         </ul>
       </div>
-      <div>
-        <p class="usa-prose text-bold">{Config.who_can_apply_section.application_agreements.title}</p>
-        <ul class="flex-grow usa-prose margin-x-1">
-          <li>{Config.who_can_apply_section.application_agreements.bullet_point_1}</li>
-          <li>
-            {Config.who_can_apply_section.application_agreements.bullet_point_2_1}
-            <a id="who-can-apply-self-link" href={Config.who_can_apply_section.application_agreements.link}>{Config.who_can_apply_section.application_agreements.link_title}</a>
-            {Config.who_can_apply_section.application_agreements.bullet_point_2_2}
-          </li>
-        </ul>
-      </div>
-      <p class="usa-prose width-full">{Config.who_can_apply_section.submission_date}</p>
-      <a id="who-can-apply-cta" target="_blank" href={Config.who_can_apply_section.cta_button_link} class="usa-button cta-button-primary margin-top-3">{Config.who_can_apply_section.cta_button_text}<span class="usa-sr-only">(opens in new tab)</span></a>
+      <p class="usa-prose width-full">{Config.who_can_apply_section.submission_date} <a href={Config.who_can_apply_section.link}>{Config.who_can_apply_section.link_title}</a></p>
     </div>
   </section>
   <section id="project_journey" class="usa-graphic-list graphic_grid_section">
@@ -162,7 +172,6 @@ import * as Config from "../content/config.json"
                 {Config.how_to_apply_section.step_1.title}
               </h2>
               <p>
-                <a id="path-step-1-link" class="white-links" target="_blank" href={Config.how_to_apply_section.step_1.link}>{Config.how_to_apply_section.step_1.link_text}<span class="usa-sr-only">(opens in new tab)</span></a>
                 {Config.how_to_apply_section.step_1.description}
               </p>
             </div>
@@ -299,8 +308,11 @@ import * as Config from "../content/config.json"
       </div>
       <p class="usa-prose width-full margin-top-3">
         {Config.additional_engagement_section.description_1}
-        <a id="additional-engagement-contact-link" href={Config.additional_engagement_section.link_destination}>{Config.additional_engagement_section.link_text}</a>
+      </p>
+      <p class="usa-prose width-full margin-top-3">
         {Config.additional_engagement_section.description_2}
+        <a id="additional-engagement-contact-link" href={Config.additional_engagement_section.link_destination}>{Config.additional_engagement_section.link_text}</a>
+        {Config.additional_engagement_section.description_3}
       </p>
     </div>
   </section>
@@ -310,15 +322,73 @@ import * as Config from "../content/config.json"
         <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0">{Config.faq_section.title}</h2>
       </div>
       <div class="margin-y-1">
+        <p class="usa-prose width-full text-bold">{Config.faq_section.question_submission}</p>
+        <p class="usa-prose width-full">
+          {Config.faq_section.answer_submission}
+        </p>
+      </div>
+      <div class="margin-y-1">
+        <p class="usa-prose width-full text-bold">{Config.faq_section.question_confirmation}</p>
+        <p class="usa-prose width-full">
+          {Config.faq_section.answer_confirmation}
+          <a id="faq-application-recieved-contact-link" href={Config.faq_section.mail_link}>{Config.faq_section.hyperlink_text_confirmation}</a>
+        </p>
+      </div>
+      <div class="margin-y-1">
+        <p class="usa-prose width-full text-bold">{Config.faq_section.question_missed_deadline}</p>
+        <div class="bullet-point-container">
+          <p class="usa-prose width-full">
+          {Config.faq_section.answer_missed_dealine_top_level}
+          </p>
+          <ul class="flex-grow usa-prose margin-x-1">
+            <li>
+              <div class="margin-top-2">
+                <p class="usa-prose width-full">
+                  {Config.faq_section.answer_missed_deadline_3_1}
+                </p>
+                <p class="usa-prose width-full margin-top-0">
+                  {Config.faq_section.answer_missed_deadline_1_1}
+                  <a href={Config.faq_section.mail_link}>{Config.faq_section.answer_missed_deadline_contact_text}</a>
+                  {Config.faq_section.answer_missed_deadline_1_2}
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="margin-top-2">
+                <p class="usa-prose width-full">
+                  {Config.faq_section.answer_missed_deadline_2_subhead}
+                </p>
+                <p class="usa-prose width-full margin-top-0">
+                  {Config.faq_section.answer_missed_deadline_2}
+                </p>
+              </div>
+
+            </li>
+            <li>
+              <div class="margin-top-2">
+                <p class="usa-prose width-full">
+                  {Config.faq_section.answer_missed_deadline_3_1}
+                </p>
+                <p class="usa-prose width-full margin-top-0">
+                <a href={Config.faq_section.mail_link}>{Config.faq_section.answer_missed_deadline_contact_text}</a>
+                  {Config.faq_section.answer_missed_deadline_3_2}
+              </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="margin-y-1">
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_approval}</p>
-        <p class="usa-prose width-full">{Config.faq_section.answer_approval}</p>
+        <p class="usa-prose width-full">
+          {Config.faq_section.answer_approval}
+        </p>
       </div>
       <div class="margin-y-1">
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_selection}</p>
         <p class="usa-prose width-full">{Config.faq_section.answer_selection_1}</p>
         <p class="usa-prose width-full">{Config.faq_section.answer_selection_2}</p>
         <p class="usa-prose width-full">{Config.faq_section.answer_selection_3}</p>
-        <p class="usa-prose width-full">{Config.faq_section.answer_selection_4}</p>
       </div>
       <div class="margin-y-1">
         <p class="usa-prose width-full text-bold">{Config.faq_section.question_eligibility}</p>
@@ -346,19 +416,6 @@ import * as Config from "../content/config.json"
         <a id="stay-informed-cta" target="_blank" href={Config.stay_informed_section.email_signup_cta_link} class="usa-button cta-button-primary">{Config.stay_informed_section.email_signup_cta_text}<span class="usa-sr-only">(opens in new tab)</span></a>
       </div>
     </div>
-  </section>
-  <section id="get_started" class="graphic_grid_section">
-    <div id="get-started-section" class="grid-container display-flex padding-y-4">
-      <div id="get-started-description" class=" grid-gap">
-        <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0 text-accent-light-blue">{Config.bottom_callout.header}</h2>
-        <p class="width-full usa-prose margin-top-3">{Config.bottom_callout.description_1}</p>
-        <p class="width-full usa-prose ">{Config.bottom_callout.description_2_1}<a id="get-started-contact-link" class="white-links" href={Config.bottom_callout.mail_link}>{Config.bottom_callout.link_text}</a>{Config.bottom_callout.description_2_2}</p>
-      </div>
-      <div class="get-started-button mobile-top-margin">
-        <a id="get-started-cta-link" target="_blank" href={Config.bottom_callout.cta_button_link} class="usa-button cta-button-primary">{Config.bottom_callout.cta_button_text}<span class="usa-sr-only">(opens in new tab)</span></a>
-      </div>
-    </div>
-
   </section>
 </main>
 <footer class="usa-footer">
@@ -394,7 +451,6 @@ import * as Config from "../content/config.json"
       <p class="usa-prose width-full">{Config.footer_bar.more_info_text} <a id="footer-bar-visit-nj-link" href={Config.footer_bar.visit_link} class="text-bold">{Config.footer_bar.visit_text}</a></p>
       <p class="usa-prose width-full">{Config.footer_bar.disclaimer_text}</p>
     </div>
-
   </div>
 </footer>
 </body>
