@@ -1,7 +1,7 @@
 {
   "hero": {
     "hero_cta_title": "Sign Up for Emails",
-    "hero_cta_link": "https://forms.cloud.microsoft/g/Q9qgbJ5mvi",
+    "hero_cta_link": "https://public.govdelivery.com/accounts/NJGOV/signup/49470",
     "hero_cta_body_text_1": "New Jersey is piloting an online permitting dashboard that helps developers, businesses, and nonprofits track their permit applications in one place. The dashboard will focus on housing, energy, and commercial real estate projects. It will expand to include more project types over time.",
     "hero_cta_body_text_2": "Applications for the 2026 pilot are now closed. The State is reviewing submissions and will randomly select up to 10 projects by mid-June 2026. Sign up below to get email updates about the pilot and the dashboard.",
     "hero_title": "Selecting Projects for the 2026 Permitting Dashboard Pilot"
@@ -159,7 +159,7 @@
     "disclaimer_text": "The Permitting Dashboard pilot does not confer any enforceable rights on any party, and it does not guarantee any particular outcome for entities that submit their projects or are selected to participate in the pilot."
   },
   "page": {
-    "title": "New Jersey Permitting Dashboard | Apply for the Pilot",
-    "description": "The New Jersey Permitting Dashboard helps developers, businesses, and nonprofits track permits across State agencies. Apply for the 2026 pilot by May 21."
+    "title": "New Jersey Permitting Dashboard | 2026 Pilot Program",
+    "description": "The New Jersey Permitting Dashboard Pilot lets developers, businesses, and nonprofits track permit applications across State agencies in one place."
   }
 }
