@@ -1,0 +1,25 @@
+<!-- Google Analytics -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-MQW66RVY5X"></script>
+<script is:inline>
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  // biome-ignore lint/complexity/noArguments: Google Analytics expects an Arguments object.
+  window.dataLayer.push(arguments);
+}
+gtag("js", new Date());
+gtag("config", "G-MQW66RVY5X");
+</script>
+
+<!-- Google Tag Manager -->
+<script is:inline>
+((window, document, tagName, dataLayerName, containerId) => {
+  window[dataLayerName] = window[dataLayerName] || [];
+  window[dataLayerName].push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const firstScript = document.getElementsByTagName(tagName)[0];
+  const script = document.createElement(tagName);
+  const dataLayerQuery = dataLayerName !== "dataLayer" ? `&l=${dataLayerName}` : "";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${containerId}${dataLayerQuery}`;
+  firstScript.parentNode.insertBefore(script, firstScript);
+})(window, document, "script", "dataLayer", "GTM-WC35BQ2B");
+</script>

@@ -208,7 +208,10 @@ $RECYCLE.BIN/
 dist/
 # generated types
 .astro/
+# browser test output
+blob-report/
+playwright-report/
+test-results/
 
 ## IDE Specific
 .idea
-

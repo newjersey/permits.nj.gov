@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import ExternalLink from "./ExternalLink.astro";
+
+type Engagement = CollectionEntry<"pages">["data"]["engagement"];
+
+interface Props {
+  engagement: Engagement;
+}
+
+const { engagement } = Astro.props;
+---
+
+<section
+  class="section section-tinted"
+  id="additional-opportunities"
+  aria-labelledby="engagement-title"
+>
+  <div class="grid-container">
+    <h2 class="font-heading-xl margin-top-0" id="engagement-title">{engagement.title}</h2>
+    <p class="usa-prose width-full">{engagement.advisoryGroup}</p>
+    <p class="usa-prose width-full">
+      {engagement.feedbackIntro}
+      <ExternalLink href={engagement.feedbackLink.href}
+        >{engagement.feedbackLink.label}</ExternalLink
+      >
+      {engagement.feedbackOutro}
+    </p>
+    <h3 class="font-heading-lg updates-title">{engagement.updatesTitle}</h3>
+    <p class="usa-prose width-full">{engagement.updatesDescription}</p>
+    <ExternalLink class="usa-button primary-button" href={engagement.cta.href} newTab
+      >{engagement.cta.label}</ExternalLink
+    >
+  </div>
+</section>
+
+<style>
+.updates-title {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 39.99rem) {
+  .primary-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+</style>

@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import ExternalLink from "./ExternalLink.astro";
+
+type Footer = CollectionEntry<"pages">["data"]["footer"];
+
+interface Props {
+  footer: Footer;
+}
+
+const { footer } = Astro.props;
+---
+
+<footer class="usa-footer">
+  <div class="grid-container usa-footer__return-to-top">
+    <a class="text-bold" href="#top">Return to top</a>
+  </div>
+  <div class="footer-main">
+    <div class="grid-container footer-brand">
+      <img src="/nj_state_seal.png" alt="New Jersey state seal" width="30" height="30">
+      <p>{footer.siteName}</p>
+      <p class="footer-description">{footer.siteDescription}</p>
+    </div>
+    <nav class="grid-container footer-nav" aria-label="Footer navigation">
+      {footer.links.map((link) => (
+          <ExternalLink href={link.href}>{link.label}</ExternalLink>
+        ))}
+    </nav>
+    <div class="grid-container footer-legal">
+      <p class="usa-prose width-full">
+        {footer.moreInfo} <ExternalLink href={footer.visit.href}>{footer.visit.label}</ExternalLink>
+      </p>
+      <p class="usa-prose width-full">{footer.disclaimer}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.footer-main {
+  padding-block: 2rem;
+  color: white;
+  background: #1a1b1c;
+}
+
+.footer-main :global(a),
+.footer-main :global(a:visited),
+.footer-main :global(a:hover),
+.footer-main :global(a:active) {
+  color: white;
+}
+
+.footer-brand p {
+  margin-block: 0.5rem 0;
+}
+
+.footer-brand .footer-description {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-block: 2rem;
+}
+
+.footer-legal .usa-prose {
+  color: white;
+}
+
+@media (max-width: 39.99rem) {
+  .footer-nav {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

@@ -1,11 +1,15 @@
 {
   "recommendations": [
-    "esbenp.prettier-vscode",
+    "astro-build.astro-vscode",
+    "biomejs.biome",
     "editorconfig.editorconfig",
     "streetsidesoftware.code-spell-checker",
     "eamodio.gitlens",
-    "dbaeumer.vscode-eslint",
     "ms-vscode.vscode-json"
   ],
-  "unwantedRecommendations": ["hookyqr.beautify"]
+  "unwantedRecommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "hookyqr.beautify"
+  ]
 }
