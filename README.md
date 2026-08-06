@@ -1,46 +1,171 @@
-# Astro Starter Kit: Minimal
+# Permits.NJ.gov
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+This repository contains the public information site for New Jersey's 2026 Permitting Dashboard
+Pilot. The pilot gives developers, businesses, and nonprofits a single place to track permit
+applications for ten selected housing, energy, and commercial real estate projects. This site
+explains the pilot and publishes the selected projects; it is a statically generated
+[Astro](https://astro.build/) site built on [Grove](https://grove.nj.gov), New Jersey's design
+system.
+
+![The Permits.NJ.gov homepage: a New Jersey masthead above a hero panel reading "Launching the 2026 New Jersey Permitting Dashboard Pilot" with a Sign Up for Pilot Updates button.](docs/screenshot.webp)
+
+## Environments
+
+AWS Amplify builds and publishes the site on every push. Each branch is linked to one environment:
+
+| Branch | Environment | URL |
+| --- | --- | --- |
+| `main` | Staging | [staging.permits.nj.gov](https://staging.permits.nj.gov) |
+| `release` | Production | [permits.nj.gov](https://permits.nj.gov) |
+
+`pnpm build` produces the static site in `dist/`, which is what Amplify publishes. The `ci` workflow
+runs on pull requests to `main` and on pushes to `main`.
+
+## Releasing
+
+Merge to `main` first and confirm the change on staging. Then promote `main` to `release`:
 
 ```sh
-pnpm create astro@latest -- --template minimal
+git fetch origin
+git switch release
+git merge --ff-only origin/main
+git push origin release
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Amplify picks up the push and deploys to production; verify the change on
+[permits.nj.gov](https://permits.nj.gov) afterward.
 
-## 🚀 Project Structure
+`--ff-only` is deliberate. If `release` has drifted from `main`, the merge fails instead of creating a
+merge commit, which is the signal to stop and reconcile the branches by hand.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Getting started
+
+Requires Node.js 24 (see `.nvmrc`). Corepack ships with Node.js and installs the pnpm version pinned
+in `package.json`.
+
+```sh
+corepack enable
+pnpm install
+pnpm dev
+```
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the local Astro development server |
+| `pnpm build` | Build the production site into `dist/` |
+| `pnpm preview` | Serve the production build locally |
+| `pnpm check` | Run Biome, Astro type checking, and CSpell |
+| `pnpm test` | Run desktop and mobile Playwright and axe tests |
+| `pnpm format` | Format supported files with Biome |
+| `pnpm clean` | Remove build output, test artifacts, and local caches |
+
+Run `pnpm check`, `pnpm build`, and `pnpm test` before opening a pull request. The same checks run in
+GitHub Actions.
+
+To run a single gate instead of the whole `check` chain:
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm check:biome` | Lint and check formatting with Biome |
+| `pnpm check:types` | Validate templates and collection types with Astro Check |
+| `pnpm check:spelling` | Check spelling with CSpell |
+| `pnpm lint` | Lint only, without the formatting check |
+| `pnpm format:check` | Report formatting problems without writing changes |
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── assets/          # Images and icons processed by Astro
+├── components/      # Stateless page sections and shared UI
+├── content/         # Editor-facing page, project, and FAQ content
+├── content.config.ts
+├── layouts/         # Shared document structure and metadata
+├── pages/           # File-based routes; index.astro is the only route
+└── styles/          # Site-wide additions to Grove
+public/              # Files served verbatim, such as favicons and robots.txt
+tests/               # Playwright browser and accessibility tests
+docs/                # Repository documentation assets
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a
-route based on its file name.
+The site is static HTML. There is no client-side framework and no application JavaScript.
 
-There's nothing special about `src/components/`, but that's where we like to put any
-Astro/React/Vue/Svelte/Preact components.
+## Content
 
-Any static assets, like images, can be placed in the `public/` directory.
+Most approved messaging can be changed without editing a component:
 
-## 🧞 Commands
+- General page content and metadata: `src/content/pages/home.json`
+- Pilot projects: one JSON file per project in `src/content/projects/`
+- FAQ questions and answers: one Markdown file per entry in `src/content/faqs/`
 
-All commands are run from the root of the project, from a terminal:
+`src/content.config.ts` defines and validates all three collections during development and builds, so
+a malformed entry fails the build rather than reaching the site. The numeric `order` field controls
+display sequence. See [CONTRIBUTING.md](CONTRIBUTING.md) for content conventions.
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+Images imported from `src/assets/` are optimized by Astro at build time. Files that need a stable
+public filename, such as favicons and social sharing images, live in `public/`.
 
-## 👀 Want to learn more?
+## Architecture
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our
-[Discord server](https://astro.build/chat).
+- **Astro**, building to static HTML with no adapter and no runtime backend
+- **[Grove](https://grove.nj.gov)** as the design-system baseline, delivered by the
+  `@newjersey/njwds` package, with site-specific additions in `src/styles/global.css`
+- **Typed content collections** validated by Zod schemas in `src/content.config.ts`
+- **`@astrojs/sitemap`** for sitemap generation and **`sharp`** for image optimization
+- **No environment variables**; the site takes no runtime configuration
+
+`src/pages/index.astro` loads and sorts the content collections, then composes the page from focused
+Astro components. `src/layouts/BaseLayout.astro` owns the document shell, metadata, analytics, global
+Grove styles, and skip navigation.
+
+## Testing and quality
+
+- **Biome** handles formatting and linting, including experimental Astro file support.
+- **Astro Check** validates templates and collection types.
+- **CSpell** catches copy errors across source and documentation.
+- **Playwright** tests the production build at desktop and mobile viewports, verifying primary page
+  content, image loading, local links, and safe new-tab links.
+- **`@axe-core/playwright`** asserts WCAG 2.1 A and AA rules against the built page.
+
+A Husky pre-commit hook runs `lint-staged` as a fast local guard. It is not a substitute for the full
+checks.
+
+## Accessibility
+
+The site targets WCAG 2.1 AA. Automated axe checks run in CI on every pull request, but they do not
+cover everything: reviewers are also expected to verify keyboard navigation, visible focus, heading
+order, and responsive behavior, as listed in the
+[pull request template](.github/pull_request_template.md).
+
+## Contributing
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — development workflow, content and component conventions,
+  dependency and pull request expectations
+- [SECURITY.md](SECURITY.md) — how to report a vulnerability
+- [Issue templates](.github/ISSUE_TEMPLATE) — bug reports and tasks
+
+## About the pilot
+
+The Permitting Dashboard Pilot is run with the Governor's Cross-Agency Permitting Team and involves
+the New Jersey Department of Environmental Protection (DEP), the Department of Transportation (DOT),
+and the Department of Community Affairs (DCA). The State randomly selected the ten projects tracked in
+the pilot, and it will expand to more projects and project types throughout 2026.
+
+Eligible projects that applied but were not selected can participate in the broader advisory group,
+which provides feedback and recommendations to the Cross-Agency Permitting Team. Input is welcome from
+all New Jerseyans, whether or not they applied:
+
+- Share feedback at [permits@nj.gov](mailto:permits@nj.gov)
+- [Sign up for email updates](https://public.govdelivery.com/accounts/NJGOV/signup/49470) about future
+  phases
+
+The pilot does not confer any enforceable rights on any party, and it does not guarantee any
+particular outcome for entities that submit their projects or are selected to participate.
+
+## License
+
+Code in this repository is licensed under the [MIT License](LICENSE).

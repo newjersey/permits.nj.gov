@@ -1,30 +1,28 @@
-## Link to ticket
+## Related work
 
-This commit resolves {replace with ticket link placeholder}
+Closes #
 
-## What was done?
+## Summary
 
-- Explain the implementation goals being solved or the feature with the reviewer in mind
-- Mention any relevant issues, insights, or alternatives considered to be shared with the reviewer.
+- What changed and why?
+- Note decisions, tradeoffs, or follow-up work a reviewer should know about.
 
-## Accessibility
+## Verification
 
-- [ ] I have made sure this works with a screenreader!
-- [ ] I have checked this with the [WAVE extension](https://wave.webaim.org/extension/).
+- [ ] `pnpm check`
+- [ ] `pnpm build`
+- [ ] `pnpm test`
+- [ ] I tested relevant keyboard and responsive behavior manually.
 
-## Steps to test
+Describe any additional manual test steps and test data:
 
-- Describe how a reviewer should test the changes, including:
-  - Unit/integration/manual tests
-  - Test data used
-  - New migrations or libraries
+## Content and accessibility
 
-## Screenshots (for visual changes)
+- [ ] Approved messaging is unchanged, or content changes are identified for review.
+- [ ] Heading order, link purpose, image alternatives, focus behavior, and color contrast were
+      considered.
+- [ ] New dependencies and client-side JavaScript are necessary and explained above.
 
-- Before
-- After
+## Screenshots
 
-## Notes
-
-Any additional information about changes to approach or new patterns? Any future development
-considerations or refactorings?
+Include desktop and mobile before/after screenshots for visual changes.

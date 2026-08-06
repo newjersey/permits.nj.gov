@@ -1,0 +1,115 @@
+---
+import { Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import heroImage from "../assets/images/hero.png";
+import ExternalLink from "./ExternalLink.astro";
+
+type Hero = CollectionEntry<"pages">["data"]["hero"];
+
+interface Props {
+  hero: Hero;
+}
+
+const { hero } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media" aria-hidden="true">
+    <Picture
+      src={heroImage}
+      alt=""
+      formats={["avif"]}
+      fallbackFormat="webp"
+      widths={[640, 960, 1440, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="grid-container hero-content">
+    <div class="usa-hero__callout hero-callout">
+      <h1 class="usa-hero__heading" id="hero-title">
+        <span class="usa-hero__heading--alt">{hero.title}</span>
+      </h1>
+      {hero.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <ExternalLink class="usa-button primary-button" href={hero.cta.href} newTab
+        >{hero.cta.label}</ExternalLink
+      >
+    </div>
+  </div>
+</section>
+
+<style>
+.hero {
+  position: relative;
+  min-height: 34rem;
+  overflow: hidden;
+  background: #4b4c50;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 16%);
+  content: "";
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media :global(picture),
+.hero-media :global(img) {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-media :global(img) {
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 34rem;
+  padding-block: 3rem;
+}
+
+.hero-callout {
+  max-width: 39rem;
+  color: white;
+  background: var(--color-navy);
+}
+
+.hero-callout p {
+  max-width: none;
+}
+
+@media (max-width: 39.99rem) {
+  .hero,
+  .hero-content {
+    min-height: 0;
+  }
+
+  .hero-content {
+    justify-content: center;
+    padding-block: 2rem;
+  }
+
+  .hero-callout {
+    width: 100%;
+    max-width: 32rem;
+  }
+
+  .primary-button {
+    width: 100%;
+    margin-top: 1rem;
+    text-align: center;
+  }
+}
+</style>

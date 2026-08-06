@@ -1,0 +1,125 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import stateLogo from "../assets/images/nj-state-logo.png";
+import ExternalLink from "./ExternalLink.astro";
+
+type Government = CollectionEntry<"pages">["data"]["government"];
+
+interface Props {
+  government: Government;
+}
+
+const { government } = Astro.props;
+---
+
+<header>
+  <section class="nj-banner" aria-label="Official government website">
+    <div class="nj-banner__header">
+      <div class="nj-banner__inner site-container">
+        <img
+          class="nj-banner__header-seal"
+          src="/nj_state_seal.png"
+          alt="New Jersey state seal"
+          width="30"
+          height="30"
+        >
+        <div class="grid-col-fill">
+          <ExternalLink id="official-site-of-nj-link" href={government.officialSiteHref} newTab>
+            {government.officialSiteLabel}
+          </ExternalLink>
+        </div>
+        <ul class="government-links">
+          <li>
+            <ExternalLink href="https://nj.gov/governor/" newTab
+              >{government.governorLine}</ExternalLink
+            >
+          </li>
+          <li>
+            <ExternalLink class="updates-link" href={government.updates.href} newTab>
+              <svg aria-hidden="true" class="mail-icon" viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"
+                ></path>
+              </svg>
+              {government.updates.label}
+            </ExternalLink>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="brand site-container">
+    <Image src={stateLogo} alt="" width={60} height={60} />
+    <div>
+      <p>{government.brand}</p>
+      <p class="governor-name">{government.governorName}</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.government-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.updates-link {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.mail-icon {
+  flex: 0 0 auto;
+  margin-right: 0.25rem;
+  fill: currentColor;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 2rem;
+}
+
+.brand p {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.brand .governor-name {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+@media (max-width: 39.99rem) {
+  .nj-banner__inner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .government-links {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-left: 2.5rem;
+  }
+
+  .brand {
+    padding-block: 1.5rem;
+  }
+
+  .brand p {
+    font-size: 1.25rem;
+  }
+}
+</style>

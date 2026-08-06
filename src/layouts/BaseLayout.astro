@@ -1,0 +1,42 @@
+---
+import "@newjersey/njwds/dist/css/styles.css";
+import "../styles/global.css";
+
+import AnalyticsHead from "../components/AnalyticsHead.astro";
+import AnalyticsNoScript from "../components/AnalyticsNoScript.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const openGraphImage = new URL("/open_graph.jpg", Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonicalUrl}>
+    <link rel="sitemap" href="/sitemap-index.xml">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta property="og:title" content={title}>
+    <meta property="og:type" content="website">
+    <meta property="og:image" content={openGraphImage}>
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:description" content={description}>
+    <AnalyticsHead />
+  </head>
+  <body id="top">
+    <AnalyticsNoScript />
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+    <slot />
+  </body>
+</html>
