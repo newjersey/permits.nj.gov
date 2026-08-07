@@ -1,0 +1,129 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const linkSchema = z.object({
+  label: z.string().min(1),
+  href: z.string().min(1),
+});
+
+const pages = defineCollection({
+  loader: glob({ base: "./src/content/pages", pattern: "**/*.json" }),
+  schema: z.object({
+    metadata: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+    }),
+    government: z.object({
+      officialSiteLabel: z.string().min(1),
+      officialSiteHref: z.url(),
+      governorLine: z.string().min(1),
+      updates: linkSchema,
+      brand: z.string().min(1),
+      governorName: z.string().min(1),
+    }),
+    hero: z.object({
+      title: z.string().min(1),
+      paragraphs: z.array(z.string().min(1)).min(1),
+      cta: linkSchema,
+    }),
+    projects: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      agencies: z.array(z.string().min(1)).min(1),
+      headers: z.object({
+        company: z.string().min(1),
+        name: z.string().min(1),
+        type: z.string().min(1),
+        location: z.string().min(1),
+        agencies: z.string().min(1),
+      }),
+    }),
+    about: z.object({
+      title: z.string().min(1),
+      paragraphs: z.array(z.string().min(1)).min(1),
+      imageCaption: z.string().min(1),
+    }),
+    journey: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      disclaimer: z.string().min(1),
+      steps: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            description: z.string().min(1),
+            icon: z.enum(["onboard", "prepare", "submit", "track", "feedback"]),
+          }),
+        )
+        .min(1),
+    }),
+    engagement: z.object({
+      title: z.string().min(1),
+      advisoryGroup: z.string().min(1),
+      feedbackIntro: z.string().min(1),
+      feedbackLink: linkSchema,
+      feedbackOutro: z.string().min(1),
+      updatesTitle: z.string().min(1),
+      updatesDescription: z.string().min(1),
+      cta: linkSchema,
+    }),
+    faqTitle: z.string().min(1),
+    footer: z.object({
+      siteName: z.string().min(1),
+      siteDescription: z.string().min(1),
+      links: z.array(linkSchema).min(1),
+      moreInfo: z.string().min(1),
+      visit: linkSchema,
+      disclaimer: z.string().min(1),
+    }),
+  }),
+});
+
+const permitStatusSchema = z.enum(["In Progress", "Approved", "Pre-Application", "Not Needed"]);
+
+const projects = defineCollection({
+  loader: glob({ base: "./src/content/projects", pattern: "**/*.json" }),
+  schema: z.object({
+    order: z.number().int().positive(),
+    company: z.string().min(1),
+    name: z.string().min(1),
+    type: z.string().min(1),
+    category: z.enum(["Housing", "Energy", "Commercial"]),
+    location: z.string().min(1),
+    agencies: z.array(z.enum(["DEP", "DOT", "DCA"])).min(1),
+    permits: z
+      .array(
+        z.object({
+          name: z.string().min(1),
+          agency: z.enum(["DEP", "DOT", "DCA"]),
+          status: permitStatusSchema,
+        }),
+      )
+      .min(1),
+  }),
+});
+
+const projectDetailsPage = defineCollection({
+  loader: glob({ base: "./src/content/project-details", pattern: "*.json" }),
+  schema: z.object({
+    metadata: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+    }),
+    title: z.string().min(1),
+    description: z.string().min(1),
+    expandAllLabel: z.string().min(1),
+    collapseAllLabel: z.string().min(1),
+  }),
+});
+
+const faqs = defineCollection({
+  loader: glob({ base: "./src/content/faqs", pattern: "**/*.md" }),
+  schema: z.object({
+    order: z.number().int().positive(),
+    question: z.string().min(1),
+  }),
+});
+
+export const collections = { pages, projects, faqs, projectDetailsPage };

@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "title": "New Jersey Permitting Dashboard | 2026 Pilot Program",
+    "description": "The New Jersey Permitting Dashboard Pilot lets developers, businesses, and nonprofits track permit applications across State agencies in one place."
+  },
+  "government": {
+    "officialSiteLabel": "Official Site of the State of New Jersey",
+    "officialSiteHref": "https://nj.gov",
+    "governorLine": "Governor Mikie Sherrill • Lt. Governor Dr. Dale G. Caldwell",
+    "updates": {
+      "label": "Get Updates",
+      "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
+    },
+    "brand": "State of New Jersey",
+    "governorName": "Governor Mikie Sherrill"
+  },
+  "hero": {
+    "title": "Launching the 2026 New Jersey Permitting Dashboard Pilot",
+    "paragraphs": [
+      "New Jersey is piloting an online permitting dashboard that helps developers, businesses, and nonprofits track their permit applications in one place. The pilot is focused on 10 housing, energy, and commercial real estate projects. It will scale to include a greater number of projects and project types throughout 2026.",
+      "In June, the State randomly selected the 10 projects whose permits will be tracked in the pilot. The permitting dashboard is now live for these projects. This page will show project information and permit updates as the 10 pilot projects move through the permitting process."
+    ],
+    "cta": {
+      "label": "Sign Up for Pilot Updates",
+      "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
+    }
+  },
+  "projects": {
+    "title": "2026 Pilot Projects",
+    "description": "The State received 31 applications and randomly selected 10 projects to participate in the pilot. Selected projects span 9 counties and require permits from these agencies:",
+    "agencies": [
+      "New Jersey Department of Environmental Protection (DEP)",
+      "New Jersey Department of Transportation (DOT)",
+      "New Jersey Department of Community Affairs (DCA)"
+    ],
+    "headers": {
+      "company": "Company",
+      "name": "Project Name",
+      "type": "Project Type",
+      "location": "Location",
+      "agencies": "Agencies"
+    }
+  },
+  "about": {
+    "title": "About the New Jersey Permitting Dashboard Pilot",
+    "paragraphs": [
+      "Development projects in New Jersey often need multiple permits from various State agencies. The application and review process can be long and complex. When permits take too long to process, projects cost more money and take longer to finish. This slows down critical projects across the State, like affordable housing and power generation.",
+      "The New Jersey Permitting Dashboard aims to make the permitting process more transparent and accountable for all applicants. Project developers will be able to track their permit applications across State agencies in one place. The dashboard will show target due dates, next steps, and status updates for each of an applicant’s permits. This will help reduce permitting delays, saving time and money so important projects get built faster across New Jersey."
+    ],
+    "imageCaption": "This image shows a sample of what the Permitting Dashboard could look like for a solar energy project once fully developed. The dashboard is still in its pilot phase and may change before full public release. Participant feedback will help us make the dashboard better."
+  },
+  "journey": {
+    "title": "What to Expect During the Pilot",
+    "description": "The permitting dashboard pilot launched in June 2026. Here's what will happen over the coming months:",
+    "steps": [
+      {
+        "title": "Attend Onboarding Meetings",
+        "description": "Selected projects will meet with Governor's Office staff and agency Permit Coordinators. These meetings will provide an overview of the pilot process.",
+        "icon": "onboard"
+      },
+      {
+        "title": "Complete the Pre-Application Process",
+        "description": "Projects will submit pre-application checklists to agencies. These checklists help agencies understand what permits a project needs before it applies. Projects will then meet with agency permit reviewers to confirm their permit requirements. They will also discuss any changes needed to comply with State regulations. This process follows agencies’ normal pre-application process.",
+        "icon": "prepare"
+      },
+      {
+        "title": "Submit Permit Applications",
+        "description": "Projects will apply for necessary permits following normal agency processes. Each project can track its DEP, DOT, and DCA permits in one dashboard.",
+        "icon": "submit"
+      },
+      {
+        "title": "Track Permits",
+        "description": "As projects move through the permitting process, the State will update the dashboard with the status and timeline for each permit.",
+        "icon": "track"
+      },
+      {
+        "title": "Share Feedback",
+        "description": "Pilot participants will share feedback about their experience to help improve the State permitting process.",
+        "icon": "feedback"
+      }
+    ],
+    "disclaimer": "All pilot projects must meet standard permit requirements. The dashboard provides transparency and accountability during the State permitting process. It does not change approval timelines or criteria for individual projects."
+  },
+  "engagement": {
+    "title": "Additional Opportunities for Engagement",
+    "advisoryGroup": "All eligible projects that applied for the dashboard pilot but were not randomly selected can participate in the broader advisory group. The goal of this group is to provide feedback and recommendations to the Governor’s Cross-Agency Permitting Team to improve the State permitting process.",
+    "feedbackIntro": "We also welcome input from all New Jerseyans on how to improve the State permitting process. Residents can share feedback even if they did not apply for the dashboard pilot.",
+    "feedbackLink": {
+      "label": "Contact us at permits@nj.gov",
+      "href": "mailto:permits@nj.gov"
+    },
+    "feedbackOutro": "to share your thoughts.",
+    "updatesTitle": "Stay Informed About Future Phases",
+    "updatesDescription": "Sign up to receive email updates as New Jersey expands the permitting dashboard to more projects in the future. We'll send information with updates on the permitting dashboard or other key State permitting announcements.",
+    "cta": {
+      "label": "Sign Up For Emails",
+      "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
+    }
+  },
+  "faqTitle": "Frequently Asked Questions",
+  "footer": {
+    "siteName": "Permits.NJ.gov",
+    "siteDescription": "An official website of the State of New Jersey",
+    "links": [
+      {
+        "label": "Governor Mikie Sherrill",
+        "href": "https://nj.gov/governor/"
+      },
+      {
+        "label": "Lt. Governor Dr. Dale G. Caldwell",
+        "href": "https://www.nj.gov/governor/admin/ltgovernor/"
+      },
+      {
+        "label": "NJ Home",
+        "href": "https://nj.gov/"
+      },
+      {
+        "label": "Services A to Z",
+        "href": "https://www.nj.gov/nj/gov/deptserv/alphaserv.shtml"
+      },
+      {
+        "label": "FAQs",
+        "href": "https://www.nj.gov/faqs/"
+      },
+      {
+        "label": "Contact Us",
+        "href": "https://www.nj.gov/nj/feedback.shtml"
+      },
+      {
+        "label": "Privacy Notice",
+        "href": "https://www.nj.gov/nj/privacy.shtml"
+      },
+      {
+        "label": "Legal Statement & Disclaimers",
+        "href": "https://www.nj.gov/nj/legal.shtml"
+      },
+      {
+        "label": "Accessibility Statement",
+        "href": "https://www.nj.gov/nj/accessibility.shtml"
+      }
+    ],
+    "moreInfo": "Looking for New Jersey government information and services?",
+    "visit": {
+      "label": "Visit NJ.gov",
+      "href": "https://nj.gov/"
+    },
+    "disclaimer": "The Permitting Dashboard pilot does not confer any enforceable rights on any party, and it does not guarantee any particular outcome for entities that submit their projects or are selected to participate in the pilot."
+  }
+}

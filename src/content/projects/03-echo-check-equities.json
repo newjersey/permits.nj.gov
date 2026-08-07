@@ -1,0 +1,13 @@
+{
+  "order": 3,
+  "company": "Echo Check Equities",
+  "name": "HRC-Telco",
+  "type": "Telecommunications Infrastructure Project",
+  "category": "Commercial",
+  "location": "Hudson County",
+  "agencies": ["DEP", "DOT"],
+  "permits": [
+    { "name": "Permit Application", "agency": "DEP", "status": "Pre-Application" },
+    { "name": "Permit Application", "agency": "DOT", "status": "Pre-Application" }
+  ]
+}

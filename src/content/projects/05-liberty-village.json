@@ -1,0 +1,13 @@
+{
+  "order": 5,
+  "company": "HBC Liberty Village Urban Renewal",
+  "name": "Liberty Village",
+  "type": "Mixed Use Residential Redevelopment with Affordable Housing",
+  "category": "Housing",
+  "location": "Hunterdon County",
+  "agencies": ["DEP", "DOT"],
+  "permits": [
+    { "name": "Permit Application", "agency": "DEP", "status": "In Progress" },
+    { "name": "Permit Application", "agency": "DOT", "status": "In Progress" }
+  ]
+}

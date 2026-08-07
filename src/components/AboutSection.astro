@@ -1,0 +1,52 @@
+---
+import { Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import dashboardDemo from "../assets/images/dashboard-demo.png";
+
+type About = CollectionEntry<"pages">["data"]["about"];
+
+interface Props {
+  about: About;
+}
+
+const { about } = Astro.props;
+---
+
+<section class="section" id="program-description" aria-labelledby="about-title">
+  <div class="grid-container">
+    <h2 class="font-heading-xl margin-top-0" id="about-title">{about.title}</h2>
+    {about.paragraphs.map((paragraph) => <p class="usa-prose width-full">{paragraph}</p>)}
+    <figure>
+      <Picture
+        src={dashboardDemo}
+        alt="Sample permitting dashboard showing permit statuses, target dates, and next steps for a solar project"
+        formats={["avif"]}
+        fallbackFormat="webp"
+        widths={[640, 960, 1440]}
+        sizes="(max-width: 64rem) 100vw, 64rem"
+        loading="lazy"
+      />
+      <figcaption>{about.imageCaption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+figure {
+  margin: 2rem 0 0;
+}
+
+figure :global(picture),
+figure :global(img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+figcaption {
+  margin-top: 1rem;
+  font-style: italic;
+}
+</style>

@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import ProjectAccordionItem from "./ProjectAccordionItem.astro";
+
+type Content = CollectionEntry<"projectDetailsPage">["data"];
+type Project = CollectionEntry<"projects">;
+
+interface Props {
+  content: Content;
+  projects: Project[];
+}
+
+const { content, projects } = Astro.props;
+---
+
+<section class="section" id="project-list" aria-labelledby="project-list-title">
+  <div class="grid-container">
+    <h1 class="font-heading-xl margin-top-0" id="project-list-title">{content.title}</h1>
+    <p class="usa-prose width-full">{content.description}</p>
+    <button
+      type="button"
+      id="expand-all-projects"
+      class="usa-button usa-button--outline expand-all-button"
+      data-expand-text={content.expandAllLabel}
+      data-collapse-text={content.collapseAllLabel}
+    >
+      {content.expandAllLabel}
+    </button>
+    <div
+      id="project-accordion"
+      class="usa-accordion usa-accordion--bordered project-accordion"
+      data-allow-multiple
+    >
+      {projects.map((project, index) => (
+          <ProjectAccordionItem project={project.data} index={index} expanded={index !== 0} />
+        ))}
+    </div>
+  </div>
+</section>
+
+<script>
+const expandAllButton = document.getElementById("expand-all-projects");
+const accordion = document.getElementById("project-accordion");
+
+if (expandAllButton && accordion) {
+  expandAllButton.addEventListener("click", () => {
+    const buttons = Array.from(
+      accordion.querySelectorAll<HTMLButtonElement>(".usa-accordion__button"),
+    );
+    const allExpanded = buttons.every((button) => button.getAttribute("aria-expanded") === "true");
+
+    buttons.forEach((button) => {
+      const contentId = button.getAttribute("aria-controls");
+      const content = contentId ? document.getElementById(contentId) : null;
+      button.setAttribute("aria-expanded", String(!allExpanded));
+      content?.toggleAttribute("hidden", allExpanded);
+    });
+
+    const { expandText, collapseText } = expandAllButton.dataset;
+    expandAllButton.textContent = allExpanded ? (collapseText ?? "") : (expandText ?? "");
+  });
+}
+</script>
+
+<style>
+.expand-all-button {
+  margin-bottom: 2rem;
+}
+
+.project-accordion {
+  border: 0;
+}
+</style>

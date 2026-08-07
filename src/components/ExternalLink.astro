@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+  id?: string;
+  newTab?: boolean;
+}
+
+const { href, class: className, id, newTab = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class={className}
+  id={id}
+  target={newTab ? "_blank" : undefined}
+  rel={newTab ? "noopener" : undefined}
+>
+  <slot />
+  {newTab && <span class="usa-sr-only"> (opens in new tab)</span>}
+</a>

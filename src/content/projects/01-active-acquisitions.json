@@ -1,0 +1,13 @@
+{
+  "order": 1,
+  "company": "Active Acquisitions",
+  "name": "McDowell Sand Mine Redevelopment",
+  "type": "Multifamily Residential Development with Affordable Housing",
+  "category": "Housing",
+  "location": "Monmouth County",
+  "agencies": ["DEP", "DOT"],
+  "permits": [
+    { "name": "Permit Application", "agency": "DEP", "status": "In Progress" },
+    { "name": "Permit Application", "agency": "DOT", "status": "In Progress" }
+  ]
+}

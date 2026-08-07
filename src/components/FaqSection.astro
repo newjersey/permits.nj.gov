@@ -1,0 +1,54 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+
+interface Props {
+  title: string;
+  faqs: CollectionEntry<"faqs">[];
+}
+
+const { title, faqs } = Astro.props;
+const renderedFaqs = await Promise.all(
+  faqs.map(async (faq) => ({
+    ...faq,
+    Content: (await render(faq)).Content,
+  })),
+);
+---
+
+<section class="section" id="faqs" aria-labelledby="faq-title">
+  <div class="grid-container">
+    <h2 class="font-heading-xl margin-top-0" id="faq-title">{title}</h2>
+    <div class="faq-list">
+      {renderedFaqs.map(({ data, Content }) => (
+          <article class="faq">
+            <h3>{data.question}</h3>
+            <div class="usa-prose width-full faq-answer">
+              <Content />
+            </div>
+          </article>
+        ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.faq + .faq {
+  margin-top: 2rem;
+}
+
+.faq h3 {
+  max-width: 64rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+}
+
+.faq-answer :global(p:first-child),
+.faq-answer :global(ul:first-child) {
+  margin-top: 0;
+}
+
+.faq-answer :global(li + li) {
+  margin-top: 1rem;
+}
+</style>
