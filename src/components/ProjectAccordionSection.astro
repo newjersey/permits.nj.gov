@@ -43,6 +43,18 @@ const { content, projects } = Astro.props;
 const expandAllButton = document.getElementById("expand-all-projects");
 const accordion = document.getElementById("project-accordion");
 
+if (accordion) {
+  accordion.querySelectorAll<HTMLButtonElement>(".usa-accordion__button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const contentId = button.getAttribute("aria-controls");
+      const content = contentId ? document.getElementById(contentId) : null;
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!expanded));
+      content?.toggleAttribute("hidden", expanded);
+    });
+  });
+}
+
 if (expandAllButton && accordion) {
   expandAllButton.addEventListener("click", () => {
     const buttons = Array.from(

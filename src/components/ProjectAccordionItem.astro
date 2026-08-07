@@ -87,7 +87,7 @@ const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-
 }
 
 .project-accordion__item .project-accordion__button {
-  background-image: none;
+  background-color: #fff;
   width: 100%;
   padding: 1.25rem 1.5rem;
   display: flex;
@@ -98,6 +98,15 @@ const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-
 
 .project-accordion__item .project-accordion__button::before {
   content: none;
+}
+
+.project-accordion__item .project-accordion__button,
+.project-accordion__item .project-accordion__button:hover,
+.project-accordion__item .project-accordion__button[aria-expanded="true"],
+.project-accordion__item .project-accordion__button[aria-expanded="true"]:hover,
+.project-accordion__item .project-accordion__button[aria-expanded="false"],
+.project-accordion__item .project-accordion__button[aria-expanded="false"]:hover {
+  background-image: none;
 }
 
 .project-accordion__title-row {
@@ -138,8 +147,9 @@ const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-
   font-weight: normal;
 }
 
-.project-accordion__content {
+.project-accordion__item .project-accordion__content {
   padding: 0 1.5rem 1.5rem;
+  border: none;
 }
 
 .permit-list {
