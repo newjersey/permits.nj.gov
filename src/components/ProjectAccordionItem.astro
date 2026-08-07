@@ -1,0 +1,87 @@
+---
+interface Permit {
+  name: string;
+  agency: string;
+  status: string;
+}
+
+interface Props {
+  name: string;
+  type: string;
+  company: string;
+  county: string;
+  permits: Permit[];
+  index: number;
+  expanded?: boolean;
+}
+
+const { name, type, company, county, permits, index, expanded = false } = Astro.props;
+
+const contentId = `project-${index}-content`;
+const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+---
+
+<div class="project-accordion__item">
+  <h3 class="usa-accordion__heading">
+    <button
+      type="button"
+      class="usa-accordion__button project-accordion__button"
+      aria-expanded={expanded ? "true" : "false"}
+      aria-controls={contentId}
+    >
+      <span class="project-accordion__title-row">
+        <svg
+          class="project-accordion__caret"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+        <span class="project-accordion__name">{name}</span>
+        <span class={`project-type-badge project-type-badge--${slugify(type)}`}>
+          {
+            type === "Housing" && (
+              <svg
+                class="project-type-badge__icon"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z" />
+              </svg>
+            )
+          }
+          {type}
+        </span>
+      </span>
+      <span class="project-accordion__meta">{company} &bull; {county}</span>
+    </button>
+  </h3>
+  <div id={contentId} class="usa-accordion__content project-accordion__content" hidden={!expanded}>
+    <ul class="permit-list">
+      {
+        permits.map((permit) => (
+          <li class="permit-row">
+            <span class="permit-row__name">
+              {permit.name} <span class="permit-row__agency">{permit.agency}</span>
+            </span>
+            <span class={`permit-status permit-status--${slugify(permit.status)}`}>
+              {permit.status}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

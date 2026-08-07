@@ -2,6 +2,10 @@
 import "@uswds/uswds/css/uswds.min.css"
 import "@newjersey/njwds/dist/css/styles.css"
 import * as Config from "../content/config.json"
+import * as ProjectDetails from "../content/project-details.json"
+import ProjectAccordionItem from "../components/ProjectAccordionItem.astro"
+
+const { project_list_section: projectListSection } = ProjectDetails;
 ---
 
 <script>
@@ -21,17 +25,17 @@ import * as Config from "../content/config.json"
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-WC35BQ2B');</script>
   <!-- End Google Tag Manager -->
-  <title>{Config.page.title}</title>
+  <title>{ProjectDetails.page.title}</title>
   <meta charset="UTF-8">
   <meta name="lang" content="en" />
   <meta name="viewport" content="width=device-width" />
-  <meta name="description" content={Config.page.description} />
+  <meta name="description" content={ProjectDetails.page.description} />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <meta property="og:title" content={Config.page.title} />
+  <meta property="og:title" content={ProjectDetails.page.title} />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="/open_graph.jpg" />
-  <meta property="og:url" content="https://permits.nj.gov" />
-  <meta name="og:description" content={Config.page.description} />
+  <meta property="og:url" content="https://permits.nj.gov/project-details" />
+  <meta name="og:description" content={ProjectDetails.page.description} />
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -74,6 +78,59 @@ import * as Config from "../content/config.json"
   </span>
 
 </section>
+<main id="main-content">
+  <section id="project-list" class="grid-container padding-y-4">
+    <h1 class="font-heading-xl margin-top-0">{projectListSection.title}</h1>
+    <p class="usa-prose">{projectListSection.description}</p>
+    <button
+      type="button"
+      id="expand-all-projects"
+      class="usa-button usa-button--outline"
+      data-expand-text={projectListSection.collapse_all_button_text}
+      data-collapse-text={projectListSection.expand_all_button_text}
+    >
+      {projectListSection.expand_all_button_text}
+    </button>
+    <div id="project-accordion" class="usa-accordion usa-accordion--bordered project-accordion" data-allow-multiple>
+      {
+        projectListSection.projects.map((project, index) => (
+          <ProjectAccordionItem
+            name={project.name}
+            type={project.type}
+            company={project.company}
+            county={project.county}
+            permits={project.permits}
+            index={index}
+            expanded={index !== 0}
+          />
+        ))
+      }
+    </div>
+  </section>
+</main>
+<script>
+  const expandAllButton = document.getElementById("expand-all-projects");
+  const accordion = document.getElementById("project-accordion");
+
+  if (expandAllButton && accordion) {
+    expandAllButton.addEventListener("click", () => {
+      const buttons = Array.from(
+        accordion.querySelectorAll<HTMLButtonElement>(".usa-accordion__button"),
+      );
+      const allExpanded = buttons.every((button) => button.getAttribute("aria-expanded") === "true");
+
+      buttons.forEach((button) => {
+        const contentId = button.getAttribute("aria-controls");
+        const content = contentId ? document.getElementById(contentId) : null;
+        button.setAttribute("aria-expanded", String(!allExpanded));
+        content?.toggleAttribute("hidden", allExpanded);
+      });
+
+      const { expandText, collapseText } = expandAllButton.dataset;
+      expandAllButton.textContent = allExpanded ? collapseText ?? "" : expandText ?? "";
+    });
+  }
+</script>
 <footer class="usa-footer">
   <div class="grid-container usa-footer__return-to-top">
     <a id="footer-self-link-return-to-top" class="text-bold" href="#">Return to top</a>
