@@ -3,6 +3,11 @@
   "company": "Fairhaven Development",
   "name": "11 US 9 Marmora",
   "type": "Mixed Use Residential Development with Affordable Housing",
+  "category": "Housing",
   "location": "Cape May County",
-  "agencies": ["DEP", "DOT"]
+  "agencies": ["DEP", "DOT"],
+  "permits": [
+    { "name": "Permit Application", "agency": "DEP", "status": "In Progress" },
+    { "name": "Permit Application", "agency": "DOT", "status": "Approved" }
+  ]
 }

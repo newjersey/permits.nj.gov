@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "title": "2026 Pilot Projects | New Jersey Permitting Dashboard",
+    "description": "A public view of the ten projects piloting the State permitting dashboard, showing where each project's permits stand across DEP, DOT, and DCA."
+  },
+  "title": "2026 Pilot Projects",
+  "description": "A public view of the ten projects piloting the State permitting dashboard. It shows where each project's permits stand across DEP, DOT, and DCA.",
+  "expandAllLabel": "Expand All",
+  "collapseAllLabel": "Collapse All"
+}

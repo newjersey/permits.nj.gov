@@ -3,6 +3,8 @@
   "company": "K. Hovnanian Homes",
   "name": "Enclave at Middletown",
   "type": "Multifamily Residential Redevelopment with Affordable Housing",
+  "category": "Housing",
   "location": "Monmouth County",
-  "agencies": ["DEP"]
+  "agencies": ["DEP"],
+  "permits": [{ "name": "Permit Application", "agency": "DEP", "status": "In Progress" }]
 }

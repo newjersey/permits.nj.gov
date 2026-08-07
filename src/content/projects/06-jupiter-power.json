@@ -3,6 +3,11 @@
   "company": "Jupiter Power",
   "name": "Woods Landing Energy Storage",
   "type": "Utility-Scale Battery Storage Project",
+  "category": "Energy",
   "location": "Middlesex County",
-  "agencies": ["DEP", "DCA"]
+  "agencies": ["DEP", "DCA"],
+  "permits": [
+    { "name": "Permit Application", "agency": "DEP", "status": "In Progress" },
+    { "name": "Permit Application", "agency": "DCA", "status": "Approved" }
+  ]
 }

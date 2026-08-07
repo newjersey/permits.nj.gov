@@ -3,6 +3,11 @@
   "company": "D.R. Horton",
   "name": "Heritage Minerals",
   "type": "Multifamily Residential Development with Affordable Housing",
+  "category": "Housing",
   "location": "Ocean County",
-  "agencies": ["DEP", "DOT"]
+  "agencies": ["DEP", "DOT"],
+  "permits": [
+    { "name": "Permit Application", "agency": "DEP", "status": "Approved" },
+    { "name": "Permit Application", "agency": "DOT", "status": "In Progress" }
+  ]
 }

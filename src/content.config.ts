@@ -80,6 +80,8 @@ const pages = defineCollection({
   }),
 });
 
+const permitStatusSchema = z.enum(["In Progress", "Approved", "Pre-Application", "Not Needed"]);
+
 const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "**/*.json" }),
   schema: z.object({
@@ -87,8 +89,32 @@ const projects = defineCollection({
     company: z.string().min(1),
     name: z.string().min(1),
     type: z.string().min(1),
+    category: z.enum(["Housing", "Energy", "Commercial"]),
     location: z.string().min(1),
     agencies: z.array(z.enum(["DEP", "DOT", "DCA"])).min(1),
+    permits: z
+      .array(
+        z.object({
+          name: z.string().min(1),
+          agency: z.enum(["DEP", "DOT", "DCA"]),
+          status: permitStatusSchema,
+        }),
+      )
+      .min(1),
+  }),
+});
+
+const projectDetailsPage = defineCollection({
+  loader: glob({ base: "./src/content/project-details", pattern: "*.json" }),
+  schema: z.object({
+    metadata: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+    }),
+    title: z.string().min(1),
+    description: z.string().min(1),
+    expandAllLabel: z.string().min(1),
+    collapseAllLabel: z.string().min(1),
   }),
 });
 
@@ -100,4 +126,4 @@ const faqs = defineCollection({
   }),
 });
 
-export const collections = { pages, projects, faqs };
+export const collections = { pages, projects, faqs, projectDetailsPage };
