@@ -8,6 +8,6 @@
   "agencies": ["DEP", "DOT"],
   "permits": [
     { "name": "Permit Application", "agency": "DEP", "status": "In Progress" },
-    { "name": "Permit Application", "agency": "DOT", "status": "In Progress" }
+    { "name": "Permit Application", "agency": "DOT", "status": "Pre-Application" }
   ]
 }
