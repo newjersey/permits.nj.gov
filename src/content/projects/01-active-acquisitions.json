@@ -7,7 +7,8 @@
   "location": "Monmouth County",
   "agencies": ["DEP", "DOT"],
   "permits": [
-    { "name": "Permit Application", "agency": "DEP", "status": "In Progress" },
-    { "name": "Permit Application", "agency": "DOT", "status": "Pre-Application" }
+    { "name": "Freshwater Wetlands Letter of Interpretation", "agency": "DEP", "status": "Approved" },
+    { "name": "General Construction Stormwater Permit", "agency": "DEP", "status": "Approved" },
+    { "name": "Major Access Permit", "agency": "DOT", "status": "In-Progress" },
   ]
 }
