@@ -6,5 +6,8 @@
   "category": "Housing",
   "location": "Monmouth County",
   "agencies": ["DEP"],
-  "permits": [{ "name": "Permit Application", "agency": "DEP", "status": "In Progress" }]
+  "permits": [
+    { "name": "Freshwater Wetlands Letter of Interpretation", "agency": "DEP", "status": "In Progress" },
+    { "name": "Flood Hazard Area Verifications", "agency": "DEP", "status": "In Progress" }
+  ]
 }
