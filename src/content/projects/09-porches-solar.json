@@ -5,9 +5,8 @@
   "type": "Community Solar Project",
   "category": "Energy",
   "location": "Gloucester County",
-  "agencies": ["DEP", "DCA"],
+  "agencies": ["DEP"],
   "permits": [
-    { "name": "Permit Application", "agency": "DEP", "status": "Pre-Application" },
-    { "name": "Permit Application", "agency": "DCA", "status": "Not Needed" }
+    { "name": "Permits Not Confirmed Yet", "agency": "DEP", "status": "Pre-Application" },
   ]
 }
