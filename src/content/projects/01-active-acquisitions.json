@@ -9,6 +9,6 @@
   "permits": [
     { "name": "Freshwater Wetlands Letter of Interpretation", "agency": "DEP", "status": "Approved" },
     { "name": "General Construction Stormwater Permit", "agency": "DEP", "status": "Approved" },
-    { "name": "Major Access Permit", "agency": "DOT", "status": "In-Progress" },
+    { "name": "Major Access Permit", "agency": "DOT", "status": "In-Progress" }
   ]
 }
