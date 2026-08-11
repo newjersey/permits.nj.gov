@@ -7,7 +7,6 @@
   "location": "Cape May County",
   "agencies": ["DEP", "DOT"],
   "permits": [
-    { "name": "Permit Application", "agency": "DEP", "status": "In Progress" },
-    { "name": "Permit Application", "agency": "DOT", "status": "Approved" }
+    { "name": "Permits Not Confirmed Yet", "agency": "DEP", "status": "Pre-Application" }
   ]
 }
