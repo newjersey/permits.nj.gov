@@ -7,7 +7,6 @@
   "location": "Atlantic County",
   "agencies": ["DEP", "DCA"],
   "permits": [
-    { "name": "Permit Application", "agency": "DEP", "status": "Approved" },
-    { "name": "Permit Application", "agency": "DCA", "status": "Approved" }
+    { "name": "Minor Disruption Permit", "agency": "DEP", "status": "Approved" }
   ]
 }
