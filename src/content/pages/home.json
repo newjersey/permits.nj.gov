@@ -28,6 +28,7 @@
   "projects": {
     "title": "2026 Pilot Projects",
     "description": "The State received 31 applications and randomly selected 10 projects to participate in the pilot. Selected projects span 9 counties and require permits from these agencies:",
+    "viewDetailsLabel": "View Project Details",
     "agencies": [
       "New Jersey Department of Environmental Protection (DEP)",
       "New Jersey Department of Transportation (DOT)",

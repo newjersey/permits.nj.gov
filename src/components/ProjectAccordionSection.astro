@@ -22,8 +22,8 @@ const { content, projects } = Astro.props;
       type="button"
       id="expand-all-projects"
       class="usa-button usa-button--outline expand-all-button"
-      data-expand-text={content.expandAllLabel}
-      data-collapse-text={content.collapseAllLabel}
+      data-expand-text={content.collapseAllLabel}
+      data-collapse-text={content.expandAllLabel}
     >
       {content.expandAllLabel}
     </button>
@@ -78,6 +78,26 @@ if (expandAllButton && accordion) {
 <style>
 .expand-all-button {
   margin-bottom: 2rem;
+}
+
+.expand-all-button,
+.expand-all-button:visited {
+  color: #1b1b1b;
+  box-shadow: inset 0 0 0 2px #1b1b1b;
+}
+
+.expand-all-button:hover {
+  color: #005ea2;
+  box-shadow: inset 0 0 0 2px #005ea2;
+}
+
+.expand-all-button:active {
+  color: #1a4480;
+  box-shadow: inset 0 0 0 2px #1a4480;
+}
+
+.expand-all-button:focus {
+  outline: none;
 }
 
 .project-accordion {
