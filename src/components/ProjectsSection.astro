@@ -20,7 +20,6 @@ const { headers } = content;
     <ul class="usa-prose width-full agency-list">
       {content.agencies.map((agency) => <li>{agency}</li>)}
     </ul>
-
     <div class="table-scroll">
       <table class="usa-table usa-table--stacked" id="selected-project-table">
         <thead>
@@ -47,12 +46,41 @@ const { headers } = content;
         </tbody>
       </table>
     </div>
+
+    <a href="/project-details" class="usa-button usa-button--outline view-details-button">
+      {content.viewDetailsLabel}
+    </a>
   </div>
 </section>
 
 <style>
 .agency-list {
   margin-block: 0.5rem 1.5rem;
+}
+
+.view-details-button {
+  margin-top: 2rem;
+}
+
+.view-details-button,
+.view-details-button:visited {
+  color: #1b1b1b;
+  box-shadow: inset 0 0 0 2px #1b1b1b;
+}
+
+.view-details-button:hover {
+  color: #005ea2;
+  box-shadow: inset 0 0 0 2px #005ea2;
+}
+
+.view-details-button:active {
+  color: #1a4480;
+  box-shadow: inset 0 0 0 2px #1a4480;
+}
+
+.view-details-button:focus {
+  outline: none;
+  box-shadow: none;
 }
 
 .agency-list li {

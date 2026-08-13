@@ -30,6 +30,7 @@ const pages = defineCollection({
     projects: z.object({
       title: z.string().min(1),
       description: z.string().min(1),
+      viewDetailsLabel: z.string().min(1),
       agencies: z.array(z.string().min(1)).min(1),
       headers: z.object({
         company: z.string().min(1),
