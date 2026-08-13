@@ -8,7 +8,11 @@
   "agencies": ["DEP"],
   "permits": [
     { "name": "Flood Hazard Area Verifications", "agency": "DEP", "status": "In Progress" },
-    { "name": "Freshwater Wetlands Letter of Interpretation", "agency": "DEP", "status": "In Progress" },
+    {
+      "name": "Freshwater Wetlands Letter of Interpretation",
+      "agency": "DEP",
+      "status": "In Progress"
+    },
     { "name": "Waterfront Development Individual Permit", "agency": "DEP", "status": "In Progress" }
   ]
 }

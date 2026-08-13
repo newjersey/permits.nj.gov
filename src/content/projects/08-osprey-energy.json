@@ -6,7 +6,5 @@
   "category": "Energy",
   "location": "Atlantic County",
   "agencies": ["DEP", "DCA"],
-  "permits": [
-    { "name": "Minor Disruption Permit", "agency": "DEP", "status": "Approved" }
-  ]
+  "permits": [{ "name": "Minor Disruption Permit", "agency": "DEP", "status": "Approved" }]
 }

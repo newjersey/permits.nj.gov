@@ -6,7 +6,5 @@
   "category": "Housing",
   "location": "Cape May County",
   "agencies": ["DEP", "DOT"],
-  "permits": [
-    { "name": "Permits Not Confirmed Yet", "agency": "DEP", "status": "Pre-Application" }
-  ]
+  "permits": [{ "name": "Permits Not Confirmed Yet", "agency": "DEP", "status": "Pre-Application" }]
 }
