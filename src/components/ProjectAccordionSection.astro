@@ -33,7 +33,7 @@ const { content, projects } = Astro.props;
       data-allow-multiple
     >
       {projects.map((project, index) => (
-          <ProjectAccordionItem project={project.data} index={index} expanded={index !== 0} />
+          <ProjectAccordionItem project={project.data} index={index} expanded={true} />
         ))}
     </div>
   </div>
@@ -82,8 +82,8 @@ if (expandAllButton && accordion) {
 
 .expand-all-button,
 .expand-all-button:visited {
-  color: #1b1b1b;
-  box-shadow: inset 0 0 0 2px #1b1b1b;
+  color: #222fbf;
+  box-shadow: inset 0 0 0 2px #222fbf;
 }
 
 .expand-all-button:hover {
