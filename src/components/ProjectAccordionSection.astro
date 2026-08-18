@@ -36,6 +36,7 @@ const { content, projects } = Astro.props;
           <ProjectAccordionItem project={project.data} index={index} expanded={true} />
         ))}
     </div>
+    <p class="usa-prose width-full text-base last-updated">{content.lastUpdated}</p>
   </div>
 </section>
 
@@ -102,5 +103,12 @@ if (expandAllButton && accordion) {
 
 .project-accordion {
   border: 0;
+}
+
+.last-updated {
+  margin-top: 2rem;
+  color: #5c5c5c;
+  text-align: right;
+  font-style: italic;
 }
 </style>

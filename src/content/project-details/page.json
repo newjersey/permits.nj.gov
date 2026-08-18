@@ -6,5 +6,6 @@
   "title": "2026 Pilot Projects",
   "description": "A public view of the ten projects piloting the State permitting dashboard. It shows where each project's permits stand across DEP, DOT, and DCA.",
   "expandAllLabel": "Expand All",
-  "collapseAllLabel": "Collapse All"
+  "collapseAllLabel": "Collapse All",
+  "lastUpdated": "Data last updated: August 15, 2026 at 9:00 AM ET"
 }
