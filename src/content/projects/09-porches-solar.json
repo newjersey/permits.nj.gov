@@ -1,10 +1,10 @@
 {
   "order": 9,
-  "company": "Porches Solar",
+  "company": "Porches Solar LLC",
   "name": "Porches Solar",
   "type": "Community Solar Project",
   "category": "Energy",
   "location": "Gloucester County",
   "agencies": ["DEP"],
-  "permits": [{ "name": "Permits Not Confirmed Yet", "agency": "DEP", "status": "Pre-Application" }]
+  "permits": [{ "name": "No Permits Filed Yet", "agency": "DEP", "status": "Pre-Application" }]
 }
