@@ -23,6 +23,10 @@
     "cta": {
       "label": "Sign Up for Pilot Updates",
       "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
+    },
+    "viewDetailsCta": {
+      "label": "View Project Details",
+      "href": "/project-details"
     }
   },
   "projects": {
