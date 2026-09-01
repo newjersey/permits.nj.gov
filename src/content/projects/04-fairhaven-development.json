@@ -6,5 +6,11 @@
   "category": "Housing",
   "location": "Cape May County",
   "agencies": ["DEP", "DOT"],
-  "permits": [{ "name": "Freshwater Wetlands Letter of Interpretation", "agency": "DEP", "status": "Approved" }]
+  "permits": [
+    {
+      "name": "Freshwater Wetlands Letter of Interpretation",
+      "agency": "DEP",
+      "status": "Approved"
+    }
+  ]
 }
