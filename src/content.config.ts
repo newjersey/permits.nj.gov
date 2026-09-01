@@ -26,6 +26,7 @@ const pages = defineCollection({
       title: z.string().min(1),
       paragraphs: z.array(z.string().min(1)).min(1),
       cta: linkSchema,
+      viewDetailsCta: linkSchema,
     }),
     projects: z.object({
       title: z.string().min(1),

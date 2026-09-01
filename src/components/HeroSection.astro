@@ -33,9 +33,14 @@ const { hero } = Astro.props;
         <span class="usa-hero__heading--alt">{hero.title}</span>
       </h1>
       {hero.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      <ExternalLink class="usa-button primary-button" href={hero.cta.href} newTab
-        >{hero.cta.label}</ExternalLink
-      >
+      <div class="hero-actions">
+        <ExternalLink class="usa-button primary-button hero-button" href={hero.viewDetailsCta.href}
+          >{hero.viewDetailsCta.label}</ExternalLink
+        >
+        <ExternalLink class="usa-button usa-button--outline hero-button" href={hero.cta.href} newTab
+          >{hero.cta.label}</ExternalLink
+        >
+      </div>
     </div>
   </div>
 </section>
@@ -90,6 +95,29 @@ const { hero } = Astro.props;
   max-width: none;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.hero-actions :global(.hero-button) {
+  margin: 0;
+}
+
+.hero-actions :global(.usa-button--outline),
+.hero-actions :global(.usa-button--outline:visited) {
+  box-shadow: inset 0 0 0 2px white;
+  color: white;
+}
+
+.hero-actions :global(.usa-button--outline:hover) {
+  box-shadow: inset 0 0 0 2px white;
+  color: var(--color-navy);
+  background: white;
+}
+
 @media (max-width: 39.99rem) {
   .hero,
   .hero-content {
@@ -106,9 +134,12 @@ const { hero } = Astro.props;
     max-width: 32rem;
   }
 
-  .primary-button {
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions :global(.hero-button) {
     width: 100%;
-    margin-top: 1rem;
     text-align: center;
   }
 }
