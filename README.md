@@ -40,6 +40,9 @@ Amplify picks up the push and deploys to production; verify the change on
 `--ff-only` is deliberate. If `release` has drifted from `main`, the merge fails instead of creating a
 merge commit, which is the signal to stop and reconcile the branches by hand.
 
+Pushing to `release` also auto-creates a git tag (patch bump by default). Include `#minor` or
+`#major` in a commit message on `release` to bump differently.
+
 ## Getting started
 
 Requires Node.js 24 (see `.nvmrc`). Corepack ships with Node.js and installs the pnpm version pinned
