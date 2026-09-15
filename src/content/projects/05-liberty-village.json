@@ -8,9 +8,19 @@
   "agencies": ["DEP", "DOT"],
   "permits": [
     { "name": "Flood Hazard Area Individual Permit", "agency": "DEP", "status": "Approved" },
-    { "name": "Freshwater Wetlands General Permit", "agency": "DEP", "status": "In Progress" },
+    { "name": "Major Technical Modification", "agency": "DEP", "status": "Approved" },
+    {
+      "name": "Freshwater Wetlands General Permit",
+      "agency": "DEP",
+      "status": "In Progress"
+    },
     {
       "name": "Freshwater Wetlands Transition Area Waiver",
+      "agency": "DEP",
+      "status": "In Progress"
+    },
+    {
+      "name": "Simplified Water Main Extension",
       "agency": "DEP",
       "status": "In Progress"
     }
