@@ -15,10 +15,9 @@
     "governorName": "Governor Mikie Sherrill"
   },
   "hero": {
-    "title": "Launching the 2026 New Jersey Permitting Dashboard Pilot",
+    "title": "The 2026 New Jersey Permitting Dashboard Pilot",
     "paragraphs": [
-      "New Jersey is piloting an online permitting dashboard that helps developers, businesses, and nonprofits track their permit applications in one place. The pilot is focused on 10 housing, energy, and commercial real estate projects. It will scale to include a greater number of projects and project types throughout 2026.",
-      "In June, the State randomly selected the 10 projects whose permits will be tracked in the pilot. The permitting dashboard is now live for these projects. This page will show project information and permit updates as the 10 pilot projects move through the permitting process."
+      "New Jersey is piloting an online permitting dashboard that helps developers, businesses, and nonprofits track their permit applications in one place.  In June, the State randomly selected 10 housing, energy, and commercial real estate projects to participate in the pilot. The permiting dashboard is live and will scale to include a greater number of projects and project types throughout 2026. This page will show project information and permit updates as the 10 pilot projects move through the permitting process."
     ],
     "cta": {
       "label": "Sign Up for Pilot Updates",
@@ -56,16 +55,16 @@
   },
   "journey": {
     "title": "What to Expect During the Pilot",
-    "description": "The permitting dashboard pilot launched in June 2026. Here's what will happen over the coming months:",
+    "description": "The permitting dashboard pilot launched in June 2026. Here's what happened and what’s ahead as the 10 projects move through the pilot:",
     "steps": [
       {
-        "title": "Attend Onboarding Meetings",
-        "description": "Selected projects will meet with Governor's Office staff and agency Permit Coordinators. These meetings will provide an overview of the pilot process.",
+        "title": "Attended Onboarding Meetings",
+        "description": "Selected projects met with Governor's Office staff and agency Permit Coordinators. These meetings provided an overview of the pilot process.",
         "icon": "onboard"
       },
       {
-        "title": "Complete the Pre-Application Process",
-        "description": "Projects will submit pre-application checklists to agencies. These checklists help agencies understand what permits a project needs before it applies. Projects will then meet with agency permit reviewers to confirm their permit requirements. They will also discuss any changes needed to comply with State regulations. This process follows agencies’ normal pre-application process.",
+        "title": "Completed the Pre-Application Process",
+        "description": "Projects submitted pre-application checklists to agencies. These checklists helped agencies understand what permits a project needed before it applied. Projects then meet with agency permit reviewers to confirm their permit requirements. They also discussed any changes needed to comply with State regulations. This process followed agencies’ normal pre-application process.",
         "icon": "prepare"
       },
       {
@@ -80,7 +79,7 @@
       },
       {
         "title": "Share Feedback",
-        "description": "Pilot participants will share feedback about their experience to help improve the State permitting process.",
+        "description": "Pilot participants are sharing feedback about their experience to help improve the State permitting process.",
         "icon": "feedback"
       }
     ],
