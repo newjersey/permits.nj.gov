@@ -6,7 +6,7 @@
   "government": {
     "officialSiteLabel": "Official Site of the State of New Jersey",
     "officialSiteHref": "https://nj.gov",
-    "governorLine": "Governor Mikie Sherrill • Lt. Governor Dr. Dale G. Caldwell",
+    "governorLine": "Governor Mikie Sherrill",
     "updates": {
       "label": "Get Updates",
       "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
@@ -109,10 +109,6 @@
       {
         "label": "Governor Mikie Sherrill",
         "href": "https://nj.gov/governor/"
-      },
-      {
-        "label": "Lt. Governor Dr. Dale G. Caldwell",
-        "href": "https://www.nj.gov/governor/admin/ltgovernor/"
       },
       {
         "label": "NJ Home",
