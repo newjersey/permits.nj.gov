@@ -117,6 +117,8 @@ const projectDetailsPage = defineCollection({
     description: z.string().min(1),
     expandAllLabel: z.string().min(1),
     collapseAllLabel: z.string().min(1),
+    proposedByLabel: z.string().min(1),
+    locationLabel: z.string().min(1),
     lastUpdated: z.string().min(1),
   }),
 });

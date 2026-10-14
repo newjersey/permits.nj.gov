@@ -1,0 +1,95 @@
+---
+import { getCollection, getEntry } from "astro:content";
+
+import GovernmentHeader from "../../components/GovernmentHeader.astro";
+import ProjectTypeBadge from "../../components/ProjectTypeBadge.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { slugify } from "../../utils/slugify";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: slugify(project.data.name) },
+    props: { project: project.data },
+  }));
+}
+
+const { project } = Astro.props;
+const homePage = await getEntry("pages", "home");
+const projectDetailsPage = await getEntry("projectDetailsPage", "page");
+
+if (!homePage) {
+  throw new Error("The home page content entry is missing.");
+}
+
+if (!projectDetailsPage) {
+  throw new Error("The project-details page content entry is missing.");
+}
+
+const { data } = projectDetailsPage;
+---
+
+<BaseLayout
+  title={`${project.name} | ${data.metadata.title}`}
+  description={data.metadata.description}
+>
+  <GovernmentHeader government={homePage.data.government} />
+  <main id="main-content">
+    <section class="section section-tinted" aria-labelledby="project-title">
+      <div class="grid-container">
+        <nav class="usa-breadcrumb" aria-label="Breadcrumbs">
+          <ol class="usa-breadcrumb__list">
+            <li class="usa-breadcrumb__list-item">
+              <a href="/" class="usa-breadcrumb__link"><span>Home</span></a>
+            </li>
+            <li class="usa-breadcrumb__list-item">
+              <a href="/project-details" class="usa-breadcrumb__link"><span>{data.title}</span></a>
+            </li>
+            <li class="usa-breadcrumb__list-item usa-current" aria-current="page">
+              <span>{project.name}</span>
+            </li>
+          </ol>
+        </nav>
+        <ProjectTypeBadge category={project.category} />
+        <h1 class="font-heading-xl margin-top-1" id="project-title">{project.name}</h1>
+        <dl class="project-facts">
+          <div>
+            <dt>{data.proposedByLabel}</dt>
+            <dd>{project.company}</dd>
+          </div>
+          <div>
+            <dt>{data.locationLabel}</dt>
+            <dd>{project.location}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <SiteFooter footer={homePage.data.footer} />
+</BaseLayout>
+
+<style>
+.usa-breadcrumb {
+  background: transparent;
+  padding-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 0;
+}
+
+.project-facts dt {
+  font-size: 0.85rem;
+  color: #5a5a5a;
+}
+
+.project-facts dd {
+  margin: 0.25rem 0 0;
+  font-weight: bold;
+}
+</style>

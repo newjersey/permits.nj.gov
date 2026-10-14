@@ -1,6 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
+import { slugify } from "../utils/slugify";
+
 type ProjectsContent = CollectionEntry<"pages">["data"]["projects"];
 type Project = CollectionEntry<"projects">;
 
@@ -35,7 +37,9 @@ const { headers } = content;
           {projects.map(({ data: project }) => (
               <tr>
                 <th data-label={headers.company} scope="row">{project.company}</th>
-                <td class="hide-on-mobile" data-label={headers.name}>{project.name}</td>
+                <td class="hide-on-mobile" data-label={headers.name}>
+                  <a href={`/project-details/${slugify(project.name)}`}>{project.name}</a>
+                </td>
                 <td data-label={headers.type}>{project.type}</td>
                 <td data-label={headers.location}>{project.location}</td>
                 <td class="hide-on-mobile" data-label={headers.agencies}>
