@@ -82,7 +82,19 @@ const pages = defineCollection({
   }),
 });
 
-const permitStatusSchema = z.enum(["In Progress", "Approved", "Pre-Application", "Not Needed"]);
+const permitStatusSchema = z.enum([
+  "Approved",
+  "Rejected",
+  "In Review",
+  "On Hold",
+  "Pre-Application",
+]);
+
+const permitStepSchema = z.object({
+  name: z.string().min(1),
+  completedDate: z.string().optional(),
+  startedDate: z.string().optional(),
+});
 
 const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "**/*.json" }),
@@ -99,7 +111,9 @@ const projects = defineCollection({
         z.object({
           name: z.string().min(1),
           agency: z.enum(["DEP", "DOT", "DCA"]),
+          division: z.string().optional(),
           status: permitStatusSchema,
+          steps: z.array(permitStepSchema).optional(),
         }),
       )
       .min(1),
