@@ -10,7 +10,7 @@ test("renders the complete pilot page", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Launching the 2026 New Jersey Permitting Dashboard Pilot",
+      name: "The 2026 New Jersey Permitting Dashboard Pilot",
     }),
   ).toBeVisible();
 
@@ -21,7 +21,7 @@ test("renders the complete pilot page", async ({ page }) => {
       hasText: "McDowell Sand Mine Redevelopment",
     }),
   ).toHaveCount(1);
-  await expect(page.locator("#faqs article")).toHaveCount(6);
+  await expect(page.locator("#faqs article")).toHaveCount(5);
   await expect(page.getByRole("contentinfo")).toContainText("Permits.NJ.gov");
 
   const constrainedFullWidthProse = await page

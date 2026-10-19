@@ -7,5 +7,7 @@
   "description": "A public view of the ten projects piloting the State permitting dashboard. It shows where each project's permits stand across DEP, DOT, and DCA.",
   "expandAllLabel": "Expand All",
   "collapseAllLabel": "Collapse All",
+  "proposedByLabel": "Proposed by",
+  "locationLabel": "Location",
   "lastUpdated": "Last updated: September 15, 2026"
 }
