@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from "astro:content";
 
 import GovernmentHeader from "../../components/GovernmentHeader.astro";
+import PermitCard from "../../components/PermitCard.astro";
 import ProjectTypeBadge from "../../components/ProjectTypeBadge.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -63,6 +64,13 @@ const { data } = projectDetailsPage;
             <dd>{project.location}</dd>
           </div>
         </dl>
+      </div>
+    </section>
+    <section class="section" aria-label="Permits">
+      <div class="grid-container">
+        {project.permits.map((permit) => (
+          <PermitCard permit={permit} />
+        ))}
       </div>
     </section>
   </main>

@@ -7,17 +7,17 @@
   "location": "Middlesex County",
   "agencies": ["DEP"],
   "permits": [
-    { "name": "Flood Hazard Area Verifications", "agency": "DEP", "status": "In Progress" },
+    { "name": "Flood Hazard Area Verifications", "agency": "DEP", "status": "In Review" },
     {
       "name": "Freshwater Wetlands Letter of Interpretation",
       "agency": "DEP",
-      "status": "In Progress"
+      "status": "In Review"
     },
     {
       "name": "Tidelands Confirmatory Grant",
       "agency": "DEP",
-      "status": "In Progress"
+      "status": "In Review"
     },
-    { "name": "Waterfront Development Individual Permit", "agency": "DEP", "status": "In Progress" }
+    { "name": "Waterfront Development Individual Permit", "agency": "DEP", "status": "In Review" }
   ]
 }

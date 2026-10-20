@@ -7,6 +7,6 @@
   "location": "Ocean County",
   "agencies": ["DEP", "DOT"],
   "permits": [
-    { "name": "Major Access Permit with Planning Review", "agency": "DOT", "status": "In Progress" }
+    { "name": "Major Access Permit with Planning Review", "agency": "DOT", "status": "In Review" }
   ]
 }
