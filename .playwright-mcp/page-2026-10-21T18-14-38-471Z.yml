@@ -1,0 +1,141 @@
+- generic [active] [ref=f11e1]:
+  - link "Skip to main content" [ref=f11e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f11e3]:
+    - region "Official government website" [ref=f11e4]:
+      - generic [ref=f11e7]:
+        - img "New Jersey state seal" [ref=f11e9]
+        - link "Official Site of the State of New Jersey (opens in new tab)" [ref=f11e11] [cursor=pointer]:
+          - /url: https://nj.gov
+          - text: Official Site of the State of New Jersey
+          - generic [ref=f11e12]: (opens in new tab)
+        - list [ref=f11e13]:
+          - listitem [ref=f11e14]:
+            - link "Get Updates (opens in new tab)" [ref=f11e15] [cursor=pointer]:
+              - /url: https://public.govdelivery.com/accounts/NJGOV/signup/49470
+              - text: Get Updates
+              - generic [ref=f11e18]: (opens in new tab)
+    - generic [ref=f11e19]:
+      - img "New Jersey state seal" [ref=f11e20]
+      - generic [ref=f11e21]:
+        - generic [ref=f11e22]: State of New Jersey
+        - generic [ref=f11e23]: Governor Mikie Sherrill
+  - main [ref=f11e24]:
+    - region [ref=f11e25]:
+      - generic [ref=f11e26]:
+        - navigation "Breadcrumbs" [ref=f11e27]:
+          - list [ref=f11e28]:
+            - listitem [ref=f11e29]:
+              - link "Home" [ref=f11e30] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f11e31]:
+              - link "2026 Pilot Projects" [ref=f11e32] [cursor=pointer]:
+                - /url: /project-details
+            - listitem [ref=f11e33]: McDowell Sand Mine Redevelopment
+        - generic [ref=f11e34]: Housing
+        - heading "McDowell Sand Mine Redevelopment" [level=1] [ref=f11e37]
+        - generic [ref=f11e38]:
+          - generic [ref=f11e39]:
+            - term [ref=f11e40]: Proposed by
+            - definition [ref=f11e41]: Active Acquisitions
+          - generic [ref=f11e42]:
+            - term [ref=f11e43]: Location
+            - definition [ref=f11e44]: Monmouth County
+    - region "Permits" [ref=f11e45]:
+      - generic [ref=f11e46]:
+        - article [ref=f11e47]:
+          - generic [ref=f11e48]:
+            - generic [ref=f11e49]:
+              - heading "Freshwater Wetlands Letter of Interpretation" [level=2] [ref=f11e50]
+              - paragraph [ref=f11e51]: DEP · Watershed & Land Management
+            - generic [ref=f11e52]: Approved
+          - list "Permit steps" [ref=f11e53]:
+            - listitem [ref=f11e54]:
+              - paragraph [ref=f11e56]: Application
+              - paragraph [ref=f11e57]: Completed May 2
+            - listitem [ref=f11e58]:
+              - paragraph [ref=f11e60]: Completeness Review
+              - paragraph [ref=f11e61]: Completed May 18
+            - listitem [ref=f11e62]:
+              - paragraph [ref=f11e64]: Field Inspection
+              - paragraph [ref=f11e65]: Completed Jul 30
+            - listitem [ref=f11e66]:
+              - paragraph [ref=f11e68]: Technical Review
+              - paragraph [ref=f11e69]: Completed Aug 15
+            - listitem [ref=f11e70]:
+              - paragraph [ref=f11e72]: Final Decision
+              - paragraph [ref=f11e73]: Completed Aug 22
+        - article [ref=f11e74]:
+          - generic [ref=f11e75]:
+            - generic [ref=f11e76]:
+              - heading "General Construction Stormwater Permit" [level=2] [ref=f11e77]
+              - paragraph [ref=f11e78]: DEP · Watershed & Land Management
+            - generic [ref=f11e79]: Approved
+          - list "Permit steps" [ref=f11e80]:
+            - listitem [ref=f11e81]:
+              - paragraph [ref=f11e83]: Application
+              - paragraph [ref=f11e84]: Completed Jun 1
+            - listitem [ref=f11e85]:
+              - paragraph [ref=f11e87]: Eligibility Review
+              - paragraph [ref=f11e88]: Completed Jun 3
+            - listitem [ref=f11e89]:
+              - paragraph [ref=f11e91]: Authorization Issued
+              - paragraph [ref=f11e92]: Completed Jun 3
+        - article [ref=f11e93]:
+          - generic [ref=f11e94]:
+            - generic [ref=f11e95]:
+              - heading "Major Access Permit" [level=2] [ref=f11e96]
+              - paragraph [ref=f11e97]: DOT · Bureau of Major Access Permits
+            - generic [ref=f11e98]: In Review
+          - list "Permit steps" [ref=f11e99]:
+            - listitem [ref=f11e100]:
+              - paragraph [ref=f11e102]: Application
+              - paragraph [ref=f11e103]: Completed Apr 14
+            - listitem [ref=f11e104]:
+              - paragraph [ref=f11e106]: Completeness Review
+              - paragraph [ref=f11e107]: Completed May 1
+            - listitem [ref=f11e108]:
+              - paragraph [ref=f11e110]: Technical Review
+              - paragraph [ref=f11e111]: Completed Sep 2
+            - listitem [ref=f11e112]:
+              - paragraph [ref=f11e114]: Fee Execution
+              - paragraph [ref=f11e115]: Started Sep 2
+            - listitem [ref=f11e116]:
+              - paragraph [ref=f11e118]: Final Decision
+              - paragraph [ref=f11e119]: Not Started
+  - contentinfo [ref=f11e120]:
+    - link "Return to top" [ref=f11e122] [cursor=pointer]:
+      - /url: "#top"
+    - generic [ref=f11e123]:
+      - generic [ref=f11e124]:
+        - img "New Jersey state seal" [ref=f11e125]
+        - paragraph [ref=f11e126]: Permits.NJ.gov
+        - paragraph [ref=f11e127]: An official website of the State of New Jersey
+      - navigation "Footer navigation" [ref=f11e128]:
+        - link "Governor Mikie Sherrill" [ref=f11e129] [cursor=pointer]:
+          - /url: https://nj.gov/governor/
+        - link "NJ Home" [ref=f11e130] [cursor=pointer]:
+          - /url: https://nj.gov/
+        - link "Services A to Z" [ref=f11e131] [cursor=pointer]:
+          - /url: https://www.nj.gov/nj/gov/deptserv/alphaserv.shtml
+        - link "FAQs" [ref=f11e132] [cursor=pointer]:
+          - /url: https://www.nj.gov/faqs/
+        - link "Contact Us" [ref=f11e133] [cursor=pointer]:
+          - /url: https://www.nj.gov/nj/feedback.shtml
+        - link "Privacy Notice" [ref=f11e134] [cursor=pointer]:
+          - /url: https://www.nj.gov/nj/privacy.shtml
+        - link "Legal Statement & Disclaimers" [ref=f11e135] [cursor=pointer]:
+          - /url: https://www.nj.gov/nj/legal.shtml
+        - link "Accessibility Statement" [ref=f11e136] [cursor=pointer]:
+          - /url: https://www.nj.gov/nj/accessibility.shtml
+      - generic [ref=f11e137]:
+        - paragraph [ref=f11e138]:
+          - text: Looking for New Jersey government information and services?
+          - link "Visit NJ.gov" [ref=f11e139] [cursor=pointer]:
+            - /url: https://nj.gov/
+        - paragraph [ref=f11e140]: The Permitting Dashboard pilot does not confer any enforceable rights on any party, and it does not guarantee any particular outcome for entities that submit their projects or are selected to participate in the pilot.
+  - generic [ref=f11e143]:
+    - button [ref=f11e144]
+    - button [ref=f11e150]
+    - button [ref=f11e154]
+    - button [ref=f11e159]

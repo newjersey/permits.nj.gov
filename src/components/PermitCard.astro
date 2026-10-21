@@ -35,21 +35,22 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
       class="permit-steps"
       style={`--step-count:${steps?.length};--active-color:${badgeText};`}
       aria-label="Permit steps"
+      tabindex="0"
     >
       {steps?.map((step) => {
         const isCompleted = Boolean(step.completedDate);
         const isActive = !isCompleted && Boolean(step.startedDate);
         const stateClass = isCompleted ? "permit-step--completed" : isActive ? "permit-step--active" : "permit-step--pending";
-        const dateLabel = isCompleted
-          ? `Completed ${step.completedDate}`
-          : isActive
-          ? `Started ${step.startedDate}`
-          : "Not Started";
+        const dateVerb = isCompleted ? "Completed" : isActive ? "Started" : "Not Started";
+        const date = isCompleted ? step.completedDate : isActive ? step.startedDate : undefined;
         return (
           <li class={`permit-step ${stateClass}`}>
             <div class="permit-step__bar" aria-hidden="true"></div>
             <p class="permit-step__name">{step.name}</p>
-            <p class="permit-step__date">{dateLabel}</p>
+            <p class="permit-step__date">
+              {dateVerb}
+              {date && <> <span class="permit-step__when">{date}</span></>}
+            </p>
           </li>
         );
       })}
@@ -79,13 +80,15 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 }
 
 .permit-card__name {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
   margin: 0 0 0.2rem;
 }
 
 .permit-card__agency {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: #5a5a5a;
   margin: 0;
 }
@@ -94,7 +97,7 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
   display: inline-block;
   border-radius: 1rem;
   padding: 0.2rem 0.75rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
@@ -102,15 +105,18 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 
 .permit-steps {
   display: grid;
-  grid-template-columns: repeat(var(--step-count, 1), 1fr);
+  grid-template-columns: repeat(var(--step-count, 1), minmax(0, 1fr));
   gap: 0.5rem;
-  margin-top: 1.25rem;
-  overflow-x: auto;
-  min-width: 0;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
 }
 
 .permit-step {
-  min-width: 5rem;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .permit-step__bar {
@@ -132,8 +138,9 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 }
 
 .permit-step__name {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
   margin: 0 0 0.1rem;
 }
 
@@ -150,9 +157,14 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 }
 
 .permit-step__date {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
   margin: 0;
   color: inherit;
+}
+
+.permit-step__when {
+  white-space: nowrap;
 }
 
 .permit-step--completed .permit-step__date {
@@ -173,11 +185,14 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
   }
 
   .permit-steps {
-    gap: 0.375rem;
+    grid-template-columns: repeat(var(--step-count, 1), minmax(7rem, 1fr));
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
   }
 
-  .permit-step {
-    min-width: 4.5rem;
+  .permit-step__when {
+    display: block;
   }
 }
 </style>
