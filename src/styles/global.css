@@ -4,6 +4,38 @@
   --color-tint: #eeeefe;
   --color-primary: #4866ff;
   --font-sans: "Public Sans", system-ui, sans-serif;
+
+  /* Grove (NJWDS) palette tokens; Grove ships no CSS variables, so values mirror its USWDS system colors. */
+  --color-white: #fff;
+  --color-gray-5: #f0f0f0;
+  --color-gray-60: #5c5c5c;
+  --color-gray-70: #454545;
+  --color-gray-80: #2e2e2e;
+  --color-gray-90: #1b1b1b;
+  --color-gray-cool-10: #dfe1e2;
+  --color-gray-cool-20: #c6cace;
+  --color-green-cool-5: #ecf3ec;
+  --color-green-cool-60v: #216e1f;
+  --color-red-5: #f9eeee;
+  --color-red-60v: #b50909;
+  --color-blue-5v: #e8f5ff;
+  --color-blue-warm-60v: #0050d8;
+  --color-yellow-5v: #fff5c2;
+  --color-gold-60v: #7a591a;
+  --color-indigo-cool-10: #e1e6f9;
+  --color-indigo-80v: #212463;
+
+  /* Permit status colors */
+  --color-status-approved-bg: var(--color-green-cool-5);
+  --color-status-approved-text: var(--color-green-cool-60v);
+  --color-status-rejected-bg: var(--color-red-5);
+  --color-status-rejected-text: var(--color-red-60v);
+  --color-status-in-review-bg: var(--color-blue-5v);
+  --color-status-in-review-text: var(--color-blue-warm-60v);
+  --color-status-on-hold-bg: var(--color-yellow-5v);
+  --color-status-on-hold-text: var(--color-gold-60v);
+  --color-status-default-bg: var(--color-gray-5);
+  --color-status-default-text: var(--color-gray-80);
 }
 
 html {
