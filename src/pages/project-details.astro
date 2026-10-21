@@ -2,7 +2,7 @@
 import { getCollection, getEntry } from "astro:content";
 
 import GovernmentHeader from "../components/GovernmentHeader.astro";
-import ProjectAccordionSection from "../components/ProjectAccordionSection.astro";
+import ProjectListSection from "../components/ProjectListSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -24,7 +24,7 @@ const { data } = projectDetailsPage;
 <BaseLayout title={data.metadata.title} description={data.metadata.description}>
   <GovernmentHeader government={homePage.data.government} />
   <main id="main-content">
-    <ProjectAccordionSection content={data} projects={projects} />
+    <ProjectListSection content={data} projects={projects} />
   </main>
-  <SiteFooter footer={homePage.data.footer} />
+  <SiteFooter footer={homePage.data.footer} showReturnToTop={false} />
 </BaseLayout>

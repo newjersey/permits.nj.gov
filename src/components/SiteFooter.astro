@@ -7,15 +7,18 @@ type Footer = CollectionEntry<"pages">["data"]["footer"];
 
 interface Props {
   footer: Footer;
+  showReturnToTop?: boolean;
 }
 
-const { footer } = Astro.props;
+const { footer, showReturnToTop = true } = Astro.props;
 ---
 
 <footer class="usa-footer">
-  <div class="grid-container usa-footer__return-to-top">
-    <a class="text-bold" href="#top">Return to top</a>
-  </div>
+  {showReturnToTop && (
+    <div class="grid-container usa-footer__return-to-top">
+      <a class="text-bold" href="#top">Return to top</a>
+    </div>
+  )}
   <div class="footer-main">
     <div class="grid-container footer-brand">
       <img src="/nj_state_seal.png" alt="New Jersey state seal" width="30" height="30">

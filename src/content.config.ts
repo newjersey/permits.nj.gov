@@ -129,11 +129,13 @@ const projectDetailsPage = defineCollection({
     }),
     title: z.string().min(1),
     description: z.string().min(1),
-    expandAllLabel: z.string().min(1),
-    collapseAllLabel: z.string().min(1),
+    headers: z.object({
+      project: z.string().min(1),
+      type: z.string().min(1),
+      county: z.string().min(1),
+    }),
     proposedByLabel: z.string().min(1),
     locationLabel: z.string().min(1),
-    lastUpdated: z.string().min(1),
   }),
 });
 
