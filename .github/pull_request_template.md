@@ -1,28 +1,42 @@
-## Related work
+## Description
 
-Closes #
+<!-- Summary of the changes, related issue, relevant motivation, and context -->
 
-## Summary
+## Ticket
 
-- What changed and why?
-- Note decisions, tradeoffs, or follow-up work a reviewer should know about.
+<!-- Link to ticket in Linear. Append ticket_id to the URL -->
 
-## Verification
+This pull request resolves [PRMT-###](https://linear.app/innovation-authority/issue/PRMT-000).
 
-- [ ] `pnpm check`
-- [ ] `pnpm build`
-- [ ] `pnpm test`
-- [ ] I tested relevant keyboard and responsive behavior manually.
+## Approach
 
-Describe any additional manual test steps and test data:
+<!-- What changed and why? How did you make these changes? Note decisions, tradeoffs, etc.
+    Provide any information that would be helpful to a reviewer.
+    Provide screenshots if needed to help clarify changes. -->
 
-## Content and accessibility
+## Steps to Test
 
-- [ ] Approved messaging is unchanged, or content changes are identified for review.
-- [ ] Heading order, link purpose, image alternatives, focus behavior, and color contrast were
-      considered.
-- [ ] New dependencies and client-side JavaScript are necessary and explained above.
+<!-- How would someone verify that this work does what its supposed to do? -->
 
-## Screenshots
+## Notes
 
-Include desktop and mobile before/after screenshots for visual changes.
+<!-- Is there any follow-up work required? Include any information that might not fit into other sections. -->
+
+## Code author checklist
+
+- [ ] I have performed a self-review of my code
+- [ ] I have created and/or updated relevant documentation on the engineering documentation website
+- [ ] I have added the `pr-show` or `pr-review` label on GitHub to show or request reviews
+- [ ] I have run `pnpm check`, `pnpm build`, and `pnpm test`
+
+### Accessibility
+
+- [ ] I have made sure this works with a screenreader!
+  - [ ] All actions can be performed by a screenreader user
+  - [ ] All information available to a sighted user is equivalently available via the screenreader
+    - [ ] Headings do not skip levels, and are a good "content summary" of the page
+    - [ ] Keyboard-tabbing/screenreader traversal order makes sense
+    - [ ] All visual information associated with a form field (labels, descriptions, errors) is
+          programmatically associated with that field
+    - [ ] Any user actions trigger screenreader feedback to inform what is happening
+- [ ] I have checked this with the [WAVE extension](https://wave.webaim.org/extension/).
