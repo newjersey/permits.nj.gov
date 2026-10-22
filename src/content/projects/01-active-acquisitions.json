@@ -13,11 +13,20 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "May 2" },
-        { "name": "Completeness Review", "completedDate": "May 18" },
-        { "name": "Field Inspection", "completedDate": "Jul 30" },
-        { "name": "Technical Review", "completedDate": "Aug 15" },
-        { "name": "Final Decision", "completedDate": "Aug 22" }
+        { "name": "Application", "completedDate": "April 10, 2023" },
+        { "name": "Final Decision", "completedDate": "Feburary 6, 2025" }
+      ]
+    },
+    {
+      "name": "Freshwater Wetlands General Permit",
+      "agency": "DEP",
+      "division": "Watershed & Land Management",
+      "status": "In Review",
+      "steps": [
+        { "name": "Application", "startedDate": "May 13, 2025" },
+        { "name": "Completeness Review" },
+        { "name": "Technical Review" },
+        { "name": "Final Decision" }
       ]
     },
     {
@@ -26,9 +35,9 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "Jun 1" },
-        { "name": "Eligibility Review", "completedDate": "Jun 3" },
-        { "name": "Authorization Issued", "completedDate": "Jun 3" }
+        { "name": "Application", "completedDate": "Nov 14, 2023" },
+        { "name": "Eligibility Review", "completedDate": "Nov 14, 2023" },
+        { "name": "Authorization Issued", "completedDate": "Nov 14, 2023" }
       ]
     },
     {
@@ -37,10 +46,9 @@
       "division": "Bureau of Major Access Permits",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "Apr 14" },
-        { "name": "Completeness Review", "completedDate": "May 1" },
-        { "name": "Technical Review", "completedDate": "Sep 2" },
-        { "name": "Fee Execution", "startedDate": "Sep 2" },
+        { "name": "Application", "completedDate": "Dec 28, 2022" },
+        { "name": "Completeness Review", "completedDate": "" },
+        { "name": "Technical Review", "startedDate": "Sep 4, 2026" },
         { "name": "Final Decision" }
       ]
     }
