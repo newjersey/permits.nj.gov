@@ -52,8 +52,10 @@ const { data } = projectDetailsPage;
             </li>
           </ol>
         </nav>
-        <ProjectTypeBadge category={project.category} />
-        <h1 class="font-heading-xl margin-top-1" id="project-title">{project.name}</h1>
+        <ProjectTypeBadge category={project.category} variant="outlined" />
+        <h1 class="project-title font-heading-xl margin-top-1" id="project-title">
+          {project.name}
+        </h1>
         <dl class="project-facts">
           <div>
             <dt>{data.proposedByLabel}</dt>
@@ -78,6 +80,10 @@ const { data } = projectDetailsPage;
 </BaseLayout>
 
 <style>
+.project-title {
+  color: var(--color-indigo-80v);
+}
+
 .usa-breadcrumb {
   background: transparent;
   padding-top: 0;
@@ -92,12 +98,13 @@ const { data } = projectDetailsPage;
 }
 
 .project-facts dt {
-  font-size: 0.85rem;
-  color: #5a5a5a;
+  font-size: 0.875rem;
+  color: var(--color-gray-60);
 }
 
 .project-facts dd {
   margin: 0.25rem 0 0;
-  font-weight: bold;
+  font-size: 1rem;
+  font-weight: 500;
 }
 </style>

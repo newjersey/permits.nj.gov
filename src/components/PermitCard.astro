@@ -8,15 +8,17 @@ interface Props {
 const { permit } = Astro.props;
 const { name, agency, division, status, steps } = permit;
 
-const statusColors: Record<string, { bg: string; text: string }> = {
-  Approved: { bg: "#e6f4ea", text: "#1b5e20" },
-  Rejected: { bg: "#fde7e7", text: "#b91c1c" },
-  "In Review": { bg: "#e8f0fe", text: "#1a56db" },
-  "On Hold": { bg: "#fef9c3", text: "#854d0e" },
-  "Pre-Application": { bg: "#fef9c3", text: "#854d0e" },
+const statusTokens: Record<string, string> = {
+  Approved: "approved",
+  Rejected: "rejected",
+  "In Review": "in-review",
+  "On Hold": "on-hold",
+  "Pre-Application": "on-hold",
 };
 
-const { bg: badgeBg, text: badgeText } = statusColors[status] ?? { bg: "#f0f0f0", text: "#323232" };
+const statusToken = statusTokens[status] ?? "default";
+const badgeBg = `var(--color-status-${statusToken}-bg)`;
+const badgeText = `var(--color-status-${statusToken}-text)`;
 
 const hasSteps = Array.isArray(steps) && steps.length > 0;
 ---
@@ -35,21 +37,22 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
       class="permit-steps"
       style={`--step-count:${steps?.length};--active-color:${badgeText};`}
       aria-label="Permit steps"
+      tabindex="0"
     >
       {steps?.map((step) => {
         const isCompleted = Boolean(step.completedDate);
         const isActive = !isCompleted && Boolean(step.startedDate);
         const stateClass = isCompleted ? "permit-step--completed" : isActive ? "permit-step--active" : "permit-step--pending";
-        const dateLabel = isCompleted
-          ? `Completed ${step.completedDate}`
-          : isActive
-          ? `Started ${step.startedDate}`
-          : "Not Started";
+        const dateVerb = isCompleted ? "Completed" : isActive ? "Started" : "Not Started";
+        const date = isCompleted ? step.completedDate : isActive ? step.startedDate : undefined;
         return (
           <li class={`permit-step ${stateClass}`}>
             <div class="permit-step__bar" aria-hidden="true"></div>
             <p class="permit-step__name">{step.name}</p>
-            <p class="permit-step__date">{dateLabel}</p>
+            <p class="permit-step__date">
+              {dateVerb}
+              {date && <> <span class="permit-step__when">{date}</span></>}
+            </p>
           </li>
         );
       })}
@@ -59,8 +62,8 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 
 <style>
 .permit-card {
-  background: #fff;
-  border: 1px solid #d9d9d9;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-cool-10);
   border-radius: 0.5rem;
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
@@ -79,14 +82,16 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 }
 
 .permit-card__name {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
   margin: 0 0 0.2rem;
 }
 
 .permit-card__agency {
-  font-size: 0.85rem;
-  color: #5a5a5a;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-gray-60);
   margin: 0;
 }
 
@@ -94,7 +99,7 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
   display: inline-block;
   border-radius: 1rem;
   padding: 0.2rem 0.75rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
@@ -102,15 +107,18 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 
 .permit-steps {
   display: grid;
-  grid-template-columns: repeat(var(--step-count, 1), 1fr);
+  grid-template-columns: repeat(var(--step-count, 1), minmax(0, 1fr));
   gap: 0.5rem;
-  margin-top: 1.25rem;
-  overflow-x: auto;
-  min-width: 0;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
 }
 
 .permit-step {
-  min-width: 5rem;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .permit-step__bar {
@@ -120,51 +128,57 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 }
 
 .permit-step--completed .permit-step__bar {
-  background: #1b5e20;
+  background: var(--color-green-cool-60v);
 }
 
 .permit-step--active .permit-step__bar {
-  background: var(--active-color, #1a56db);
+  background: var(--active-color, var(--color-status-in-review-text));
 }
 
 .permit-step--pending .permit-step__bar {
-  background: #d0d0d0;
+  background: var(--color-gray-cool-20);
 }
 
 .permit-step__name {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
   margin: 0 0 0.1rem;
 }
 
 .permit-step--completed .permit-step__name {
-  color: #1b5e20;
+  color: var(--color-green-cool-60v);
 }
 
 .permit-step--active .permit-step__name {
-  color: var(--active-color, #1a56db);
+  color: var(--active-color, var(--color-status-in-review-text));
 }
 
 .permit-step--pending .permit-step__name {
-  color: #666;
+  color: var(--color-gray-60);
 }
 
 .permit-step__date {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
   margin: 0;
   color: inherit;
 }
 
+.permit-step__when {
+  white-space: nowrap;
+}
+
 .permit-step--completed .permit-step__date {
-  color: #3d3d3d;
+  color: var(--color-gray-70);
 }
 
 .permit-step--active .permit-step__date {
-  color: var(--active-color, #1a56db);
+  color: var(--active-color, var(--color-status-in-review-text));
 }
 
 .permit-step--pending .permit-step__date {
-  color: #666;
+  color: var(--color-gray-60);
 }
 
 @media (max-width: 39.99rem) {
@@ -173,11 +187,14 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
   }
 
   .permit-steps {
-    gap: 0.375rem;
+    grid-template-columns: repeat(var(--step-count, 1), minmax(7rem, 1fr));
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
   }
 
-  .permit-step {
-    min-width: 4.5rem;
+  .permit-step__when {
+    display: block;
   }
 }
 </style>

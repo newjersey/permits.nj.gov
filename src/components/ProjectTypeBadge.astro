@@ -5,12 +5,15 @@ import { slugify } from "../utils/slugify";
 
 interface Props {
   category: CollectionEntry<"projects">["data"]["category"];
+  variant?: "pill" | "outlined";
 }
 
-const { category } = Astro.props;
+const { category, variant = "pill" } = Astro.props;
 ---
 
-<span class={`project-type-badge project-type-badge--${slugify(category)}`}>
+<span
+  class={`project-type-badge project-type-badge--${slugify(category)} project-type-badge--${variant}`}
+>
   {category === "Housing" && (
       <svg
         class="project-type-badge__icon"
@@ -58,11 +61,20 @@ const { category } = Astro.props;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  background-color: #f0f0f0;
-  color: #323232;
+  background-color: var(--color-gray-5);
+  color: var(--color-gray-80);
   border-radius: 1rem;
   padding: 0.125rem 0.625rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: normal;
+}
+
+.project-type-badge--outlined {
+  background-color: var(--color-white);
+  color: var(--color-indigo-80v);
+  border: 1px solid var(--color-indigo-cool-10);
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-weight: 500;
 }
 </style>
