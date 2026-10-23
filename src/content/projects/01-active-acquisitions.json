@@ -47,7 +47,6 @@
       "status": "In Review",
       "steps": [
         { "name": "Application", "completedDate": "Dec 28, 2022" },
-        { "name": "Completeness Review", "completedDate": "" },
         { "name": "Technical Review", "startedDate": "Sep 4, 2026" },
         { "name": "Final Decision" }
       ]
