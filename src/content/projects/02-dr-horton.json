@@ -14,7 +14,7 @@
       "status": "In Review",
       "steps": [
        { "name": "Application", "completedDate": "Jan 12, 2023" },
-        { "name": "Technical Review", "startedDate": "Oct 1, 2023" },
+        { "name": "Technical Review", "startedDate": "Oct 2023" },
         { "name": "Final Decision" }
       ]
     }
