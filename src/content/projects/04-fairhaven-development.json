@@ -18,6 +18,19 @@
       ]
     },
     { 
+      "name": "Water Quality Management Program Amendment",
+      "agency": "DEP",
+      "division": "Watershed & Land Management",
+      "status": "In Review",
+      "steps": [
+        { "name": "Application", "completedDate": "Oct 29, 2025" },
+        { "name": "Completeness Review", "completedDate": "Dec 12, 2025" },
+        { "name": "Technical Review", "startedDate": "" },
+        { "name": "Public Comment", "startedDate": "" },
+        { "name": "Final Decision", "startedDate": "" }
+      ]
+    },
+    { 
       "name": "No Permits Filed Yet", 
       "agency": "DOT", 
       "status": "Pre-Application" 
