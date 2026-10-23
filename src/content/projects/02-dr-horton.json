@@ -5,8 +5,18 @@
   "type": "Multifamily Residential Development with Affordable Housing",
   "category": "Housing",
   "location": "Ocean County",
-  "agencies": ["DEP", "DOT"],
+  "agencies": ["DOT"],
   "permits": [
-    { "name": "Major Access Permit with Planning Review", "agency": "DOT", "status": "In Review" }
+   {
+      "name": "Major Access Permit with Planning Review",
+      "agency": "DOT",
+      "division": "Bureau of Major Access Permits",
+      "status": "In Review",
+      "steps": [
+       { "name": "Application", "completedDate": "Jan 12, 2023" },
+        { "name": "Technical Review", "startedDate": "October 2023" },
+        { "name": "Final Decision" }
+      ]
+    }
   ]
 }
