@@ -7,20 +7,33 @@ const linkSchema = z.object({
   href: z.string().min(1),
 });
 
+const governmentHeader = defineCollection({
+  loader: glob({ base: "./src/content/components", pattern: "government-header.json" }),
+  schema: z.object({
+    officialSiteLabel: z.string().min(1),
+    officialSiteHref: z.url(),
+    governorLine: z.string().min(1),
+    updates: linkSchema,
+    brand: z.string().min(1),
+    governorName: z.string().min(1),
+  }),
+});
+
+const siteNav = defineCollection({
+  loader: glob({ base: "./src/content/components", pattern: "site-nav.json" }),
+  schema: z.object({
+    state: z.string().min(1),
+    appName: z.string().min(1),
+    nav: z.array(linkSchema).min(1),
+  }),
+});
+
 const pages = defineCollection({
   loader: glob({ base: "./src/content/pages", pattern: "**/*.json" }),
   schema: z.object({
     metadata: z.object({
       title: z.string().min(1),
       description: z.string().min(1),
-    }),
-    government: z.object({
-      officialSiteLabel: z.string().min(1),
-      officialSiteHref: z.url(),
-      governorLine: z.string().min(1),
-      updates: linkSchema,
-      brand: z.string().min(1),
-      governorName: z.string().min(1),
     }),
     hero: z.object({
       title: z.string().min(1),
@@ -147,4 +160,4 @@ const faqs = defineCollection({
   }),
 });
 
-export const collections = { pages, projects, faqs, projectDetailsPage };
+export const collections = { governmentHeader, siteNav, pages, projects, faqs, projectDetailsPage };

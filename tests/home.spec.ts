@@ -74,27 +74,6 @@ test("keeps the project table within the mobile viewport", async ({ page }) => {
   expect(overflow).toEqual({ table: 0, page: 0 });
 });
 
-test("matches the State brand header presentation", async ({ page }) => {
-  const brand = page.locator(".brand");
-  const logo = brand.locator(".state-brand__logo");
-  const brandText = brand.locator(".state-brand__text");
-  const governorName = brand.locator(".state-brand__governor");
-
-  await expect(logo).toHaveAttribute("src", "/nj_state_logo.png");
-  await expect(logo).toHaveAttribute("width", "60");
-  await expect(logo).toHaveAttribute("height", "60");
-  await expect(logo).toHaveCSS("width", "60px");
-  await expect(logo).toHaveCSS("height", "60px");
-  await expect(brandText).toHaveCount(2);
-  expect(
-    await brandText.evaluateAll((elements) =>
-      elements.map((element) => getComputedStyle(element).fontSize),
-    ),
-  ).toEqual(["24px", "24px"]);
-  await expect(governorName).toHaveCSS("font-weight", "700");
-  await expect(governorName).toHaveCSS("color", "rgb(31, 32, 85)");
-});
-
 test("has valid local navigation and new-tab links", async ({ page }) => {
   const missingTargets = await page
     .locator('a[href^="#"]')

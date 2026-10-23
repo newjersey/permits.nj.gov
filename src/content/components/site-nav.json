@@ -1,0 +1,9 @@
+{
+  "state": "New Jersey",
+  "appName": "Permitting Dashboard",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about" },
+    { "label": "Project details", "href": "/project-details" }
+  ]
+}

@@ -7,6 +7,7 @@
 
   /* Grove (NJWDS) palette tokens; Grove ships no CSS variables, so values mirror its USWDS system colors. */
   --color-white: #fff;
+  --color-white-overlay: rgba(255, 255, 255, 0.1);
   --color-gray-5: #f0f0f0;
   --color-gray-60: #5c5c5c;
   --color-gray-70: #454545;
@@ -68,22 +69,6 @@ body {
 
 .primary-button:hover {
   background: #293fda;
-}
-
-.state-brand__logo {
-  width: 60px;
-  height: 60px;
-  flex: 0 0 60px;
-  object-fit: contain;
-}
-
-.state-brand__text {
-  font-size: 1.5rem;
-}
-
-.state-brand__governor {
-  color: var(--color-navy);
-  font-weight: 700;
 }
 
 .width-full {

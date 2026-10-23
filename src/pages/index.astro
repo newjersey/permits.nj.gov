@@ -9,6 +9,7 @@ import HeroSection from "../components/HeroSection.astro";
 import JourneySection from "../components/JourneySection.astro";
 import ProjectsSection from "../components/ProjectsSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SiteNav from "../components/SiteNav.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const page = await getEntry("pages", "home");
@@ -23,7 +24,8 @@ const { data } = page;
 ---
 
 <BaseLayout title={data.metadata.title} description={data.metadata.description}>
-  <GovernmentHeader government={data.government} />
+  <GovernmentHeader />
+  <SiteNav hideAbout={true} />
   <main id="main-content">
     <HeroSection hero={data.hero} />
     <ProjectsSection content={data.projects} projects={projects} />
