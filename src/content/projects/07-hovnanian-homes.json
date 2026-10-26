@@ -10,8 +10,24 @@
     {
       "name": "Freshwater Wetlands Letter of Interpretation",
       "agency": "DEP",
-      "status": "Approved"
+      "division": "Watershed & Land Management",
+      "status": "Approved",
+      "steps": [
+        { "name": "Application", "completedDate": "Apr 24, 2026" },
+        { "name": "Final Decision", "completedDate": "Aug 18, 2026" }
+      ]
     },
-    { "name": "Flood Hazard Area Verifications", "agency": "DEP", "status": "Approved" }
+    {
+      "name": "Flood Hazard Area Verifications",
+      "agency": "DEP",
+      "division": "Watershed & Land Management",
+      "status": "Approved",
+      "steps": [
+        { "name": "Application", "completedDate": "May 28, 2026" },
+        { "name": "Completeness Review", "startedDate": "May 28, 2026", "completedDate": "Jun 1, 2026" },
+        { "name": "Technical Review", "startedDate": "Jun 18, 2026", "completedDate": "Aug 11, 2026" },
+        { "name": "Final Decision", "completedDate": "Aug 20, 2026" }
+      ]
+    }
   ]
 }
