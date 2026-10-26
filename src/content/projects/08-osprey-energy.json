@@ -6,5 +6,16 @@
   "category": "Energy",
   "location": "Atlantic County",
   "agencies": ["DEP", "DCA"],
-  "permits": [{ "name": "Minor Disruption Permit", "agency": "DEP", "status": "Approved" }]
+  "permits": [
+    {
+      "name": "Minor Disruption Permit",
+      "agency": "DEP",
+      "division": "Air, Energy & Material Sustainability",
+      "status": "Approved",
+      "steps": [
+        { "name": "Application", "completedDate": "May 18, 2026" },
+        { "name": "Final Decision", "completedDate": "Jun 3, 2026" }
+      ]
+    }
+  ]
 }
