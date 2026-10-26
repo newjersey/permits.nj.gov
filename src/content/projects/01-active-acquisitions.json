@@ -23,7 +23,7 @@
       "division": "Watershed & Land Management",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "startedDate": "May 13, 2025" },
+        { "name": "Application", "completedDate": "May 13, 2025" },
         { "name": "Completeness Review" },
         { "name": "Technical Review" },
         { "name": "Final Decision" }
