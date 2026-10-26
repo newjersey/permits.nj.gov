@@ -15,6 +15,7 @@
       "steps": [
         { "name": "Application", "completedDate": "Jul 9, 2026" },
         { "name": "Completeness Review", "completedDate": "Jul 24, 2026" },
+        { "name": "Technical Review" },
         { "name": "Final Decision" }
       ]
     },
@@ -22,12 +23,12 @@
       "name": "Waterfront Development Individual Permit",
       "agency": "DEP",
       "division": "Watershed & Land Management",
-      "status": "In Review",
+      "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "Jul 9, 2026" },
         { "name": "Completeness Review", "completedDate": "Jul 24, 2026" },
-        { "name": "Public Comment" },
-        { "name": "Final Decision" }
+        { "name": "Technical Review", "completedDate": "Oct 21, 2026" },
+        { "name": "Final Decision", "completedDate": "Oct 21, 2026"  }
       ]
     },
     {
