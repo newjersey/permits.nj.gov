@@ -6,7 +6,7 @@ test("redirects unknown paths to the home page", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "The 2026 New Jersey Permitting Dashboard Pilot",
+      name: "Permits from 3 state agencies, all in one place",
     }),
   ).toBeVisible();
 });

@@ -15,6 +15,7 @@
   --color-gray-90: #1b1b1b;
   --color-gray-cool-10: #dfe1e2;
   --color-gray-cool-20: #c6cace;
+  --color-gray-cool-60: #565c65;
   --color-green-cool-5: #ecf3ec;
   --color-green-cool-60v: #216e1f;
   --color-red-5: #f9eeee;
@@ -71,6 +72,61 @@ body {
   background: #293fda;
 }
 
+.section-heading {
+  max-width: 44rem;
+  margin-block: 0 1.5rem;
+  color: var(--color-navy);
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.section-intro {
+  max-width: 44rem;
+  margin-block: 0;
+  color: var(--color-gray-70);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.text-body {
+  color: var(--color-gray-cool-60);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* Decorative background image that covers its positioned parent; follow it with .background-content. */
+.background-media {
+  position: absolute;
+  inset: 0;
+}
+
+.background-media picture,
+.background-media img {
+  width: 100%;
+  height: 100%;
+}
+
+.background-media img {
+  object-fit: cover;
+}
+
+.background-content {
+  position: relative;
+}
+
+.button-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
 .width-full {
   width: 100%;
   max-width: none;
@@ -81,6 +137,10 @@ body {
 }
 
 @media (max-width: 39.99rem) {
+  .section-heading {
+    font-size: 2rem;
+  }
+
   .site-container {
     padding-inline: 1rem;
   }

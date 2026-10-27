@@ -1,0 +1,87 @@
+---
+import { Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import updatesImage from "../assets/images/home/cta-2-get_dashboard_updates.png";
+import ButtonIcon from "./ButtonIcon.astro";
+import ExternalLink from "./ExternalLink.astro";
+
+type Updates = CollectionEntry<"pages">["data"]["updates"];
+
+interface Props {
+  updates: Updates;
+}
+
+const { updates } = Astro.props;
+---
+
+<section class="section updates" aria-labelledby="updates-title">
+  <div class="grid-container">
+    <div class="updates-card">
+      <div class="background-media updates-media" aria-hidden="true">
+        <Picture
+          src={updatesImage}
+          alt=""
+          formats={["avif"]}
+          fallbackFormat="webp"
+          widths={[640, 1124, 2248]}
+          sizes="(max-width: 64rem) 100vw, 64rem"
+          loading="lazy"
+        />
+      </div>
+      <div class="background-content">
+        <h2 id="updates-title">{updates.title}</h2>
+        <p>{updates.description}</p>
+        <ExternalLink
+          class="usa-button primary-button button-with-icon"
+          href={updates.cta.href}
+          newTab
+        >
+          {updates.cta.label}
+          <ButtonIcon name="mail" />
+        </ExternalLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.updates {
+  padding-block: 2.5rem;
+}
+
+.updates-card {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 2rem;
+  border-radius: 0.5rem;
+  color: var(--color-white);
+  background: var(--color-navy);
+}
+
+.updates-media :global(img) {
+  object-position: right top;
+}
+
+.updates-card h2 {
+  margin-block: 0 1.5rem;
+  font-size: 1.75rem;
+}
+
+.updates-card p {
+  max-width: 44rem;
+  margin-block: 0 2rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 39.99rem) {
+  .updates-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .updates-card :global(.usa-button) {
+    justify-content: center;
+    width: 100%;
+  }
+}
+</style>

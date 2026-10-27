@@ -1,0 +1,30 @@
+---
+interface Props {
+  name: "arrow" | "mail";
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {name === "arrow" ? (
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  ) : (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </>
+  )}
+</svg>

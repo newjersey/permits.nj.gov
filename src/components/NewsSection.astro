@@ -1,0 +1,211 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import ButtonIcon from "./ButtonIcon.astro";
+import ExternalLink from "./ExternalLink.astro";
+
+type News = CollectionEntry<"pages">["data"]["news"];
+
+interface Props {
+  news: News;
+}
+
+const PAGE_SIZE = 4;
+
+const { news } = Astro.props;
+const pageCount = Math.ceil(news.items.length / PAGE_SIZE);
+const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
+---
+
+<section class="section news" aria-labelledby="news-title">
+  <div class="grid-container" data-news data-page-size={PAGE_SIZE}>
+    <h2 class="section-heading news-heading" id="news-title">{news.title}</h2>
+    <p class="section-intro text-body">{news.description}</p>
+
+    <ul class="news-list" id="news-list">
+      {news.items.map((item) => (
+          <li class="news-card">
+            <p class="news-label">{item.label}</p>
+            <h3>{item.title}</h3>
+            <ExternalLink
+              class="usa-button button-with-icon news-button"
+              href={item.href}
+              newTab={item.href.startsWith("http")}
+            >
+              {news.learnMoreLabel}
+              <span class="usa-sr-only">: {item.title}</span>
+              <ButtonIcon name="arrow" />
+            </ExternalLink>
+          </li>
+        ))}
+    </ul>
+
+    {pageCount > 1 && (
+      <nav class="usa-pagination" aria-label="News pagination" hidden>
+        <ul class="usa-pagination__list">
+          <li class="usa-pagination__item usa-pagination__arrow">
+            <button type="button" class="usa-pagination__link usa-pagination__previous-page" data-page-step="-1">
+              <span class="usa-pagination__link-text">Previous</span>
+            </button>
+          </li>
+          {pages.map((page) => (
+            <li class="usa-pagination__item usa-pagination__page-no">
+              <button
+                type="button"
+                class="usa-pagination__button"
+                data-page={page}
+                aria-label={`Page ${page}`}
+              >
+                {page}
+              </button>
+            </li>
+          ))}
+          <li class="usa-pagination__item usa-pagination__arrow">
+            <button type="button" class="usa-pagination__link usa-pagination__next-page" data-page-step="1">
+              <span class="usa-pagination__link-text">Next</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    )}
+  </div>
+</section>
+
+<script>
+// Without JavaScript every news item stays visible and the pagination controls stay hidden.
+for (const container of document.querySelectorAll<HTMLElement>("[data-news]")) {
+  const nav = container.querySelector<HTMLElement>(".usa-pagination");
+  const items = [...container.querySelectorAll<HTMLElement>(".news-card")];
+  const pageSize = Number(container.dataset.pageSize);
+  const pageCount = Math.ceil(items.length / pageSize);
+
+  if (!nav || pageCount <= 1) continue;
+
+  const pageButtons = [...nav.querySelectorAll<HTMLButtonElement>("[data-page]")];
+  const stepButtons = [...nav.querySelectorAll<HTMLButtonElement>("[data-page-step]")];
+  let currentPage = 1;
+
+  const showPage = (page: number) => {
+    currentPage = Math.min(Math.max(page, 1), pageCount);
+    items.forEach((item, index) => {
+      item.hidden = Math.floor(index / pageSize) + 1 !== currentPage;
+    });
+    for (const button of pageButtons) {
+      const isCurrent = Number(button.dataset.page) === currentPage;
+      button.classList.toggle("usa-current", isCurrent);
+      if (isCurrent) {
+        button.setAttribute("aria-current", "page");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    }
+    for (const button of stepButtons) {
+      const step = Number(button.dataset.pageStep);
+      button.hidden = currentPage + step < 1 || currentPage + step > pageCount;
+    }
+  };
+
+  for (const button of pageButtons) {
+    button.addEventListener("click", () => showPage(Number(button.dataset.page)));
+  }
+  for (const button of stepButtons) {
+    button.addEventListener("click", () => showPage(currentPage + Number(button.dataset.pageStep)));
+  }
+
+  nav.hidden = false;
+  showPage(1);
+}
+</script>
+
+<style>
+.news {
+  padding-block: 2.5rem 5rem;
+}
+
+.news-heading {
+  color: var(--color-indigo-80v);
+}
+
+.news-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--color-indigo-cool-10);
+}
+
+.news-card[hidden] {
+  display: none;
+}
+
+.news-label {
+  margin: 0 0 1rem;
+  color: var(--color-blue-warm-60v);
+  text-transform: uppercase;
+}
+
+.news-card h3 {
+  margin-block: 0 1.5rem;
+  color: var(--color-navy);
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.news-card :global(.news-button) {
+  margin-top: auto;
+}
+
+.news-card :global(.news-button),
+.news-card :global(.news-button:visited) {
+  background: var(--color-navy);
+}
+
+.news-card :global(.news-button:hover) {
+  background: var(--color-indigo-80v);
+}
+
+.usa-pagination {
+  margin-top: 2rem;
+}
+
+.usa-pagination[hidden],
+.usa-pagination button[hidden] {
+  display: none;
+}
+
+.usa-pagination button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+}
+
+.usa-pagination .usa-pagination__link,
+.usa-pagination .usa-pagination__button {
+  color: var(--color-navy);
+}
+
+.usa-pagination .usa-pagination__button.usa-current {
+  background: var(--color-navy);
+}
+
+@media (max-width: 39.99rem) {
+  .news {
+    padding-block: 2rem 3rem;
+  }
+
+  .news-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
