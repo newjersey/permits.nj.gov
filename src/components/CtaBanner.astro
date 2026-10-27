@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+import ArrowRightIcon from "../assets/icons/arrow-right.svg";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  backgroundImage: ImageMetadata;
+  cta: { label: string; href: string };
+}
+
+const { backgroundImage, cta } = Astro.props;
+---
+
+<div class="cta-banner">
+  <div class="background-media cta-banner-media" aria-hidden="true">
+    <Image
+      src={backgroundImage}
+      alt=""
+      widths={[640, 1124, 2248]}
+      sizes="(max-width: 64rem) 100vw, 64rem"
+      loading="lazy"
+    />
+  </div>
+  <div class="background-content">
+    <slot />
+    <ExternalLink
+      class="usa-button primary-button button-with-icon cta-banner-button"
+      href={cta.href}
+      newTab={cta.href.startsWith("http")}
+    >
+      {cta.label}
+      <slot name="icon"><ArrowRightIcon /></slot>
+    </ExternalLink>
+  </div>
+</div>
+
+<style>
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 2.5rem;
+  border-radius: 0.5rem;
+  color: var(--color-white);
+  background: var(--color-navy);
+}
+
+.cta-banner-media :global(img) {
+  object-position: right top;
+}
+
+.cta-banner :global(.cta-banner-button) {
+  margin-top: 2rem;
+}
+
+@media (max-width: 39.99rem) {
+  .cta-banner {
+    padding: 2rem 1.5rem;
+  }
+
+  .cta-banner :global(.cta-banner-button) {
+    justify-content: center;
+    width: 100%;
+  }
+}
+</style>

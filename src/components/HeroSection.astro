@@ -1,9 +1,8 @@
 ---
-import { Picture } from "astro:assets";
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-
+import ArrowRightIcon from "../assets/icons/arrow-right.svg";
 import heroImage from "../assets/images/home/Hero.png";
-import ButtonIcon from "./ButtonIcon.astro";
 
 type Hero = CollectionEntry<"pages">["data"]["hero"];
 
@@ -16,11 +15,9 @@ const { hero } = Astro.props;
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="background-media" aria-hidden="true">
-    <Picture
+    <Image
       src={heroImage}
       alt=""
-      formats={["avif"]}
-      fallbackFormat="webp"
       widths={[640, 960, 1440, 1920, 2800]}
       sizes="100vw"
       loading="eager"
@@ -33,14 +30,14 @@ const { hero } = Astro.props;
     <div class="hero-actions">
       <a class="usa-button primary-button button-with-icon" href={hero.primaryCta.href}>
         {hero.primaryCta.label}
-        <ButtonIcon name="arrow" />
+        <ArrowRightIcon />
       </a>
       <a
         class="usa-button usa-button--outline button-with-icon hero-outline-button"
         href={hero.secondaryCta.href}
       >
         {hero.secondaryCta.label}
-        <ButtonIcon name="arrow" />
+        <ArrowRightIcon />
       </a>
     </div>
   </div>

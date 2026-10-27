@@ -1,8 +1,8 @@
 ---
-import { Image, Picture } from "astro:assets";
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
-import ButtonIcon from "./ButtonIcon.astro";
+import ArrowRightIcon from "../assets/icons/arrow-right.svg";
 
 type DashboardAtWork = CollectionEntry<"pages">["data"]["dashboardAtWork"];
 
@@ -20,11 +20,9 @@ const { content } = Astro.props;
     <figure>
       <div class="dashboard-frame">
         <div class="background-media" aria-hidden="true">
-          <Picture
+          <Image
             src={content.backgroundImage}
             alt=""
-            formats={["avif"]}
-            fallbackFormat="webp"
             widths={[640, 1124, 2248]}
             sizes="(max-width: 64rem) 100vw, 64rem"
             loading="lazy"
@@ -43,7 +41,7 @@ const { content } = Astro.props;
     </figure>
     <a class="usa-button usa-button--outline button-with-icon" href={content.cta.href}>
       {content.cta.label}
-      <ButtonIcon name="arrow" />
+      <ArrowRightIcon />
     </a>
   </div>
 </section>

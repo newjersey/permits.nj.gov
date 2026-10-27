@@ -102,13 +102,9 @@ body {
   inset: 0;
 }
 
-.background-media picture,
 .background-media img {
   width: 100%;
   height: 100%;
-}
-
-.background-media img {
   object-fit: cover;
 }
 

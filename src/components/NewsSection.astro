@@ -1,8 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import ButtonIcon from "./ButtonIcon.astro";
-import ExternalLink from "./ExternalLink.astro";
+import Card from "./Card.astro";
 
 type News = CollectionEntry<"pages">["data"]["news"];
 
@@ -26,17 +25,11 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     <ul class="news-list" id="news-list">
       {items.map(({ data: item }) => (
           <li class="news-card">
-            <p class="news-label">{item.label}</p>
-            <h3>{item.title}</h3>
-            <ExternalLink
-              class="usa-button button-with-icon news-button"
-              href={item.href}
-              newTab={item.href.startsWith("http")}
-            >
-              {news.learnMoreLabel}
-              <span class="usa-sr-only">: {item.title}</span>
-              <ButtonIcon name="arrow" />
-            </ExternalLink>
+            <Card
+              label={item.label}
+              title={item.title}
+              cta={{ label: news.learnMoreLabel, href: item.href }}
+            />
           </li>
         ))}
     </ul>
@@ -136,43 +129,8 @@ for (const container of document.querySelectorAll<HTMLElement>("[data-news]")) {
   list-style: none;
 }
 
-.news-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 1.5rem 1.25rem;
-  border-radius: 0.5rem;
-  background: var(--color-indigo-cool-10);
-}
-
 .news-card[hidden] {
   display: none;
-}
-
-.news-label {
-  margin: 0 0 1rem;
-  color: var(--color-blue-warm-60v);
-  text-transform: uppercase;
-}
-
-.news-card h3 {
-  margin-block: 0 1.5rem;
-  color: var(--color-navy);
-  font-size: 1.125rem;
-  line-height: 1.35;
-}
-
-.news-card :global(.news-button) {
-  margin-top: auto;
-}
-
-.news-card :global(.news-button),
-.news-card :global(.news-button:visited) {
-  background: var(--color-navy);
-}
-
-.news-card :global(.news-button:hover) {
-  background: var(--color-indigo-80v);
 }
 
 .usa-pagination {
@@ -196,7 +154,9 @@ for (const container of document.querySelectorAll<HTMLElement>("[data-news]")) {
   color: var(--color-navy);
 }
 
-.usa-pagination .usa-pagination__button.usa-current {
+.usa-pagination .usa-pagination__button.usa-current,
+.usa-pagination .usa-pagination__button.usa-current:hover {
+  color: var(--color-white);
   background: var(--color-navy);
 }
 
