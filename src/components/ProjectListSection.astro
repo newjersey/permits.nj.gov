@@ -55,7 +55,10 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
               <td class="project-list__type">
                 <ProjectTypeBadge category={project.category} />
               </td>
-              <td class="project-list__county">{toCounty(project.location)}</td>
+              <td class="project-list__county">
+                {toCounty(project.location)}
+                <span class="project-list__county-suffix">{` ${headers.county}`}</span>
+              </td>
               <td class="project-list__chevron">
                 <svg
                   width="20"
@@ -188,6 +191,11 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
   margin-top: 0.25rem;
 }
 
+/* The County column header is hidden on mobile, so the label moves next to each value. */
+.project-list__county-suffix {
+  display: none;
+}
+
 .project-list__chevron {
   width: 1%;
   color: #5a5a5a;
@@ -240,6 +248,10 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
   .project-list__county {
     grid-column: 2;
     grid-row: 2;
+  }
+
+  .project-list__county-suffix {
+    display: inline;
   }
 
   .project-list__chevron {
