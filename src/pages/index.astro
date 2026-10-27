@@ -1,5 +1,5 @@
 ---
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 
 import DashboardAtWorkSection from "../components/DashboardAtWorkSection.astro";
 import FeaturesSection from "../components/FeaturesSection.astro";
@@ -17,6 +17,7 @@ if (!page) {
   throw new Error("The home page content entry is missing.");
 }
 
+const news = (await getCollection("news")).sort((a, b) => a.data.order - b.data.order);
 const { data } = page;
 ---
 
@@ -28,7 +29,7 @@ const { data } = page;
     <FeaturesSection features={data.features} />
     <DashboardAtWorkSection content={data.dashboardAtWork} />
     <UpdatesSection updates={data.updates} />
-    <NewsSection news={data.news} />
+    <NewsSection news={data.news} items={news} />
   </main>
   <SiteFooter footer={data.footer} />
 </BaseLayout>

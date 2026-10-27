@@ -8,12 +8,13 @@ type News = CollectionEntry<"pages">["data"]["news"];
 
 interface Props {
   news: News;
+  items: CollectionEntry<"news">[];
 }
 
 const PAGE_SIZE = 4;
 
-const { news } = Astro.props;
-const pageCount = Math.ceil(news.items.length / PAGE_SIZE);
+const { news, items } = Astro.props;
+const pageCount = Math.ceil(items.length / PAGE_SIZE);
 const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
 ---
 
@@ -23,7 +24,7 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
     <p class="section-intro text-body">{news.description}</p>
 
     <ul class="news-list" id="news-list">
-      {news.items.map((item) => (
+      {items.map(({ data: item }) => (
           <li class="news-card">
             <p class="news-label">{item.label}</p>
             <h3>{item.title}</h3>

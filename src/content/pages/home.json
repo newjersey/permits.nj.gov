@@ -75,29 +75,7 @@
   "news": {
     "title": "Latest news",
     "description": "Learn about what the Governor's Office and the press are saying about the dashboard.",
-    "learnMoreLabel": "Learn more",
-    "items": [
-      {
-        "label": "Press release",
-        "title": "Governor Sherrill Launches Permitting Dashboard Pilot, Announces First 10 Projects Selected for Pilot",
-        "href": "#"
-      },
-      {
-        "label": "Press release",
-        "title": "Governor Sherrill Highlights Progress on Saving You Time & Money Agenda",
-        "href": "#"
-      },
-      {
-        "label": "Press release",
-        "title": "Operation FAST Reduces Backlog for Key DEP Determination by 42 Percent",
-        "href": "#"
-      },
-      {
-        "label": "Press release",
-        "title": "Gov. Sherrill Announces NJDOT to Begin Fully Electronic Major Access Permitting",
-        "href": "#"
-      }
-    ]
+    "learnMoreLabel": "Learn more"
   },
   "footer": {
     "siteName": "Permits.NJ.gov",
