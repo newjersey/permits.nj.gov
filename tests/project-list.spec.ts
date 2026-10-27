@@ -25,7 +25,12 @@ test("renders one row per pilot project in data order", async ({ page }) => {
   const firstRow = page.locator(rows).first();
   await expect(firstRow).toContainText("Active Acquisitions");
   await expect(firstRow).toContainText("Housing");
-  await expect(firstRow.locator(".project-list__county")).toHaveText("Monmouth");
+  // The County column header is hidden on mobile, so each value carries the label instead.
+  const showsCountySuffix = (page.viewportSize()?.width ?? 0) < 640;
+  await expect(firstRow.locator(".project-list__county")).toHaveText(
+    showsCountySuffix ? "Monmouth County" : "Monmouth",
+    { useInnerText: true },
+  );
 
   await expect(page.locator("#project-list")).not.toContainText("Approved");
   await expect(page.locator("#project-list")).not.toContainText("In Review");

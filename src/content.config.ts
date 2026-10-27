@@ -30,69 +30,64 @@ const siteNav = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ base: "./src/content/pages", pattern: "**/*.json" }),
-  schema: z.object({
-    metadata: z.object({
-      title: z.string().min(1),
-      description: z.string().min(1),
-    }),
-    hero: z.object({
-      title: z.string().min(1),
-      paragraphs: z.array(z.string().min(1)).min(1),
-      cta: linkSchema,
-      viewDetailsCta: linkSchema,
-    }),
-    projects: z.object({
-      title: z.string().min(1),
-      description: z.string().min(1),
-      viewDetailsLabel: z.string().min(1),
-      agencies: z.array(z.string().min(1)).min(1),
-      headers: z.object({
-        company: z.string().min(1),
-        name: z.string().min(1),
-        type: z.string().min(1),
-        location: z.string().min(1),
-        agencies: z.string().min(1),
+  schema: ({ image }) =>
+    z.object({
+      metadata: z.object({
+        title: z.string().min(1),
+        description: z.string().min(1),
+      }),
+      hero: z.object({
+        title: z.string().min(1),
+        paragraphs: z.array(z.string().min(1)).min(1),
+        primaryCta: linkSchema,
+        secondaryCta: linkSchema,
+      }),
+      features: z.object({
+        title: z.string().min(1),
+        description: z.string().min(1),
+        cards: z
+          .array(
+            z.object({
+              title: z.string().min(1),
+              description: z.string().min(1),
+              image: image(),
+              imageAlt: z.string(),
+            }),
+          )
+          .min(1),
+        callout: z.object({
+          text: z.string().min(1),
+          cta: linkSchema,
+        }),
+      }),
+      dashboardAtWork: z.object({
+        title: z.string().min(1),
+        paragraphs: z.array(z.string().min(1)).min(1),
+        image: image(),
+        backgroundImage: image(),
+        imageAlt: z.string().min(1),
+        caption: z.string().min(1),
+        cta: linkSchema,
+      }),
+      updates: z.object({
+        title: z.string().min(1),
+        description: z.string().min(1),
+        cta: linkSchema,
+      }),
+      news: z.object({
+        title: z.string().min(1),
+        description: z.string().min(1),
+        learnMoreLabel: z.string().min(1),
+      }),
+      footer: z.object({
+        siteName: z.string().min(1),
+        siteDescription: z.string().min(1),
+        links: z.array(linkSchema).min(1),
+        moreInfo: z.string().min(1),
+        visit: linkSchema,
+        disclaimer: z.string().min(1),
       }),
     }),
-    about: z.object({
-      title: z.string().min(1),
-      paragraphs: z.array(z.string().min(1)).min(1),
-      imageCaption: z.string().min(1),
-    }),
-    journey: z.object({
-      title: z.string().min(1),
-      description: z.string().min(1),
-      disclaimer: z.string().min(1),
-      steps: z
-        .array(
-          z.object({
-            title: z.string().min(1),
-            description: z.string().min(1),
-            icon: z.enum(["onboard", "prepare", "submit", "track", "feedback"]),
-          }),
-        )
-        .min(1),
-    }),
-    engagement: z.object({
-      title: z.string().min(1),
-      advisoryGroup: z.string().min(1),
-      feedbackIntro: z.string().min(1),
-      feedbackLink: linkSchema,
-      feedbackOutro: z.string().min(1),
-      updatesTitle: z.string().min(1),
-      updatesDescription: z.string().min(1),
-      cta: linkSchema,
-    }),
-    faqTitle: z.string().min(1),
-    footer: z.object({
-      siteName: z.string().min(1),
-      siteDescription: z.string().min(1),
-      links: z.array(linkSchema).min(1),
-      moreInfo: z.string().min(1),
-      visit: linkSchema,
-      disclaimer: z.string().min(1),
-    }),
-  }),
 });
 
 const permitStatusSchema = z.enum([
@@ -152,6 +147,16 @@ const projectDetailsPage = defineCollection({
   }),
 });
 
+const news = defineCollection({
+  loader: glob({ base: "./src/content/news", pattern: "**/*.json" }),
+  schema: z.object({
+    order: z.number().int().positive(),
+    label: z.string().min(1),
+    title: z.string().min(1),
+    href: z.string().min(1),
+  }),
+});
+
 const faqs = defineCollection({
   loader: glob({ base: "./src/content/faqs", pattern: "**/*.md" }),
   schema: z.object({
@@ -160,4 +165,12 @@ const faqs = defineCollection({
   }),
 });
 
-export const collections = { governmentHeader, siteNav, pages, projects, faqs, projectDetailsPage };
+export const collections = {
+  governmentHeader,
+  siteNav,
+  pages,
+  projects,
+  news,
+  faqs,
+  projectDetailsPage,
+};

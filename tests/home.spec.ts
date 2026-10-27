@@ -6,22 +6,23 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("renders the complete pilot page", async ({ page }) => {
+test("renders the complete home page", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "The 2026 New Jersey Permitting Dashboard Pilot",
+      name: "Permits from 3 state agencies, all in one place",
     }),
   ).toBeVisible();
 
-  await expect(page.locator("#selected-project-table tbody tr")).toHaveCount(10);
-  await expect(page.getByRole("rowheader", { name: "Active Acquisitions" })).toBeVisible();
+  await expect(page.locator(".feature-card")).toHaveCount(3);
   await expect(
-    page.locator('#selected-project-table td[data-label="Project Name"]', {
-      hasText: "McDowell Sand Mine Redevelopment",
-    }),
-  ).toHaveCount(1);
-  await expect(page.locator("#faqs article")).toHaveCount(5);
+    page.getByRole("heading", { level: 2, name: "The dashboard at work" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Get dashboard updates" }),
+  ).toBeVisible();
+  await expect(page.locator(".news-card")).toHaveCount(4);
+  await expect(page.getByRole("navigation", { name: "News pagination" })).toHaveCount(0);
   await expect(page.getByRole("contentinfo")).toContainText("Permits.NJ.gov");
 
   const constrainedFullWidthProse = await page
@@ -54,24 +55,11 @@ test("renders the complete pilot page", async ({ page }) => {
   expect(failedImages).toEqual([]);
 });
 
-test("keeps the project table within the mobile viewport", async ({ page }) => {
-  const usesReducedColumns = (page.viewportSize()?.width ?? 0) < 736;
-  const projectName = page.getByRole("columnheader", { name: "Project Name" });
-  const agencies = page.getByRole("columnheader", { name: "Agencies" });
-
-  if (usesReducedColumns) {
-    await expect(projectName).toBeHidden();
-    await expect(agencies).toBeHidden();
-  } else {
-    await expect(projectName).toBeVisible();
-    await expect(agencies).toBeVisible();
-  }
-
-  const overflow = await page.locator(".table-scroll").evaluate((container) => ({
-    table: container.scrollWidth - container.clientWidth,
-    page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  }));
-  expect(overflow).toEqual({ table: 0, page: 0 });
+test("keeps the page within the mobile viewport", async ({ page }) => {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
 });
 
 test("has valid local navigation and new-tab links", async ({ page }) => {

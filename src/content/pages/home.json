@@ -4,93 +4,79 @@
     "description": "The New Jersey Permitting Dashboard Pilot lets developers, businesses, and nonprofits track permit applications across State agencies in one place."
   },
   "hero": {
-    "title": "The 2026 New Jersey Permitting Dashboard Pilot",
+    "title": "Permits from 3 state agencies, all in one place",
     "paragraphs": [
-      "New Jersey is piloting an online permitting dashboard that helps developers, businesses, and nonprofits track their permit applications in one place.  In June, the State randomly selected 10 housing, energy, and commercial real estate projects to participate in the pilot. The permitting dashboard is live and will scale to include a greater number of projects and project types throughout 2026. This page will show project information and permit updates as the 10 pilot projects move through the permitting process."
+      "New Jersey developed a public permitting dashboard. The dashboard tracks permits from the Department of Environmental Protection (DEP), Department of Transportation (DOT), and Department of Community Affairs (DCA) for 10 development projects across the State.",
+      "For each permit, the dashboard shows the current status, what step it's on, and whose turn it is to act. The State is expanding the dashboard to more projects throughout 2026 and 2027 under Executive Order 5."
     ],
-    "cta": {
-      "label": "Sign Up for Pilot Updates",
-      "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
+    "primaryCta": {
+      "label": "About the Permitting Dashboard",
+      "href": "/about"
     },
-    "viewDetailsCta": {
-      "label": "View Project Details",
+    "secondaryCta": {
+      "label": "Explore project details",
       "href": "/project-details"
     }
   },
-  "projects": {
-    "title": "2026 Pilot Projects",
-    "description": "The State received 31 applications and randomly selected 10 projects to participate in the pilot. Selected projects span 9 counties and require permits from these agencies:",
-    "viewDetailsLabel": "View Project Details",
-    "agencies": [
-      "New Jersey Department of Environmental Protection (DEP)",
-      "New Jersey Department of Transportation (DOT)",
-      "New Jersey Department of Community Affairs (DCA)"
-    ],
-    "headers": {
-      "company": "Company",
-      "name": "Project Name",
-      "type": "Project Type",
-      "location": "Location",
-      "agencies": "Agencies"
-    }
-  },
-  "about": {
-    "title": "About the New Jersey Permitting Dashboard Pilot",
-    "paragraphs": [
-      "Development projects in New Jersey often need multiple permits from various State agencies. The application and review process can be long and complex. When permits take too long to process, projects cost more money and take longer to finish. This slows down critical projects across the State, like affordable housing and power generation.",
-      "The New Jersey Permitting Dashboard aims to make the permitting process more transparent and accountable for all applicants. Project developers will be able to track their permit applications across State agencies in one place. The dashboard will show target due dates, next steps, and status updates for each of an applicant’s permits. This will help reduce permitting delays, saving time and money so important projects get built faster across New Jersey."
-    ],
-    "imageCaption": "This image shows a sample of what the Permitting Dashboard could look like for a solar energy project once fully developed. The dashboard is still in its pilot phase and may change before full public release. Participant feedback will help us make the dashboard better."
-  },
-  "journey": {
-    "title": "What to Expect During the Pilot",
-    "description": "The permitting dashboard pilot launched in June 2026. Here's what happened and what’s ahead as the 10 projects move through the pilot:",
-    "steps": [
+  "features": {
+    "title": "Permitting is complex. The dashboard makes it easier to follow",
+    "description": "Development projects often need many permits from DEP, DOT, or DCA. The dashboard shows required permits by agency, so all permits appear in one place. This makes the permitting process more transparent and accountable for all applicants.",
+    "cards": [
       {
-        "title": "Attended Onboarding Meetings",
-        "description": "Selected projects met with Governor's Office staff and agency Permit Coordinators. These meetings provided an overview of the pilot process.",
-        "icon": "onboard"
+        "title": "Steps in plain language",
+        "description": "Permit reviews can be long and complex. Each permit shows its current step in the review process and explains what that step means.",
+        "image": "../../assets/images/home/product snippets.png",
+        "imageAlt": "Permit review steps with the current step expanded and explained"
       },
       {
-        "title": "Completed the Pre-Application Process",
-        "description": "Projects submitted pre-application checklists to agencies. These checklists helped agencies understand what permits a project needed before it applied. Projects then meet with agency permit reviewers to confirm their permit requirements. They also discussed any changes needed to comply with State regulations. This process followed agencies’ normal pre-application process.",
-        "icon": "prepare"
+        "title": "A single shared record",
+        "description": "Applicants, agencies, and the Governor's Office access the same information. That makes coordination across agencies easier.",
+        "image": "../../assets/images/home/product snippets3.png",
+        "imageAlt": "A permit record connected to the applicant, agency, and Governor's Office"
       },
       {
-        "title": "Submit Permit Applications",
-        "description": "Projects will apply for necessary permits following normal agency processes. Each project can track its DEP, DOT, and DCA permits in one dashboard.",
-        "icon": "submit"
-      },
-      {
-        "title": "Track Permits",
-        "description": "As projects move through the permitting process, the State will update the dashboard with the status and timeline for each permit.",
-        "icon": "track"
-      },
-      {
-        "title": "Share Feedback",
-        "description": "Pilot participants are sharing feedback about their experience to help improve the State permitting process.",
-        "icon": "feedback"
+        "title": "Whose turn it is",
+        "description": "A banner shows who needs to act next. Comments on each step show what the agency needs. Applicants get an email when it's time to respond.",
+        "image": "../../assets/images/home/product snippets2.png",
+        "imageAlt": "An agency comment banner indicating it is the applicant's turn"
       }
     ],
-    "disclaimer": "All pilot projects must meet standard permit requirements. The dashboard provides transparency and accountability during the State permitting process. It does not change approval timelines or criteria for individual projects."
+    "callout": {
+      "text": "The State is expanding the dashboard throughout 2026 and 2027. The State will choose new project participants from current permit applicants in the DEP, DOT, and DCA pipelines. The State expects to achieve full public visibility by late 2027.",
+      "cta": {
+        "label": "About the Permitting Dashboard",
+        "href": "/about"
+      }
+    }
   },
-  "engagement": {
-    "title": "Additional Opportunities for Engagement",
-    "advisoryGroup": "All eligible projects that applied for the dashboard pilot but were not randomly selected can participate in the broader advisory group. The goal of this group is to provide feedback and recommendations to the Governor’s Cross-Agency Permitting Team to improve the State permitting process.",
-    "feedbackIntro": "We also welcome input from all New Jerseyans on how to improve the State permitting process. Residents can share feedback even if they did not apply for the dashboard pilot.",
-    "feedbackLink": {
-      "label": "Contact us at permits@nj.gov",
-      "href": "mailto:permits@nj.gov"
-    },
-    "feedbackOutro": "to share your thoughts.",
-    "updatesTitle": "Stay Informed About Future Phases",
-    "updatesDescription": "Sign up to receive email updates as New Jersey expands the permitting dashboard to more projects in the future. We'll send information with updates on the permitting dashboard or other key State permitting announcements.",
+  "dashboardAtWork": {
+    "title": "The dashboard at work",
+    "paragraphs": [
+      "The dashboard tracks 10 development projects across 9 New Jersey counties. These projects include new homes, clean energy, and telecommunications infrastructure. Each project needs state permits from DEP, DOT, or DCA. The dashboard lays those permits out in one place, so applicants and agencies can check the status of each project.",
+      "The public project details page shows the status of each project, and where their permits are in the review process."
+    ],
+    "image": "../../assets/images/home/permit-app-img.png",
+    "backgroundImage": "../../assets/images/home/dashboard-img-bg.png",
+    "imageAlt": "Sample project detail page listing permits with their agency, status, and review steps",
+    "caption": "An example of a project detail page. Each permit shows its agency, current status, and review steps.",
     "cta": {
-      "label": "Sign Up For Emails",
+      "label": "Explore project details",
+      "href": "/project-details"
+    }
+  },
+  "updates": {
+    "title": "Get dashboard updates",
+    "description": "Sign up to receive email updates as New Jersey expands the permitting dashboard. We'll send information with dashboard updates and other announcements.",
+    "cta": {
+      "label": "Sign up for emails",
       "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
     }
   },
-  "faqTitle": "Frequently Asked Questions",
+  "news": {
+    "title": "Latest news",
+    "description": "Learn about what the Governor's Office and the press are saying about the dashboard.",
+    "learnMoreLabel": "Learn more"
+  },
   "footer": {
     "siteName": "Permits.NJ.gov",
     "siteDescription": "An official website of the State of New Jersey",

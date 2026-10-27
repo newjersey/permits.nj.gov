@@ -1,0 +1,115 @@
+---
+import { Image, Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import ButtonIcon from "./ButtonIcon.astro";
+
+type DashboardAtWork = CollectionEntry<"pages">["data"]["dashboardAtWork"];
+
+interface Props {
+  content: DashboardAtWork;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="section dashboard-at-work" aria-labelledby="dashboard-at-work-title">
+  <div class="grid-container">
+    <h2 class="section-heading" id="dashboard-at-work-title">{content.title}</h2>
+    {content.paragraphs.map((paragraph) => <p class="section-intro text-body">{paragraph}</p>)}
+    <figure>
+      <div class="dashboard-frame">
+        <div class="background-media" aria-hidden="true">
+          <Picture
+            src={content.backgroundImage}
+            alt=""
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={[640, 1124, 2248]}
+            sizes="(max-width: 64rem) 100vw, 64rem"
+            loading="lazy"
+          />
+        </div>
+        <Image
+          class="dashboard-screenshot"
+          src={content.image}
+          alt={content.imageAlt}
+          widths={[480, 800, 1600]}
+          sizes="(max-width: 64rem) 80vw, 50rem"
+          loading="lazy"
+        />
+      </div>
+      <figcaption>{content.caption}</figcaption>
+    </figure>
+    <a class="usa-button usa-button--outline button-with-icon" href={content.cta.href}>
+      {content.cta.label}
+      <ButtonIcon name="arrow" />
+    </a>
+  </div>
+</section>
+
+<style>
+.dashboard-at-work {
+  padding-block: 5rem 2.5rem;
+}
+
+.section-intro + .section-intro {
+  margin-top: 1rem;
+}
+
+figure {
+  margin: 2.5rem 0 1.5rem;
+}
+
+/* Matches the Figma frame; the screenshot is cropped by the frame's bottom edge. */
+.dashboard-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 737 / 448;
+  border-radius: 0.5rem;
+  background: var(--color-navy);
+}
+
+.dashboard-frame :global(.dashboard-screenshot) {
+  position: absolute;
+  top: 9.6%;
+  left: 50%;
+  display: block;
+  width: 78.4%;
+  height: auto;
+  border-radius: 0.5rem 0.5rem 0 0;
+  transform: translateX(-50%);
+}
+
+figcaption {
+  margin-top: 1rem;
+  color: var(--color-gray-cool-60);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.usa-button--outline,
+.usa-button--outline:visited {
+  box-shadow: inset 0 0 0 2px var(--color-navy);
+  color: var(--color-navy);
+}
+
+.usa-button--outline:hover {
+  box-shadow: inset 0 0 0 2px var(--color-navy);
+  color: var(--color-white);
+  background: var(--color-navy);
+}
+
+@media (max-width: 39.99rem) {
+  .dashboard-at-work {
+    padding-block: 3rem 2rem;
+  }
+
+  .usa-button {
+    justify-content: center;
+    width: 100%;
+  }
+}
+</style>

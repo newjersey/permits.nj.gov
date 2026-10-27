@@ -24,8 +24,16 @@
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "May 28, 2026" },
-        { "name": "Completeness Review", "startedDate": "May 28, 2026", "completedDate": "Jun 1, 2026" },
-        { "name": "Technical Review", "startedDate": "Jun 18, 2026", "completedDate": "Aug 11, 2026" },
+        {
+          "name": "Completeness Review",
+          "startedDate": "May 28, 2026",
+          "completedDate": "Jun 1, 2026"
+        },
+        {
+          "name": "Technical Review",
+          "startedDate": "Jun 18, 2026",
+          "completedDate": "Aug 11, 2026"
+        },
         { "name": "Final Decision", "completedDate": "Aug 20, 2026" }
       ]
     }
