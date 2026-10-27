@@ -1,0 +1,69 @@
+---
+import ArrowRightIcon from "../assets/icons/arrow-right.svg";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  title: string;
+  label?: string;
+  headingLevel?: 2 | 3 | 4;
+  cta?: { label: string; href: string };
+}
+
+const { title, label, headingLevel = 3, cta } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+---
+
+<div class="card">
+  {label && <p class="card-label">{label}</p>}
+  <Heading class="card-title">{title}</Heading>
+  <slot />
+  {cta && (
+    <ExternalLink
+      class="usa-button button-with-icon card-button"
+      href={cta.href}
+      newTab={cta.href.startsWith("http")}
+    >
+      {cta.label}
+      <span class="usa-sr-only">: {title}</span>
+      <ArrowRightIcon />
+    </ExternalLink>
+  )}
+</div>
+
+<style>
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1.5rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--color-indigo-cool-10);
+}
+
+.card-label {
+  margin: 0 0 1rem;
+  color: var(--color-blue-warm-60v);
+  text-transform: uppercase;
+}
+
+.card-title {
+  margin-block: 0 1.5rem;
+  color: var(--color-navy);
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.card :global(.card-button) {
+  margin-top: auto;
+}
+
+.card :global(.card-button),
+.card :global(.card-button:visited) {
+  background: var(--color-navy);
+}
+
+.card :global(.card-button:hover) {
+  background: var(--color-indigo-80v);
+}
+</style>
