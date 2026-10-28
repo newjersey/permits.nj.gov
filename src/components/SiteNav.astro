@@ -131,6 +131,11 @@ document.addEventListener("keydown", (e) => {
   font-weight: 700;
 }
 
+.usa-nav__primary > .usa-nav__primary-item > a:hover {
+  background-color: var(--color-white-overlay);
+  color: var(--color-white);
+}
+
 @media (min-width: 64rem) {
   .usa-header--basic .usa-navbar {
     display: flex;
@@ -167,10 +172,6 @@ document.addEventListener("keydown", (e) => {
     border-radius: 0.5rem;
     padding: 0.5rem;
     gap: 0.5rem;
-  }
-  .usa-nav__primary > .usa-nav__primary-item > a:hover {
-    background-color: var(--color-white-overlay);
-    color: var(--color-white);
   }
 
   .usa-nav__primary > .usa-nav__primary-item > a {
