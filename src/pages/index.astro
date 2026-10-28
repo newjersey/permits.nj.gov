@@ -23,13 +23,13 @@ const { data } = page;
 
 <BaseLayout title={data.metadata.title} description={data.metadata.description}>
   <GovernmentHeader />
-  <SiteNav hideAbout={true} />
+  <SiteNav />
   <main id="main-content">
-    <HeroSection hero={data.hero} />
+    <HeroSection hero={data.hero} align="center" />
     <FeaturesSection features={data.features} />
     <DashboardAtWorkSection content={data.dashboardAtWork} />
     <UpdatesSection updates={data.updates} />
     <NewsSection news={data.news} items={news} />
   </main>
-  <SiteFooter footer={data.footer} />
+  <SiteFooter />
 </BaseLayout>

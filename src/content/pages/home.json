@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Permits from 3 state agencies, all in one place",
-    "paragraphs": [
+    "body": [
       "New Jersey developed a public permitting dashboard. The dashboard tracks permits from the Department of Environmental Protection (DEP), Department of Transportation (DOT), and Department of Community Affairs (DCA) for 10 development projects across the State.",
       "For each permit, the dashboard shows the current status, what step it's on, and whose turn it is to act. The State is expanding the dashboard to more projects throughout 2026 and 2027 under Executive Order 5."
     ],
@@ -56,7 +56,7 @@
       "The public project details page shows the status of each project, and where their permits are in the review process."
     ],
     "image": "../../assets/images/home/permit-app-img.png",
-    "backgroundImage": "../../assets/images/home/dashboard-img-bg.png",
+    "backgroundImage": "../../assets/images/indigo-section-large.png",
     "imageAlt": "Sample project detail page listing permits with their agency, status, and review steps",
     "caption": "An example of a project detail page. Each permit shows its agency, current status, and review steps.",
     "cta": {
@@ -66,7 +66,7 @@
   },
   "updates": {
     "title": "Get dashboard updates",
-    "description": "Sign up to receive email updates as New Jersey expands the permitting dashboard. We'll send information with dashboard updates and other announcements.",
+    "body": "Sign up to receive email updates as New Jersey expands the permitting dashboard. We'll send information with dashboard updates and other announcements.",
     "cta": {
       "label": "Sign up for emails",
       "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
@@ -76,49 +76,5 @@
     "title": "Latest news",
     "description": "Learn about what the Governor's Office and the press are saying about the dashboard.",
     "learnMoreLabel": "Learn more"
-  },
-  "footer": {
-    "siteName": "Permits.NJ.gov",
-    "siteDescription": "An official website of the State of New Jersey",
-    "links": [
-      {
-        "label": "Governor Mikie Sherrill",
-        "href": "https://nj.gov/governor/"
-      },
-      {
-        "label": "NJ Home",
-        "href": "https://nj.gov/"
-      },
-      {
-        "label": "Services A to Z",
-        "href": "https://www.nj.gov/nj/gov/deptserv/alphaserv.shtml"
-      },
-      {
-        "label": "FAQs",
-        "href": "https://www.nj.gov/faqs/"
-      },
-      {
-        "label": "Contact Us",
-        "href": "https://www.nj.gov/nj/feedback.shtml"
-      },
-      {
-        "label": "Privacy Notice",
-        "href": "https://www.nj.gov/nj/privacy.shtml"
-      },
-      {
-        "label": "Legal Statement & Disclaimers",
-        "href": "https://www.nj.gov/nj/legal.shtml"
-      },
-      {
-        "label": "Accessibility Statement",
-        "href": "https://www.nj.gov/nj/accessibility.shtml"
-      }
-    ],
-    "moreInfo": "Looking for New Jersey government information and services?",
-    "visit": {
-      "label": "Visit NJ.gov",
-      "href": "https://nj.gov/"
-    },
-    "disclaimer": "The Permitting Dashboard pilot does not confer any enforceable rights on any party, and it does not guarantee any particular outcome for entities that submit their projects or are selected to participate in the pilot."
   }
 }

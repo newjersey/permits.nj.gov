@@ -1,16 +1,21 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { getEntry } from "astro:content";
 
 import ExternalLink from "./ExternalLink.astro";
 
-type Footer = CollectionEntry<"pages">["data"]["footer"];
-
 interface Props {
-  footer: Footer;
   showReturnToTop?: boolean;
 }
 
-const { footer, showReturnToTop = true } = Astro.props;
+const { showReturnToTop = true } = Astro.props;
+
+const config = await getEntry("siteFooter", "site-footer");
+
+if (!config) {
+  throw new Error("SiteFooter content entry is missing.");
+}
+
+const { data: footer } = config;
 ---
 
 <footer class="usa-footer">

@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import barchartIcon from "../assets/icons/barchart.svg";
+import checklistIcon from "../assets/icons/checklist.svg";
+import filesFoldersIcon from "../assets/icons/files-and-folders.svg";
+import notesIcon from "../assets/icons/notes.svg";
+import successIcon from "../assets/icons/success.svg";
+import FeatureCard from "./FeatureCard.astro";
+import Heading from "./Heading.astro";
+
+type Props = CollectionEntry<"aboutPage">["data"]["comingNext"];
+
+const { title, intro, items } = Astro.props;
+
+const iconMap = {
+  "files-and-folders": filesFoldersIcon,
+  checklist: checklistIcon,
+  barchart: barchartIcon,
+  notes: notesIcon,
+  success: successIcon,
+} as const;
+---
+
+<section class="section section-tinted coming-next-section" aria-labelledby="coming-next-title">
+  <div class="grid-container">
+    <Heading level={2} id="coming-next-title">{title}</Heading>
+    <p class="section-intro coming-next__intro">{intro}</p>
+    <ul class="coming-next__grid">
+      {items.map((item) => (
+        <li>
+          <FeatureCard
+            image={iconMap[item.icon as keyof typeof iconMap]}
+            imageAlt=""
+            title={item.title}
+            description={item.body}
+            headingLevel={3}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.coming-next__intro {
+  max-width: 40rem;
+  color: var(--color-gray-60);
+}
+
+.coming-next__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin-block: 3rem;
+}
+
+.coming-next__grid :global(.feature-card img) {
+  max-height: 180px;
+  width: auto;
+  margin-inline: auto;
+}
+
+@media (max-width: 63.99rem) {
+  .coming-next__grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
