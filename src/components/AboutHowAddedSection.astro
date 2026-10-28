@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import CtaButton from "./CtaButton.astro";
+import Heading from "./Heading.astro";
+
+type Props = CollectionEntry<"aboutPage">["data"]["howAdded"];
+
+const { title, paragraphs, cta } = Astro.props;
+---
+
+<section class="section how-added-section" aria-labelledby="how-added-title">
+  <div class="grid-container">
+    <Heading level={2} id="how-added-title">{title}</Heading>
+    {paragraphs.map((p) => (
+      <p class="usa-prose how-added__body">{p}</p>
+    ))}
+    <CtaButton variant="tertiary" href={cta.href} class="how-added__cta">{cta.label}</CtaButton>
+  </div>
+</section>
+
+<style>
+.how-added__body {
+  max-width: 40rem;
+  color: var(--color-gray-60);
+}
+
+p:last-of-type {
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 39.99rem) {
+  p:last-of-type {
+    margin-bottom: 3rem;
+  }
+}
+</style>

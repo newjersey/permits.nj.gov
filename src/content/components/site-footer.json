@@ -1,0 +1,17 @@
+{
+  "siteName": "Permits.NJ.gov",
+  "siteDescription": "An official website of the State of New Jersey",
+  "links": [
+    { "label": "Governor Mikie Sherrill", "href": "https://nj.gov/governor/" },
+    { "label": "NJ Home", "href": "https://nj.gov/" },
+    { "label": "Services A to Z", "href": "https://www.nj.gov/nj/gov/deptserv/alphaserv.shtml" },
+    { "label": "FAQs", "href": "https://www.nj.gov/faqs/" },
+    { "label": "Contact Us", "href": "https://www.nj.gov/nj/feedback.shtml" },
+    { "label": "Privacy Notice", "href": "https://www.nj.gov/nj/privacy.shtml" },
+    { "label": "Legal Statement & Disclaimers", "href": "https://www.nj.gov/nj/legal.shtml" },
+    { "label": "Accessibility Statement", "href": "https://www.nj.gov/nj/accessibility.shtml" }
+  ],
+  "moreInfo": "Looking for New Jersey government information and services?",
+  "visit": { "label": "Visit NJ.gov", "href": "https://nj.gov/" },
+  "disclaimer": "The Permitting Dashboard pilot does not confer any enforceable rights on any party, and it does not guarantee any particular outcome for entities that submit their projects or are selected to participate in the pilot."
+}

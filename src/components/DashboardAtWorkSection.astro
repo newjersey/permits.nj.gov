@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
-import ArrowRightIcon from "../assets/icons/arrow-right.svg";
+import CtaButton from "./CtaButton.astro";
 
 type DashboardAtWork = CollectionEntry<"pages">["data"]["dashboardAtWork"];
 
@@ -39,10 +39,9 @@ const { content } = Astro.props;
       </div>
       <figcaption>{content.caption}</figcaption>
     </figure>
-    <a class="usa-button usa-button--outline button-with-icon" href={content.cta.href}>
+    <CtaButton variant="tertiary" href={content.cta.href} class="dashboard-at-work__cta">
       {content.cta.label}
-      <ArrowRightIcon />
-    </a>
+    </CtaButton>
   </div>
 </section>
 
@@ -88,24 +87,12 @@ figcaption {
   letter-spacing: 0;
 }
 
-.usa-button--outline,
-.usa-button--outline:visited {
-  box-shadow: inset 0 0 0 2px var(--color-navy);
-  color: var(--color-navy);
-}
-
-.usa-button--outline:hover {
-  box-shadow: inset 0 0 0 2px var(--color-navy);
-  color: var(--color-white);
-  background: var(--color-navy);
-}
-
 @media (max-width: 39.99rem) {
   .dashboard-at-work {
     padding-block: 3rem 2rem;
   }
 
-  .usa-button {
+  :global(.dashboard-at-work__cta) {
     justify-content: center;
     width: 100%;
   }

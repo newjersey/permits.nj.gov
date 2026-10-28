@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import ExternalLink from "./ExternalLink.astro";
+import GoalCard from "./GoalCard.astro";
+import Heading from "./Heading.astro";
+
+type Props = CollectionEntry<"aboutPage">["data"]["why"];
+
+const { title, eo5Paragraph, paragraph, goalsTitle, goals } = Astro.props;
+---
+
+<section class="section why-section" aria-labelledby="why-title">
+  <div class="grid-container">
+    <Heading level={2} id="why-title">{title}</Heading>
+    <p class="usa-prose why-body">
+      {eo5Paragraph.before}
+      <ExternalLink href={eo5Paragraph.linkHref}>{eo5Paragraph.linkLabel}</ExternalLink>
+      {eo5Paragraph.after}
+    </p>
+    <p class="usa-prose why-body">{paragraph}</p>
+    <h3 class="why-goals__title" id="why-goals-title">{goalsTitle}</h3>
+    <ul class="why-goals" aria-labelledby="why-goals-title">
+      {goals.map((goal, i) => (
+        <li>
+          <GoalCard number={i + 1} label={goal} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.why-body {
+  max-width: 40rem;
+  color: var(--color-gray-60);
+}
+
+.why-body :global(a),
+.why-body :global(a:visited) {
+  color: var(--color-gray-60);
+}
+
+.why-goals__title {
+  margin-block: 3rem 1.5rem;
+  color: var(--color-primary);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.why-goals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 39.99rem) {
+  .why-goals {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

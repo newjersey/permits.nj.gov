@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import ctaImage from "../assets/images/home/cta-section.png";
+import ctaImage from "../assets/images/cta-card.png";
 import CtaBanner from "./CtaBanner.astro";
 import FeatureCard from "./FeatureCard.astro";
 
@@ -31,6 +31,9 @@ const { features } = Astro.props;
           </li>
         ))}
     </ul>
+    <CtaBanner backgroundImage={ctaImage} cta={features.callout.cta}>
+      <p class="callout-text">{features.callout.text}</p>
+    </CtaBanner>
   </div>
 </section>
 

@@ -1,14 +1,15 @@
 ---
-import type { CollectionEntry } from "astro:content";
-
 import MailOutlineIcon from "../assets/icons/mail-outline.svg";
-import updatesImage from "../assets/images/home/cta-2-get_dashboard_updates.png";
+import updatesImage from "../assets/images/sign-up-card.png";
 import CtaBanner from "./CtaBanner.astro";
-
-type Updates = CollectionEntry<"pages">["data"]["updates"];
+import Heading from "./Heading.astro";
 
 interface Props {
-  updates: Updates;
+  updates: {
+    title: string;
+    body: string;
+    cta: { label: string; href: string };
+  };
 }
 
 const { updates } = Astro.props;
@@ -17,8 +18,10 @@ const { updates } = Astro.props;
 <section class="section updates" aria-labelledby="updates-title">
   <div class="grid-container">
     <CtaBanner backgroundImage={updatesImage} cta={updates.cta}>
-      <h2 class="updates-title" id="updates-title">{updates.title}</h2>
-      <p class="updates-description">{updates.description}</p>
+      <Heading level={2} id="updates-title" color="light" class="updates-title"
+        >{updates.title}</Heading
+      >
+      <p class="updates-description">{updates.body}</p>
       <MailOutlineIcon slot="icon" />
     </CtaBanner>
   </div>
@@ -38,5 +41,6 @@ const { updates } = Astro.props;
   max-width: 44rem;
   margin: 0;
   line-height: 1.6;
+  white-space: pre-line;
 }
 </style>

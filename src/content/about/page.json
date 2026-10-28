@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "title": "About | NJ Permitting Dashboard",
+    "description": "Learn about the New Jersey Permitting Dashboard — why it was built, how it works, and what's coming next."
+  },
+  "hero": {
+    "title": "About the New Jersey Permitting Dashboard",
+    "body": "A single project in New Jersey often needs permits from several state agencies. Until now, it was hard to know where each one stood. New Jersey is building a dashboard that shows permit application information in one place. This way, applicants, agencies, and the Governor's Office can access the same information."
+  },
+  "why": {
+    "title": "Why we built the dashboard",
+    "eo5Paragraph": {
+      "before": "On January 20, 2026, Governor Sherrill signed ",
+      "linkLabel": "Executive Order 5 (EO5)",
+      "linkHref": "https://www.nj.gov/infobank/eo/057sherrill/pdf/EO-5.pdf",
+      "after": ". EO5 created a Permitting Governing Council to cut delays and costs for permit applicants. The Council also works to make permitting clearer and more accountable. It's a first step toward a cleaner permitting process across New Jersey."
+    },
+    "paragraph": "Before the dashboard, agencies worked on permits separately. Now, DEP, DCA, DOT, the New Jersey Innovation Authority, and the Governor's Office meet regularly. They coordinate reviews, share information, and solve problems together when a project needs permits from more than 1 agency. As part of this initiative, the Governor's Office is working toward 4 goals:",
+    "goalsTitle": "The Governor's Office is working toward 4 goals:",
+    "goals": [
+      "Shorter processing times",
+      "More permits finished on time",
+      "Better coordination across agencies",
+      "A clearer experience for applicants"
+    ]
+  },
+  "howItWorks": {
+    "title": "How the dashboard works",
+    "body": "The dashboard currently covers permits from 3 agencies: the Department of Environmental Protection (DEP), the Department of Transportation (DOT), and the New Jersey Department of Community Affairs (DCA).",
+    "steps": [
+      {
+        "title": "Each project has its own page",
+        "description": "The dashboard groups each project's permits by agency. This lets applicants easily track their whole project in one place."
+      },
+      {
+        "title": "Each permit shows its step",
+        "description": "Every permit shows current and completed steps, with a plain-language note on what each step mean."
+      },
+      {
+        "title": "A permit appears once for the agency that has the application",
+        "description": "The dashboard doesn't predict which permits a project will need. It shows the permits that a project has applied for."
+      },
+      {
+        "title": "Applicants stay with the agencies",
+        "description": "Projects still file and pay for permits with each agency on their existing systems. The dashboard tracks agency permit reviews, but doesn’t replace agency permit software."
+      },
+      {
+        "title": "Agency staff keep it current",
+        "description": "Staff update the status of each permit as it moves forward."
+      },
+      {
+        "title": "Everyone sees the same record",
+        "description": "Applicants, agencies, and the Governor's Office all use the same record. When one person updates a permit, everyone gets the same information."
+      },
+      {
+        "title": "Comments show whose turn it is",
+        "description": "Comments on each permit show what the agency needs. When an applicant needs to respond, they get an email and an alert in their dashboard."
+      }
+    ],
+    "disclaimer": "Being on the dashboard doesn't guarantee an outcome. It doesn't give a project any legal right or any preference in review. Every permit must still meet standard requirements."
+  },
+  "howAdded": {
+    "title": "How projects get added",
+    "paragraphs": [
+      "The dashboard launched in June 2026 with 10 projects across 9 counties. The Governor's Office is expanding the dashboard to include more projects. It will choose more projects from the current permit applications at DEP, DOT, and DCA. This now aims to enhance project selection and streamline processes. Only current permit applicants with these agencies can be added.",
+      "The work behind the dashboard is also changing how the State approaches permitting.",
+      "The Governor's Office asked DEP, DOT, and DCA to list the permits they issue. After the agencies listed their permits, the Governor's Office helped review each step of the application process for some common permits. This mapping showed where applicants and agencies lose time. The Governor's Office and agencies are now working on fixes, and they will review more permits next. Executive Order 5 guides this work."
+    ],
+    "cta": {
+      "label": "Explore project details",
+      "href": "/project-details"
+    }
+  },
+  "comingNext": {
+    "title": "What's coming next",
+    "intro": "The dashboard is in active development. The Governor's Office will focus on these areas next:",
+    "items": [
+      {
+        "title": "More detail on each permit",
+        "body": "Each permit will show more of its history. Applicants can find out when each review step happened, and how long each step took.",
+        "icon": "notes"
+      },
+      {
+        "title": "Clearer next actions",
+        "body": "Comments and a banner will make it clear whose turn it is and what the agency needs to move the permit forward.",
+        "icon": "checklist"
+      },
+      {
+        "title": "Fresher data",
+        "body": "Right now, agency staff enter updates manually. As agency systems connect to the dashboard, updates can arrive faster, helping applicants spend less time tracking down permit statuses.",
+        "icon": "barchart"
+      },
+      {
+        "title": "More projects",
+        "body": "The Governor's Office will add more projects from current DEP, DOT, and DCA permit applications.",
+        "icon": "files-and-folders"
+      },
+      {
+        "title": "Wider access",
+        "body": "The Governor's Office will add more agencies and permit types as agencies connect their systems to the dashboard.",
+        "icon": "success"
+      }
+    ]
+  },
+  "updates": {
+    "title": "Get dashboard updates",
+    "body": "Sign up for emails about new features and projects. These updates are about the dashboard itself, not about applying for permits.\n\nIf you have questions about the permitting dashboard, email us at permits@nj.gov.",
+    "cta": {
+      "label": "Sign up for emails",
+      "href": "https://public.govdelivery.com/accounts/NJGOV/signup/49470"
+    }
+  }
+}

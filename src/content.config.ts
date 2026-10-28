@@ -19,12 +19,86 @@ const governmentHeader = defineCollection({
   }),
 });
 
+const siteFooter = defineCollection({
+  loader: glob({ base: "./src/content/components", pattern: "site-footer.json" }),
+  schema: z.object({
+    siteName: z.string().min(1),
+    siteDescription: z.string().min(1),
+    links: z.array(linkSchema).min(1),
+    moreInfo: z.string().min(1),
+    visit: linkSchema,
+    disclaimer: z.string().min(1),
+  }),
+});
+
 const siteNav = defineCollection({
   loader: glob({ base: "./src/content/components", pattern: "site-nav.json" }),
   schema: z.object({
     state: z.string().min(1),
     appName: z.string().min(1),
     nav: z.array(linkSchema).min(1),
+  }),
+});
+
+const aboutPage = defineCollection({
+  loader: glob({ base: "./src/content/about", pattern: "page.json" }),
+  schema: z.object({
+    metadata: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+    }),
+    hero: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+    }),
+    why: z.object({
+      title: z.string().min(1),
+      eo5Paragraph: z.object({
+        before: z.string().min(1),
+        linkLabel: z.string().min(1),
+        linkHref: z.string().min(1),
+        after: z.string().min(1),
+      }),
+      paragraph: z.string().min(1),
+      goalsTitle: z.string().min(1),
+      goals: z.array(z.string().min(1)).min(1),
+    }),
+    howItWorks: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+      steps: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            description: z.string().min(1),
+          }),
+        )
+        .min(1),
+      disclaimer: z.string().min(1),
+    }),
+    howAdded: z.object({
+      title: z.string().min(1),
+      paragraphs: z.array(z.string().min(1)).min(1),
+      cta: linkSchema,
+    }),
+    comingNext: z.object({
+      title: z.string().min(1),
+      intro: z.string().min(1),
+      items: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            body: z.string().min(1),
+            icon: z.string().min(1),
+          }),
+        )
+        .min(1),
+    }),
+    updates: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+      cta: linkSchema,
+    }),
   }),
 });
 
@@ -38,7 +112,7 @@ const pages = defineCollection({
       }),
       hero: z.object({
         title: z.string().min(1),
-        paragraphs: z.array(z.string().min(1)).min(1),
+        body: z.array(z.string().min(1)).min(1),
         primaryCta: linkSchema,
         secondaryCta: linkSchema,
       }),
@@ -71,21 +145,13 @@ const pages = defineCollection({
       }),
       updates: z.object({
         title: z.string().min(1),
-        description: z.string().min(1),
+        body: z.string().min(1),
         cta: linkSchema,
       }),
       news: z.object({
         title: z.string().min(1),
         description: z.string().min(1),
         learnMoreLabel: z.string().min(1),
-      }),
-      footer: z.object({
-        siteName: z.string().min(1),
-        siteDescription: z.string().min(1),
-        links: z.array(linkSchema).min(1),
-        moreInfo: z.string().min(1),
-        visit: linkSchema,
-        disclaimer: z.string().min(1),
       }),
     }),
 });
@@ -166,7 +232,9 @@ const faqs = defineCollection({
 });
 
 export const collections = {
+  aboutPage,
   governmentHeader,
+  siteFooter,
   siteNav,
   pages,
   projects,

@@ -1,15 +1,20 @@
 ---
 import { getEntry } from "astro:content";
+
+import AboutComingNextSection from "../components/AboutComingNextSection.astro";
+import AboutHowAddedSection from "../components/AboutHowAddedSection.astro";
+import AboutHowItWorksSection from "../components/AboutHowItWorksSection.astro";
+import AboutWhySection from "../components/AboutWhySection.astro";
 import GovernmentHeader from "../components/GovernmentHeader.astro";
+import HeroSection from "../components/HeroSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
+import UpdatesSection from "../components/UpdatesSection.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const page = await getEntry("pages", "home");
+const page = await getEntry("aboutPage", "page");
 
-if (!page) {
-  throw new Error("The home page content entry is missing.");
-}
+if (!page) throw new Error("About page content entry is missing.");
 
 const { data } = page;
 ---
@@ -17,6 +22,13 @@ const { data } = page;
 <BaseLayout title={data.metadata.title} description={data.metadata.description}>
   <GovernmentHeader />
   <SiteNav />
-  <main id="main-content">About</main>
-  <SiteFooter footer={data.footer} />
+  <main id="main-content">
+    <HeroSection hero={data.hero} />
+    <AboutWhySection {...data.why} />
+    <AboutHowItWorksSection {...data.howItWorks} />
+    <AboutHowAddedSection {...data.howAdded} />
+    <AboutComingNextSection {...data.comingNext} />
+    <UpdatesSection updates={data.updates} />
+  </main>
+  <SiteFooter />
 </BaseLayout>

@@ -7,12 +7,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const homePage = await getEntry("pages", "home");
 const projectDetailsPage = await getEntry("projectDetailsPage", "page");
-
-if (!homePage) {
-  throw new Error("The home page content entry is missing.");
-}
 
 if (!projectDetailsPage) {
   throw new Error("The project-details page content entry is missing.");
@@ -24,9 +19,9 @@ const { data } = projectDetailsPage;
 
 <BaseLayout title={data.metadata.title} description={data.metadata.description}>
   <GovernmentHeader />
-  <SiteNav hideAbout={true} />
+  <SiteNav />
   <main id="main-content">
     <ProjectListSection content={data} projects={projects} />
   </main>
-  <SiteFooter footer={homePage.data.footer} showReturnToTop={false} />
+  <SiteFooter showReturnToTop={false} />
 </BaseLayout>

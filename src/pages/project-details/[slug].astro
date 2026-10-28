@@ -18,12 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const homePage = await getEntry("pages", "home");
 const projectDetailsPage = await getEntry("projectDetailsPage", "page");
-
-if (!homePage) {
-  throw new Error("The home page content entry is missing.");
-}
 
 if (!projectDetailsPage) {
   throw new Error("The project-details page content entry is missing.");
@@ -78,7 +73,7 @@ const { data } = projectDetailsPage;
       </div>
     </section>
   </main>
-  <SiteFooter footer={homePage.data.footer} />
+  <SiteFooter />
 </BaseLayout>
 
 <style>
