@@ -28,10 +28,6 @@ const { hero } = Astro.props;
     <h1 class="hero-title" id="hero-title">{hero.title}</h1>
     {hero.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     <div class="hero-actions">
-      <a class="usa-button primary-button button-with-icon" href={hero.primaryCta.href}>
-        {hero.primaryCta.label}
-        <ArrowRightIcon />
-      </a>
       <a
         class="usa-button usa-button--outline button-with-icon hero-outline-button"
         href={hero.secondaryCta.href}
