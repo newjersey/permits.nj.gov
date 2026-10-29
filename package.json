@@ -18,6 +18,7 @@
     "check:spelling": "cspell --no-progress --no-summary .",
     "lint": "biome lint .",
     "test": "playwright test",
+    "test:visual": "VISUAL=1 playwright test --grep @visual",
     "clean": "rm -rf dist .astro test-results playwright-report blob-report node_modules/.vite",
     "format": "biome format --write .",
     "format:check": "biome format .",

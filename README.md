@@ -62,7 +62,8 @@ pnpm dev
 | `pnpm build` | Build the production site into `dist/` |
 | `pnpm preview` | Serve the production build locally |
 | `pnpm check` | Run Biome, Astro type checking, and CSpell |
-| `pnpm test` | Run desktop and mobile Playwright and axe tests |
+| `pnpm test` | Run Playwright and axe tests against desktop, tablet, and mobile |
+| `pnpm test:visual` | Compare screenshots against local baselines (local only; see [Visual regression checks](#visual-regression-checks)) |
 | `pnpm format` | Format supported files with Biome |
 | `pnpm clean` | Remove build output, test artifacts, and local caches |
 
@@ -136,6 +137,36 @@ Grove styles, and skip navigation.
 
 A Husky pre-commit hook runs `lint-staged` as a fast local guard. It is not a substitute for the full
 checks.
+
+### Visual regression checks (local only)
+
+`tests/visual.spec.ts` screenshots each page, plus a few interactive states (open mobile menu, About
+timeline, keyboard focus), at every viewport and compares them pixel by pixel against baselines. Use it
+to confirm that a styling or refactoring change looks the same as `main`, or changes only what you
+intended.
+
+This only runs locally because screenshots render differently on development machines and the CI runner,
+so the suite is excluded from `pnpm test` and CI, and baselines in `tests/visual.spec.ts-snapshots/` are
+gitignored.
+
+Record baselines from `main` before you compare your branch. The tests run against the production
+build, so rebuild after every branch switch:
+
+```sh
+# 1. Record baselines from main
+git switch main
+pnpm build
+pnpm test:visual --update-snapshots
+
+# 2. Compare your branch against them
+git switch your-branch
+pnpm build
+pnpm test:visual
+```
+
+Baselines are untracked, so they stay in place when you switch branches. If a comparison fails,
+`test-results/` contains the expected, actual, and diff images for each screenshot; the diff highlights
+changed pixels in red. Re-record baselines from `main` whenever `main` changes.
 
 ## Accessibility
 

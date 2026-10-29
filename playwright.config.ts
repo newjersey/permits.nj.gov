@@ -6,6 +6,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
+  grepInvert: process.env.VISUAL ? undefined : /@visual/,
   use: {
     baseURL: "http://127.0.0.1:4322",
     trace: "on-first-retry",
@@ -24,8 +25,16 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
     {
+      name: "tablet",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 800, height: 1024 } },
+    },
+    {
       name: "mobile",
       use: { ...devices["Pixel 5"] },
+    },
+    {
+      name: "mobile-320",
+      use: { ...devices["Pixel 5"], viewport: { width: 320, height: 568 } },
     },
   ],
 });
