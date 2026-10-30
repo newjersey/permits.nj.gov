@@ -41,7 +41,7 @@ test("renders every section of the about page", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Get dashboard updates" })).toBeVisible();
   await expect(page.getByRole("contentinfo")).toContainText("Permits.NJ.gov");
 
-  const images = page.locator("img");
+  const images = page.locator("img").filter({ visible: true });
   for (let index = 0; index < (await images.count()); index += 1) {
     const image = images.nth(index);
     await image.scrollIntoViewIfNeeded();

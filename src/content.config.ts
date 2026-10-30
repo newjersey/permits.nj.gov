@@ -7,18 +7,6 @@ const linkSchema = z.object({
   href: z.string().min(1),
 });
 
-const governmentHeader = defineCollection({
-  loader: glob({ base: "./src/content/components", pattern: "government-header.json" }),
-  schema: z.object({
-    officialSiteLabel: z.string().min(1),
-    officialSiteHref: z.url(),
-    governorLine: z.string().min(1),
-    updates: linkSchema,
-    brand: z.string().min(1),
-    governorName: z.string().min(1),
-  }),
-});
-
 const siteFooter = defineCollection({
   loader: glob({ base: "./src/content/components", pattern: "site-footer.json" }),
   schema: z.object({
@@ -233,7 +221,6 @@ const faqs = defineCollection({
 
 export const collections = {
   aboutPage,
-  governmentHeader,
   siteFooter,
   siteNav,
   pages,

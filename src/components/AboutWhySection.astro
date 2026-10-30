@@ -15,7 +15,7 @@ const { title, eo5Paragraph, paragraph, goalsTitle, goals } = Astro.props;
     <Heading level={2} id="why-title">{title}</Heading>
     <p class="usa-prose why-body">
       {eo5Paragraph.before}
-      <ExternalLink href={eo5Paragraph.linkHref}>{eo5Paragraph.linkLabel}</ExternalLink>
+      <ExternalLink href={eo5Paragraph.linkHref} newTab>{eo5Paragraph.linkLabel}</ExternalLink>
       {eo5Paragraph.after}
     </p>
     <p class="usa-prose why-body">{paragraph}</p>
@@ -38,7 +38,7 @@ const { title, eo5Paragraph, paragraph, goalsTitle, goals } = Astro.props;
 
 .why-body :global(a),
 .why-body :global(a:visited) {
-  color: var(--color-gray-60);
+  color: var(--color-blue-60v);
 }
 
 .why-goals__title {

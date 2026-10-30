@@ -31,7 +31,6 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
       <button
         type="button"
         class="usa-menu-btn"
-        aria-expanded="false"
         aria-controls="site-nav-primary"
         aria-label="Open navigation menu"
       >
@@ -59,39 +58,6 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
     </nav>
   </div>
 </div>
-
-<script>
-const header = document.querySelector<HTMLElement>(".usa-header");
-const menuBtn = header?.querySelector<HTMLButtonElement>(".usa-menu-btn");
-const nav = document.getElementById("site-nav-primary");
-const closeBtn = nav?.querySelector<HTMLButtonElement>(".usa-nav__close");
-const overlay = document.getElementById("site-nav-overlay");
-
-function openNav() {
-  nav?.classList.add("is-visible");
-  overlay?.classList.add("is-visible");
-  menuBtn?.setAttribute("aria-expanded", "true");
-  document.body.classList.add("usa-js-mobile-nav--active");
-}
-
-function closeNav() {
-  nav?.classList.remove("is-visible");
-  overlay?.classList.remove("is-visible");
-  menuBtn?.setAttribute("aria-expanded", "false");
-  document.body.classList.remove("usa-js-mobile-nav--active");
-}
-
-menuBtn?.addEventListener("click", openNav);
-closeBtn?.addEventListener("click", closeNav);
-overlay?.addEventListener("click", closeNav);
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && nav?.classList.contains("is-visible")) {
-    closeNav();
-    menuBtn?.focus();
-  }
-});
-</script>
 
 <style>
 .usa-header--basic {

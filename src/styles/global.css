@@ -21,6 +21,7 @@
   --color-red-5: #f9eeee;
   --color-red-60v: #b50909;
   --color-blue-5v: #e8f5ff;
+  --color-blue-60v: #005ea2;
   --color-blue-warm-60v: #0050d8;
   --color-yellow-5v: #fff5c2;
   --color-gold-60v: #7a591a;
@@ -132,6 +133,13 @@ body {
 
 .usa-prose.width-full :is(p, li) {
   max-width: none;
+}
+
+/* USWDS draws a gray line across the top of the <main> that follows .usa-header on desktop. */
+@media (min-width: 64rem) {
+  .usa-header + main {
+    border-top: 0;
+  }
 }
 
 @media (max-width: 39.99rem) {

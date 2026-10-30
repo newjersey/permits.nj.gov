@@ -1,5 +1,6 @@
 ---
 import "@newjersey/njwds/dist/css/styles.css";
+import uswdsScriptUrl from "@newjersey/njwds/dist/js/uswds.min.js?url";
 import "../styles/global.css";
 
 import AnalyticsHead from "../components/AnalyticsHead.astro";
@@ -38,5 +39,6 @@ const openGraphImage = new URL("/open_graph.jpg", Astro.site);
     <AnalyticsNoScript />
     <a class="usa-skipnav" href="#main-content">Skip to main content</a>
     <slot />
+    <script is:inline src={uswdsScriptUrl}></script>
   </body>
 </html>
