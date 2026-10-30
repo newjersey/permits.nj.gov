@@ -38,7 +38,8 @@ Components should:
 - Use semantic HTML before adding ARIA.
 - Reuse a component when it removes meaningful duplication or centralizes behavior.
 - Import local images from `src/assets/` and render them with Astro's `Image` or `Picture`.
-- Avoid importing client-side Grove or USWDS JavaScript for static behavior.
+- Use Grove's `uswds-init.min.js` and `uswds.min.js` for documented interactions when the server-rendered document is the sole DOM owner.
+  - This will not be compatible in an Astro island that uses React, if we ever incorporate one.
 
 Do not add React or another UI framework for a static component. If future functionality requires
 browser state, use the smallest suitable Astro island, document why hydration is needed, and choose

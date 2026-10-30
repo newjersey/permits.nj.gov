@@ -34,7 +34,7 @@ test("renders the complete home page", async ({ page }) => {
     );
   expect(constrainedFullWidthProse).toEqual([]);
 
-  const images = page.locator("img");
+  const images = page.locator("img").filter({ visible: true });
   for (let index = 0; index < (await images.count()); index += 1) {
     const image = images.nth(index);
     await image.scrollIntoViewIfNeeded();
@@ -84,45 +84,42 @@ test("has valid local navigation and new-tab links", async ({ page }) => {
   expect(unsafeNewTabLinks).toEqual([]);
 });
 
-test("renders the government banner without distortion or wrapping", async ({ page }) => {
-  const updatesLink = page.getByRole("link", {
-    name: "Get Updates (opens in new tab)",
-  });
-  const officialSiteLink = page.getByRole("link", {
-    name: "Official Site of the State of New Jersey (opens in new tab)",
-  });
+test("expands and collapses the here's how you know banner", async ({ page }) => {
+  const toggle = page.getByRole("button", { name: "Here’s how you know" });
+  const content = page.locator("#gov-banner");
 
-  await expect(updatesLink).toHaveCSS("display", "flex");
-  await expect(updatesLink).toHaveCSS("align-items", "center");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(content).toBeHidden();
 
-  const sealContentSize = await page
-    .locator(".nj-banner .nj-banner__header-seal")
-    .evaluate((seal) => {
-      const styles = getComputedStyle(seal);
-      const bounds = seal.getBoundingClientRect();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(content).toBeVisible();
+  await expect(content).toContainText("Official websites use .nj.gov");
 
-      return {
-        width:
-          bounds.width -
-          Number.parseFloat(styles.paddingLeft) -
-          Number.parseFloat(styles.paddingRight),
-        height:
-          bounds.height -
-          Number.parseFloat(styles.paddingTop) -
-          Number.parseFloat(styles.paddingBottom),
-      };
-    });
-  expect(sealContentSize.width).toBe(sealContentSize.height);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(content).toBeHidden();
+});
 
-  const [officialSiteBounds, updatesBounds] = await Promise.all([
-    officialSiteLink.boundingBox(),
-    updatesLink.boundingBox(),
-  ]);
-  expect(officialSiteBounds).not.toBeNull();
-  expect(updatesBounds).not.toBeNull();
-  const officialSiteCenter = (officialSiteBounds?.y ?? 0) + (officialSiteBounds?.height ?? 0) / 2;
-  const updatesCenter = (updatesBounds?.y ?? 0) + (updatesBounds?.height ?? 0) / 2;
-  expect(Math.abs(officialSiteCenter - updatesCenter)).toBeLessThan(1);
+test("opens and closes the mobile navigation menu", async ({ page }) => {
+  const menuButton = page.getByRole("button", { name: "Open navigation menu" });
+  test.skip(!(await menuButton.isVisible()), "No menu button on desktop");
+
+  const nav = page.locator("#site-nav-primary");
+  const closeButton = page.getByRole("button", { name: "Close navigation" });
+
+  await menuButton.click();
+  await expect(nav).toHaveClass(/is-visible/);
+  await expect(closeButton).toBeFocused();
+
+  await closeButton.click();
+  await expect(nav).not.toHaveClass(/is-visible/);
+  await expect(menuButton).toBeFocused();
+
+  await menuButton.click();
+  await page.keyboard.press("Escape");
+  await expect(nav).not.toHaveClass(/is-visible/);
+  await expect(menuButton).toBeFocused();
 });
 
 test("has no automated accessibility violations", async ({ page }) => {

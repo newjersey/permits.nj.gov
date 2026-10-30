@@ -1,60 +1,124 @@
 ---
-import { getEntry } from "astro:content";
+// This component's content is manually managed as it is directly correlated to the content included
+// in the component provided by Grove.
+import dotGovIcon from "@newjersey/njwds/dist/img/icon-dot-gov.svg";
+import httpsIcon from "@newjersey/njwds/dist/img/icon-https.svg";
+import sealIcon from "@newjersey/njwds/dist/img/nj_state_seal.png";
 
 import ExternalLink from "./ExternalLink.astro";
-
-const config = await getEntry("governmentHeader", "government-header");
-
-if (!config) {
-  throw new Error("GovernmentHeader content entry is missing.");
-}
 ---
 
-<header>
-  <section class="nj-banner" aria-label="Official government website">
+<section aria-label="Official website of the State of New Jersey">
+  <div class="usa-banner">
+    <div class="usa-accordion">
+      <header class="usa-banner__header grid-container">
+        <div class="usa-banner__inner">
+          <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+            <p class="usa-banner__header-text">An official website of the State of New Jersey</p>
+          </div>
+          <button
+            type="button"
+            class="usa-accordion__button usa-banner__button tablet:margin-x-1"
+            aria-expanded="false"
+            aria-controls="gov-banner"
+          >
+            <span class="usa-banner__button-text">Here’s how you know</span>
+          </button>
+        </div>
+      </header>
+      <div class="usa-banner__content usa-accordion__content grid-container" id="gov-banner" hidden>
+        <div class="grid-row grid-gap-lg">
+          <div class="usa-banner__guidance tablet:grid-col-6">
+            <img
+              class="usa-banner__icon usa-media-block__img"
+              src={dotGovIcon.src}
+              alt=""
+              aria-hidden="true"
+            >
+            <div class="usa-media-block__body">
+              <p>
+                <strong>Official websites use .nj.gov</strong><br>A{" "}
+                <strong>.nj.gov</strong>{" "}
+                website belongs to an official government organization in New Jersey.
+              </p>
+            </div>
+          </div>
+          <div class="usa-banner__guidance tablet:grid-col-6">
+            <img
+              class="usa-banner__icon usa-media-block__img"
+              src={httpsIcon.src}
+              alt=""
+              aria-hidden="true"
+            >
+            <div class="usa-media-block__body">
+              <p>
+                <strong>Secure .gov websites use HTTPS</strong><br>A <strong>lock</strong> (
+                <span class="icon-lock"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="52"
+                    height="64"
+                    viewBox="0 0 52 64"
+                    class="usa-banner__lock-image"
+                    role="img"
+                    aria-labelledby="banner-lock-description-default"
+                    focusable="false"
+                  >
+                    <title id="banner-lock-title-default">Lock</title>
+                    <desc id="banner-lock-description-default">Locked padlock icon</desc>
+                    <path
+                      d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z"
+                    ></path>
+                  </svg>
+                </span>) or <strong>https://</strong> means you’ve safely connected to the .gov
+                website. Share sensitive information only on official, secure websites.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nj-banner">
     <div class="nj-banner__header">
       <div class="grid-container">
         <div class="nj-banner__inner">
           <div class="grid-col-auto">
-            <img
-              class="nj-banner__header-seal"
-              src="/nj_state_seal.png"
-              alt="New Jersey state seal"
-            >
+            <img class="nj-banner__header-seal" src={sealIcon.src} alt="New Jersey state seal">
           </div>
           <div class="grid-col-fill">
-            <ExternalLink id="official-site-of-nj-link" href={config.data.officialSiteHref} newTab>
-              {config.data.officialSiteLabel}
+            <ExternalLink href="https://nj.gov" newTab>
+              Official Site of the State of New Jersey
             </ExternalLink>
           </div>
           <ul class="grid-col-auto display-flex flex-align-center">
             <li>
-              <ExternalLink href="https://nj.gov/governor/" newTab
-                >{config.data.governorLine}</ExternalLink
-              >
+              <ExternalLink href="https://nj.gov/governor/" newTab>
+                Governor Mikie Sherrill
+              </ExternalLink>
             </li>
             <li class="grid-col-auto">
               <ExternalLink
                 class="display-flex flex-align-center"
-                href={config.data.updates.href}
+                href="https://nj.gov/subscribe/"
                 newTab
               >
                 <svg
+                  class="usa-icon usa-icon--size-3 nj-banner__mail-icon"
+                  role="img"
                   aria-hidden="true"
-                  class="usa-icon usa-icon--size-3 nj-banner__mail-icon margin-right-05"
                   focusable="false"
-                  viewBox="0 0 24 24"
                 >
                   <path
                     d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"
                   ></path>
                 </svg>
-                {config.data.updates.label}
+                Get Updates
               </ExternalLink>
             </li>
           </ul>
         </div>
       </div>
     </div>
-  </section>
-</header>
+  </div>
+</section>
