@@ -15,44 +15,44 @@ const { category, variant = "pill" } = Astro.props;
   class={`project-type-badge project-type-badge--${slugify(category)} project-type-badge--${variant}`}
 >
   {category === "Housing" && (
-      <svg
-        class="project-type-badge__icon"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z" />
-      </svg>
-    )}
+    <svg
+      class="project-type-badge__icon"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z" />
+    </svg>
+  )}
   {category === "Energy" && (
-      <svg
-        class="project-type-badge__icon"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M13 2 3 14h7l-1 8 10-12h-7z" />
-      </svg>
-    )}
+    <svg
+      class="project-type-badge__icon"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M13 2 3 14h7l-1 8 10-12h-7z" />
+    </svg>
+  )}
   {category === "Commercial" && (
-      <svg
-        class="project-type-badge__icon"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M14.7 6.3a4 4 0 0 0-5.66 5.66l-6 6a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1h1a1 1 0 0 0 1-1v-1h1a1 1 0 0 0 .71-.29l1.28-1.28a4 4 0 0 0 5.66-5.66zm-2.83 1.41a1 1 0 1 1 1.42 1.42 1 1 0 0 1-1.42-1.42" />
-      </svg>
-    )}
+    <svg
+      class="project-type-badge__icon"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M14.7 6.3a4 4 0 0 0-5.66 5.66l-6 6a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1h1a1 1 0 0 0 1-1v-1h1a1 1 0 0 0 .71-.29l1.28-1.28a4 4 0 0 0 5.66-5.66zm-2.83 1.41a1 1 0 1 1 1.42 1.42 1 1 0 0 1-1.42-1.42" />
+    </svg>
+  )}
   {category}
 </span>
 

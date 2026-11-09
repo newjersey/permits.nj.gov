@@ -21,15 +21,15 @@ const { features } = Astro.props;
 
     <ul class="feature-cards">
       {features.cards.map((card) => (
-          <li>
-            <FeatureCard
-              image={card.image}
-              imageAlt={card.imageAlt}
-              title={card.title}
-              description={card.description}
-            />
-          </li>
-        ))}
+        <li>
+          <FeatureCard
+            image={card.image}
+            imageAlt={card.imageAlt}
+            title={card.title}
+            description={card.description}
+          />
+        </li>
+      ))}
     </ul>
     <CtaBanner backgroundImage={ctaImage} cta={features.callout.cta}>
       <p class="callout-text">{features.callout.text}</p>

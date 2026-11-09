@@ -79,4 +79,3 @@ visits will be counted twice. Browser tests block analytics requests.
 Describe the user-visible result, implementation choices that affect future work, and exact
 verification performed. Include desktop and mobile screenshots for visual changes. Do not include
 generated `dist/`, `.astro/`, Playwright reports, or local environment files.
-

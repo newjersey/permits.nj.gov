@@ -42,7 +42,11 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
       {steps?.map((step) => {
         const isCompleted = Boolean(step.completedDate);
         const isActive = !isCompleted && Boolean(step.startedDate);
-        const stateClass = isCompleted ? "permit-step--completed" : isActive ? "permit-step--active" : "permit-step--pending";
+        const stateClass = isCompleted
+          ? "permit-step--completed"
+          : isActive
+            ? "permit-step--active"
+            : "permit-step--pending";
         const dateVerb = isCompleted ? "Completed" : isActive ? "Started" : "Not Started";
         const date = isCompleted ? step.completedDate : isActive ? step.startedDate : undefined;
         return (
@@ -51,7 +55,12 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
             <p class="permit-step__name">{step.name}</p>
             <p class="permit-step__date">
               {dateVerb}
-              {date && <> <span class="permit-step__when">{date}</span></>}
+              {date && (
+                <>
+                  {" "}
+                  <span class="permit-step__when">{date}</span>
+                </>
+              )}
             </p>
           </li>
         );

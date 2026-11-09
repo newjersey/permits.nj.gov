@@ -21,7 +21,9 @@ const { data: footer } = config;
 <footer class="usa-footer">
   {showReturnToTop && (
     <div class="grid-container usa-footer__return-to-top">
-      <a class="text-bold" href="#top">Return to top</a>
+      <a class="text-bold" href="#top">
+        Return to top
+      </a>
     </div>
   )}
   <div class="footer-main">
@@ -31,9 +33,7 @@ const { data: footer } = config;
       <p class="footer-description">{footer.siteDescription}</p>
     </div>
     <nav class="grid-container footer-nav" aria-label="Footer navigation">
-      {footer.links.map((link) => (
-          <ExternalLink href={link.href}>{link.label}</ExternalLink>
-        ))}
+      {footer.links.map((link) => <ExternalLink href={link.href}>{link.label}</ExternalLink>)}
     </nav>
     <div class="grid-container footer-legal">
       <p class="usa-prose width-full">

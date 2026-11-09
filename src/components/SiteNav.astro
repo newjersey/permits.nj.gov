@@ -44,16 +44,16 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
       </button>
       <ul class="usa-nav__primary">
         {navLinks.map(({ href, label }) => (
-            <li class="usa-nav__primary-item">
-              <a
-                href={href}
-                class:list={["usa-nav__link", { "usa-current": isActive(href) }]}
-                aria-current={isActive(href) ? "page" : undefined}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
+          <li class="usa-nav__primary-item">
+            <a
+              href={href}
+              class:list={["usa-nav__link", { "usa-current": isActive(href) }]}
+              aria-current={isActive(href) ? "page" : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>

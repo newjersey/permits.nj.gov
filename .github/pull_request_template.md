@@ -37,6 +37,6 @@ This pull request resolves [PRMT-###](https://linear.app/innovation-authority/is
     - [ ] Headings do not skip levels, and are a good "content summary" of the page
     - [ ] Keyboard-tabbing/screenreader traversal order makes sense
     - [ ] All visual information associated with a form field (labels, descriptions, errors) is
-          programmatically associated with that field
+      programmatically associated with that field
     - [ ] Any user actions trigger screenreader feedback to inform what is happening
 - [ ] I have checked this with the [WAVE extension](https://wave.webaim.org/extension/).
