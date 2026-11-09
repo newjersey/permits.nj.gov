@@ -3,6 +3,10 @@
   "siteDescription": "An official website of the State of New Jersey",
   "links": [
     { "label": "Governor Mikie Sherrill", "href": "https://nj.gov/governor/" },
+    {
+      "label": "Lt. Governor Shirley U. Emehelu",
+      "href": "https://www.nj.gov/governor/admin/ltgovernor/"
+    },
     { "label": "NJ Home", "href": "https://nj.gov/" },
     { "label": "Services A to Z", "href": "https://www.nj.gov/nj/gov/deptserv/alphaserv.shtml" },
     { "label": "FAQs", "href": "https://www.nj.gov/faqs/" },
