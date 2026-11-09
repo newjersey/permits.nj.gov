@@ -24,21 +24,25 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
 
     <ul class="news-list" id="news-list">
       {items.map(({ data: item }) => (
-          <li class="news-card">
-            <Card
-              label={item.label}
-              title={item.title}
-              cta={{ label: news.learnMoreLabel, href: item.href }}
-            />
-          </li>
-        ))}
+        <li class="news-card">
+          <Card
+            label={item.label}
+            title={item.title}
+            cta={{ label: news.learnMoreLabel, href: item.href }}
+          />
+        </li>
+      ))}
     </ul>
 
     {pageCount > 1 && (
       <nav class="usa-pagination" aria-label="News pagination" hidden>
         <ul class="usa-pagination__list">
           <li class="usa-pagination__item usa-pagination__arrow">
-            <button type="button" class="usa-pagination__link usa-pagination__previous-page" data-page-step="-1">
+            <button
+              type="button"
+              class="usa-pagination__link usa-pagination__previous-page"
+              data-page-step="-1"
+            >
               <span class="usa-pagination__link-text">Previous</span>
             </button>
           </li>
@@ -55,7 +59,11 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
             </li>
           ))}
           <li class="usa-pagination__item usa-pagination__arrow">
-            <button type="button" class="usa-pagination__link usa-pagination__next-page" data-page-step="1">
+            <button
+              type="button"
+              class="usa-pagination__link usa-pagination__next-page"
+              data-page-step="1"
+            >
               <span class="usa-pagination__link-text">Next</span>
             </button>
           </li>

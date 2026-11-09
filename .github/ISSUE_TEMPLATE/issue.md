@@ -1,4 +1,5 @@
 ---
+
 name: New Issue
 about: General template for a new tasks
 type: task

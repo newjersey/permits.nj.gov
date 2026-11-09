@@ -12,9 +12,7 @@ const { title, paragraphs, cta } = Astro.props;
 <section class="section how-added-section" aria-labelledby="how-added-title">
   <div class="grid-container">
     <Heading level={2} id="how-added-title">{title}</Heading>
-    {paragraphs.map((p) => (
-      <p class="usa-prose how-added__body">{p}</p>
-    ))}
+    {paragraphs.map((p) => <p class="usa-prose how-added__body">{p}</p>)}
     <CtaButton variant="tertiary" href={cta.href} class="how-added__cta">{cta.label}</CtaButton>
   </div>
 </section>

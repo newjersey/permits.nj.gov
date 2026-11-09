@@ -45,38 +45,38 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
       </thead>
       <tbody>
         {projects.map(({ data: project }) => (
-            <tr class="project-list__row">
-              <th scope="row" class="project-list__project">
-                <a class="project-list__link" href={`/project-details/${slugify(project.name)}`}>
-                  {project.name}
-                </a>
-                <span class="project-list__company">{project.company}</span>
-              </th>
-              <td class="project-list__type">
-                <ProjectTypeBadge category={project.category} />
-              </td>
-              <td class="project-list__county">
-                {toCounty(project.location)}
-                <span class="project-list__county-suffix">{` ${headers.county}`}</span>
-              </td>
-              <td class="project-list__chevron">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="m9 6 6 6-6 6"></path>
-                </svg>
-              </td>
-            </tr>
-          ))}
+          <tr class="project-list__row">
+            <th scope="row" class="project-list__project">
+              <a class="project-list__link" href={`/project-details/${slugify(project.name)}`}>
+                {project.name}
+              </a>
+              <span class="project-list__company">{project.company}</span>
+            </th>
+            <td class="project-list__type">
+              <ProjectTypeBadge category={project.category} />
+            </td>
+            <td class="project-list__county">
+              {toCounty(project.location)}
+              <span class="project-list__county-suffix">{` ${headers.county}`}</span>
+            </td>
+            <td class="project-list__chevron">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m9 6 6 6-6 6"></path>
+              </svg>
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -124,6 +124,14 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
   font-weight: normal;
 }
 
+.project-list__row {
+  position: relative;
+}
+
+.project-list__row :is(th, td) {
+  border-top: 1px solid #d8d8d8;
+}
+
 .project-list thead :is(th, td) {
   background-color: #f0f0f0;
   color: #5a5a5a;
@@ -131,14 +139,6 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding-block: 1rem;
-}
-
-.project-list__row {
-  position: relative;
-}
-
-.project-list__row :is(th, td) {
-  border-top: 1px solid #d8d8d8;
 }
 
 .project-list__row:hover {

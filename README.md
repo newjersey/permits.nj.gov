@@ -15,10 +15,10 @@ system.
 
 AWS Amplify builds and publishes the site on every push. Each branch is linked to one environment:
 
-| Branch | Environment | URL |
-| --- | --- | --- |
-| `main` | Staging | [staging.permits.nj.gov](https://staging.permits.nj.gov) |
-| `release` | Production | [permits.nj.gov](https://permits.nj.gov) |
+| Branch    | Environment | URL                                                      |
+| --------- | ----------- | -------------------------------------------------------- |
+| `main`    | Staging     | [staging.permits.nj.gov](https://staging.permits.nj.gov) |
+| `release` | Production  | [permits.nj.gov](https://permits.nj.gov)                 |
 
 `pnpm build` produces the static site in `dist/`, which is what Amplify publishes. The `ci` workflow
 runs on pull requests to `main` and on pushes to `main`.
@@ -56,29 +56,29 @@ pnpm dev
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Start the local Astro development server |
-| `pnpm build` | Build the production site into `dist/` |
-| `pnpm preview` | Serve the production build locally |
-| `pnpm check` | Run Biome, Astro type checking, and CSpell |
-| `pnpm test` | Run Playwright and axe tests against desktop, tablet, and mobile |
+| Command            | Purpose                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`         | Start the local Astro development server                                                                            |
+| `pnpm build`       | Build the production site into `dist/`                                                                              |
+| `pnpm preview`     | Serve the production build locally                                                                                  |
+| `pnpm check`       | Run Biome, Astro type checking, and CSpell                                                                          |
+| `pnpm test`        | Run Playwright and axe tests against desktop, tablet, and mobile                                                    |
 | `pnpm test:visual` | Compare screenshots against local baselines (local only; see [Visual regression checks](#visual-regression-checks)) |
-| `pnpm format` | Format supported files with Biome |
-| `pnpm clean` | Remove build output, test artifacts, and local caches |
+| `pnpm format`      | Format supported files with Biome                                                                                   |
+| `pnpm clean`       | Remove build output, test artifacts, and local caches                                                               |
 
 Run `pnpm check`, `pnpm build`, and `pnpm test` before opening a pull request. The same checks run in
 GitHub Actions.
 
 To run a single gate instead of the whole `check` chain:
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm check:biome` | Lint and check formatting with Biome |
-| `pnpm check:types` | Validate templates and collection types with Astro Check |
-| `pnpm check:spelling` | Check spelling with CSpell |
-| `pnpm lint` | Lint only, without the formatting check |
-| `pnpm format:check` | Report formatting problems without writing changes |
+| Command               | Purpose                                                  |
+| --------------------- | -------------------------------------------------------- |
+| `pnpm check:biome`    | Lint and check formatting with Biome                     |
+| `pnpm check:types`    | Validate templates and collection types with Astro Check |
+| `pnpm check:spelling` | Check spelling with CSpell                               |
+| `pnpm lint`           | Lint only, without the formatting check                  |
+| `pnpm format:check`   | Report formatting problems without writing changes       |
 
 ## Project structure
 
