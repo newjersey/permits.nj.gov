@@ -25,7 +25,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
+    "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.0",
     "@biomejs/biome": "2.5.7",
     "@playwright/test": "1.64.1",
@@ -35,9 +35,9 @@
     "typescript": "6.0.3"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.3",
+    "@astrojs/sitemap": "3.7.4",
     "@newjersey/njwds": "2.11.1",
-    "astro": "7.3.8",
+    "astro": "7.4.8",
     "sharp": "0.35.5"
   },
   "lint-staged": {
