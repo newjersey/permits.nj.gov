@@ -38,7 +38,7 @@
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "Jul 9, 2026" },
-        { "name": "Final Decision, "completedDate": "Nov 3, 2026"  }
+        { "name": "Final Decision", "completedDate": "Nov 3, 2026" }
       ]
     }
   ]
