@@ -1,0 +1,120 @@
+{
+  "metadata": {
+    "title": "Help make local permitting work better | NJ Permitting Dashboard",
+    "description": "Join a small group of New Jersey towns working with the State to find what slows local permits down, what already works, and where the State can help."
+  },
+  "signup": {
+    "label": "Sign up to learn more",
+    "href": "https://forms.office.com/r/municipalities-league-signup"
+  },
+  "hero": {
+    "title": "Help make local permitting work better in New Jersey",
+    "body": [
+      "Join a small group of towns working with the State to find what slows local permits down, what already works, and where the State can help or get out of the way.",
+      "Towns chosen to take part get free technical help from the New Jersey Innovation Authority throughout the research phase.",
+      "It takes about 2 minutes to sign up. Signing up only tells us you’re interested."
+    ],
+    "secondaryCta": {
+      "label": "See how it works",
+      "href": "#how-it-works"
+    }
+  },
+  "why": {
+    "title": "New Jersey can do better. Your town can help lead the way",
+    "body": "Most building permits in New Jersey come from local construction offices, not from the State. Today, no one can say how long a local permit takes, or which local habits help and which ones slow things down. The people who can answer that work in your office every day. We think the Garden State can do much better, and we want to get there with our towns, not around them."
+  },
+  "questions": {
+    "title": "Three questions we want to answer together",
+    "intro": "The Governor’s Office, the New Jersey Permitting Council, the New Jersey Innovation Authority, and the Department of Community Affairs are teaming up with towns to answer these:",
+    "cards": [
+      {
+        "label": "Question 1",
+        "title": "How does permitting really work in your town?",
+        "body": "We’ll follow real permits from start to finish. Where does the time go? What already works well? Which delays can your town address on its own, and which ones come from State rules, software, staffing, or applicants?"
+      },
+      {
+        "label": "Question 2",
+        "title": "What does a Smart Permitting town look like?",
+        "body": "We’ll use what we learn to describe what Smart Permitting towns do, in plain terms that a one-person office can use as well as a large one. You’ll help write that picture."
+      },
+      {
+        "label": "Question 3",
+        "title": "How can the State help?",
+        "body": "Tell us which State rules, processes, and programs get in your way, and what support would make the biggest difference. We want to know where the State should step in and where it should step back."
+      }
+    ]
+  },
+  "benefits": {
+    "title": "What your town gets",
+    "cards": [
+      {
+        "title": "A clear map of your own permit process",
+        "body": "See every step, handoff, and workaround in your office, and where permits wait the longest."
+      },
+      {
+        "title": "Recommendations you can act on right away",
+        "body": "Get practical recommendations that come from your own staff and the people who apply in your town. These are changes within your control."
+      },
+      {
+        "title": "A direct line to the State",
+        "body": "Talk directly with the State teams working on permitting, and help shape what the State does next."
+      },
+      {
+        "title": "A say in what makes a Smart Permitting town",
+        "body": "Help shape the State’s vision for Smart Permitting towns before it’s set. Towns that take part early help make sure it fits how local offices really work."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "intro": "We’ll keep each step small. We know many local offices have only 1 or 2 people.",
+    "steps": [
+      {
+        "title": "Sign up now",
+        "body": "Tell us your town and how to reach you. It takes about 2 minutes."
+      },
+      {
+        "title": "Have a first conversation",
+        "body": "We’ll reach out to set up a short call, answer your questions, and hear what matters to your town."
+      },
+      {
+        "title": "Apply in December",
+        "body": "Towns that want to keep going fill out a short application about their office, such as staff size, the permit system they use, and how many permits they handle."
+      },
+      {
+        "title": "Find out if your town is chosen",
+        "body": "We’ll pick 8 to 10 towns of different sizes, from different parts of the state, using different permit systems, paper included. Within each group, we choose towns by random draw, so the process is fair."
+      },
+      {
+        "title": "Take part in research from January to May 2027",
+        "body": "A research team spends a few days with your staff as they work on real permits. We’ll also talk with people who apply for permits in your town, like homeowners, contractors, builders, and design professionals."
+      },
+      {
+        "title": "Share a small set of permit data",
+        "body": "Participating towns send basic data on a limited set of permits to the State’s Permitting Dashboard. A simple spreadsheet is fine to start."
+      }
+    ]
+  },
+  "audience": {
+    "title": "Who should sign up",
+    "intro": "Any New Jersey municipality can sign up. We especially want to hear from these people and towns:",
+    "people": [
+      "Construction officials and permit staff",
+      "Mayors, business administrators, and municipal clerks",
+      "Towns that share a construction office with other towns",
+      "Towns that use any permit system, including paper",
+      "Towns that are already in a State program like NJ HOMES, and towns that are not"
+    ],
+    "help": {
+      "title": "Not sure you’re the right person?",
+      "body": "Sign up anyway. We’ll work with you to bring in the right people from your town.",
+      "contactText": "Questions? Email",
+      "contactEmail": "permits@nj.gov"
+    }
+  },
+  "cta": {
+    "title": "Ready to help make permitting work better?",
+    "body": "Sign up to learn more. It takes about 2 minutes, and we’ll take it from there."
+  },
+  "disclaimer": "Signing up does not guarantee that a municipality will be selected. Taking part does not confer any enforceable rights on any party, and it does not guarantee any particular outcome for municipalities that sign up or are selected."
+}

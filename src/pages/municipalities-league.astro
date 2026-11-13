@@ -1,0 +1,156 @@
+---
+import { getEntry } from "astro:content";
+
+import ctaImage from "../assets/images/sign-up-card.png";
+import CtaBanner from "../components/CtaBanner.astro";
+import GovernmentHeader from "../components/GovernmentHeader.astro";
+import Heading from "../components/Heading.astro";
+import HeroSection from "../components/HeroSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteNav from "../components/SiteNav.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = await getEntry("municipalitiesLeaguePage", "page");
+
+if (!page) throw new Error("Municipalities league page content entry is missing.");
+
+const { data } = page;
+---
+
+<BaseLayout title={data.metadata.title} description={data.metadata.description} noindex>
+  <GovernmentHeader />
+  <SiteNav />
+  <main id="main-content">
+    <HeroSection
+      hero={{
+        title: data.hero.title,
+        body: data.hero.body,
+        primaryCta: data.signup,
+        secondaryCta: data.hero.secondaryCta,
+      }}
+      align="center"
+    />
+
+    <section class="usa-section bg-primary-lightest" aria-labelledby="why-title">
+      <div class="grid-container">
+        <div class="grid-row grid-gap">
+          <div class="tablet:grid-col-4">
+            <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0" id="why-title">
+              {data.why.title}
+            </h2>
+          </div>
+          <div class="tablet:grid-col-8 usa-prose">
+            <p>{data.why.body}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="usa-section" aria-labelledby="questions-title">
+      <div class="grid-container">
+        <h2 class="font-heading-xl margin-y-0" id="questions-title">{data.questions.title}</h2>
+        <p class="usa-intro">{data.questions.intro}</p>
+        <ul class="usa-card-group">
+          {data.questions.cards.map((card) => (
+            <li class="usa-card tablet:grid-col-4">
+              <div class="usa-card__container">
+                <header class="usa-card__header">
+                  <p class="margin-0 text-bold text-primary-vivid">{card.label}</p>
+                  <h3 class="usa-card__heading">{card.title}</h3>
+                </header>
+                <div class="usa-card__body">
+                  <p>{card.body}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="usa-section bg-primary-lightest" aria-labelledby="benefits-title">
+      <div class="grid-container">
+        <h2 class="font-heading-xl margin-y-0" id="benefits-title">{data.benefits.title}</h2>
+        <ul class="usa-card-group">
+          {data.benefits.cards.map((card) => (
+            <li class="usa-card tablet:grid-col-6">
+              <div class="usa-card__container">
+                <header class="usa-card__header">
+                  <h3 class="usa-card__heading">{card.title}</h3>
+                </header>
+                <div class="usa-card__body">
+                  <p>{card.body}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="usa-section" id="how-it-works" aria-labelledby="how-it-works-title">
+      <div class="grid-container">
+        <h2 class="font-heading-xl margin-y-0" id="how-it-works-title">
+          {data.howItWorks.title}
+        </h2>
+        <p class="usa-intro">{data.howItWorks.intro}</p>
+        <ol class="usa-process-list">
+          {data.howItWorks.steps.map((step) => (
+            <li class="usa-process-list__item">
+              <h3 class="usa-process-list__heading">{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="usa-section bg-primary-lightest" aria-labelledby="audience-title">
+      <div class="grid-container">
+        <h2 class="font-heading-xl margin-top-0" id="audience-title">{data.audience.title}</h2>
+        <div class="grid-row grid-gap">
+          <div class="tablet:grid-col-7">
+            <p class="margin-top-0">{data.audience.intro}</p>
+            <ul class="usa-list">
+              {data.audience.people.map((person) => <li>{person}</li>)}
+            </ul>
+          </div>
+          <div class="tablet:grid-col-5">
+            <section class="usa-summary-box" aria-labelledby="help-title">
+              <div class="usa-summary-box__body">
+                <h3 class="usa-summary-box__heading" id="help-title">
+                  {data.audience.help.title}
+                </h3>
+                <div class="usa-summary-box__text">
+                  <p>{data.audience.help.body}</p>
+                  <p>
+                    {data.audience.help.contactText}{" "}
+                    <a
+                      class="usa-summary-box__link"
+                      href={`mailto:${data.audience.help.contactEmail}`}
+                      >{data.audience.help.contactEmail}</a
+                    >
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="usa-section" aria-labelledby="cta-title">
+      <div class="grid-container">
+        <CtaBanner backgroundImage={ctaImage} cta={data.signup}>
+          <Heading level={2} id="cta-title" color="light">{data.cta.title}</Heading>
+          <p class="margin-bottom-0 maxw-tablet">{data.cta.body}</p>
+        </CtaBanner>
+      </div>
+    </section>
+
+    <div class="grid-container padding-bottom-4">
+      <p class="font-body-xs text-base-dark margin-0 maxw-tablet">{data.disclaimer}</p>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

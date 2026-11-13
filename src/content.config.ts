@@ -90,6 +90,78 @@ const aboutPage = defineCollection({
   }),
 });
 
+const municipalitiesLeaguePage = defineCollection({
+  loader: glob({ base: "./src/content/municipalities-league", pattern: "page.json" }),
+  schema: z.object({
+    metadata: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+    }),
+    signup: linkSchema,
+    hero: z.object({
+      title: z.string().min(1),
+      body: z.array(z.string().min(1)).min(1),
+      secondaryCta: linkSchema,
+    }),
+    why: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+    }),
+    questions: z.object({
+      title: z.string().min(1),
+      intro: z.string().min(1),
+      cards: z
+        .array(
+          z.object({
+            label: z.string().min(1),
+            title: z.string().min(1),
+            body: z.string().min(1),
+          }),
+        )
+        .min(1),
+    }),
+    benefits: z.object({
+      title: z.string().min(1),
+      cards: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            body: z.string().min(1),
+          }),
+        )
+        .min(1),
+    }),
+    howItWorks: z.object({
+      title: z.string().min(1),
+      intro: z.string().min(1),
+      steps: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            body: z.string().min(1),
+          }),
+        )
+        .min(1),
+    }),
+    audience: z.object({
+      title: z.string().min(1),
+      intro: z.string().min(1),
+      people: z.array(z.string().min(1)).min(1),
+      help: z.object({
+        title: z.string().min(1),
+        body: z.string().min(1),
+        contactText: z.string().min(1),
+        contactEmail: z.string().min(1),
+      }),
+    }),
+    cta: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+    }),
+    disclaimer: z.string().min(1),
+  }),
+});
+
 const pages = defineCollection({
   loader: glob({ base: "./src/content/pages", pattern: "**/*.json" }),
   schema: ({ image }) =>
@@ -221,6 +293,7 @@ const faqs = defineCollection({
 
 export const collections = {
   aboutPage,
+  municipalitiesLeaguePage,
   siteFooter,
   siteNav,
   pages,
