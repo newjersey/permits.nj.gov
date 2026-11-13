@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { withMarkdownBodies } from "./utils/markdown";
 
 const linkSchema = z.object({
   label: z.string().min(1),
@@ -58,7 +59,7 @@ const aboutPage = defineCollection({
         .array(
           z.object({
             title: z.string().min(1),
-            description: z.string().min(1),
+            body: z.string().min(1),
           }),
         )
         .min(1),
@@ -219,13 +220,79 @@ const faqs = defineCollection({
   }),
 });
 
+const municipalities = defineCollection({
+  loader: withMarkdownBodies(glob({ base: "./src/content/municipalities", pattern: "page.json" })),
+  schema: z.object({
+    metadata: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+    }),
+    hero: z.object({
+      title: z.string().min(1),
+      body: z.array(z.string().min(1)).min(1),
+      primaryCta: linkSchema,
+    }),
+    aboutYourExperience: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+    }),
+    readyToHelp: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+      cta: linkSchema,
+      disclaimer: z.string().min(1),
+    }),
+    learnTogether: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+      cards: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            body: z.string().min(1),
+          }),
+        )
+        .min(1),
+    }),
+    benefits: z.object({
+      title: z.string().min(1),
+      cards: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            body: z.string().min(1),
+          }),
+        )
+        .min(1),
+    }),
+    whatToExpect: z.object({
+      title: z.string().min(1),
+      steps: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            body: z.string().min(1),
+          }),
+        )
+        .min(1),
+    }),
+    signUp: z.object({
+      title: z.string().min(1),
+      body: z.string().min(1),
+      cta: linkSchema,
+      disclaimer: z.string().min(1),
+    }),
+  }),
+});
+
 export const collections = {
   aboutPage,
+  faqs,
+  municipalities,
+  news,
+  pages,
+  projectDetailsPage,
+  projects,
   siteFooter,
   siteNav,
-  pages,
-  projects,
-  news,
-  faqs,
-  projectDetailsPage,
 };

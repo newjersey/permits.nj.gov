@@ -1,0 +1,44 @@
+---
+import { getEntry } from "astro:content";
+import Card from "../components/Card.astro";
+import CardContainer from "../components/CardContainer.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import CtaSection from "../components/CtaSection.astro";
+import HeroSection from "../components/HeroSection.astro";
+import Section from "../components/Section.astro";
+import StepperSection from "../components/StepperSection.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page = await getEntry("municipalities", "page");
+
+if (!page) {
+  throw new Error("The municipal permitting page content entry is missing.");
+}
+
+const { data } = page;
+---
+
+<BaseLayout title={data.metadata.title} description={data.metadata.description} noindex>
+  <main id="main-content">
+    <HeroSection hero={data.hero} align="center" />
+    <Section content={data.aboutYourExperience} variant="dark">
+      <CtaBanner content={data.readyToHelp} headingLevel={3} large />
+    </Section>
+    <Section content={data.learnTogether} variant="light">
+      <CardContainer columns={3}>
+        {data.learnTogether.cards.map((card) => (
+          <Card variant="cool-indigo" title={card.title} body={card.body} large />
+        ))}
+      </CardContainer>
+    </Section>
+    <Section content={data.benefits} variant="dark">
+      <CardContainer columns={2}>
+        {data.benefits.cards.map((card, i) => (
+          <Card number={i + 1} variant="white" title={card.title} body={card.body} />
+        ))}
+      </CardContainer>
+    </Section>
+    <StepperSection content={data.whatToExpect} />
+    <CtaSection content={data.signUp} variant="light" />
+  </main>
+</BaseLayout>

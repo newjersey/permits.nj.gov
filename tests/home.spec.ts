@@ -1,5 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { home, news, siteFooter } from "./helpers/content";
+
+// Matches PAGE_SIZE in NewsSection.astro.
+const newsPageSize = 4;
 
 test.beforeEach(async ({ page }) => {
   await page.route(/googletagmanager\.com/, (route) => route.abort());
@@ -7,23 +11,18 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("renders the complete home page", async ({ page }) => {
-  await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: "Permits from 3 state agencies, all in one place",
-    }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: home.hero.title })).toBeVisible();
 
-  await expect(page.locator(".feature-card")).toHaveCount(3);
+  await expect(page.locator(".feature-card")).toHaveCount(home.features.cards.length);
   await expect(
-    page.getByRole("heading", { level: 2, name: "The dashboard at work" }),
+    page.getByRole("heading", { level: 2, name: home.dashboardAtWork.title }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Get dashboard updates" }),
-  ).toBeVisible();
-  await expect(page.locator(".news-card")).toHaveCount(4);
-  await expect(page.getByRole("navigation", { name: "News pagination" })).toHaveCount(0);
-  await expect(page.getByRole("contentinfo")).toContainText("Permits.NJ.gov");
+  await expect(page.getByRole("heading", { level: 2, name: home.updates.title })).toBeVisible();
+  await expect(page.locator(".news-card")).toHaveCount(news.length);
+  await expect(page.getByRole("navigation", { name: "News pagination" })).toHaveCount(
+    news.length > newsPageSize ? 1 : 0,
+  );
+  await expect(page.getByRole("contentinfo")).toContainText(siteFooter.siteName);
 
   const constrainedFullWidthProse = await page
     .locator(".usa-prose.width-full, .usa-prose.width-full :is(p, li)")

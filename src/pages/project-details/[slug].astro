@@ -1,11 +1,8 @@
 ---
 import { getCollection, getEntry } from "astro:content";
 
-import GovernmentHeader from "../../components/GovernmentHeader.astro";
 import PermitCard from "../../components/PermitCard.astro";
 import ProjectTypeBadge from "../../components/ProjectTypeBadge.astro";
-import SiteFooter from "../../components/SiteFooter.astro";
-import SiteNav from "../../components/SiteNav.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { slugify } from "../../utils/slugify";
 
@@ -31,8 +28,6 @@ const { data } = projectDetailsPage;
   title={`${project.name} | ${data.metadata.title}`}
   description={data.metadata.description}
 >
-  <GovernmentHeader />
-  <SiteNav hideAbout={true} />
   <main id="main-content">
     <section class="section section-tinted" aria-labelledby="project-title">
       <div class="grid-container">
@@ -71,7 +66,6 @@ const { data } = projectDetailsPage;
       </div>
     </section>
   </main>
-  <SiteFooter />
 </BaseLayout>
 
 <style>

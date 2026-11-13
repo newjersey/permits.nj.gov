@@ -1,0 +1,37 @@
+---
+import { slugify } from "../utils/slugify";
+import Heading from "./Heading.astro";
+
+interface Props {
+  content: {
+    title: string;
+    body?: string;
+  };
+  variant: "light" | "dark";
+  id?: string;
+}
+
+const { content, id, variant } = Astro.props;
+const headingId = id ?? slugify(content.title);
+---
+
+<section
+  class:list={["section", { "section-tinted": variant === "dark" }]}
+  aria-labelledby={headingId}
+>
+  <div class="grid-container">
+    <Heading level={2} class="section-heading" id={headingId}>{content.title}</Heading>
+    {content.body && <div class="section-intro section-body" set:html={content.body} />}
+    <slot />
+  </div>
+</section>
+
+<style>
+.section-body > :global(*) {
+  margin-block: 0;
+}
+
+.section-body > :global(* + *) {
+  margin-block-start: 1rem;
+}
+</style>

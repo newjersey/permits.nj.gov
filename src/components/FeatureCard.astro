@@ -14,17 +14,19 @@ const { image, imageAlt, title, description, headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}` as const;
 ---
 
-<div class="feature-card">
-  <Image
-    src={image}
-    alt={imageAlt}
-    widths={[320, 640]}
-    sizes="(max-width: 63.99rem) 100vw, 20rem"
-    loading="lazy"
-  />
-  <Heading class="feature-card-title">{title}</Heading>
-  <p class="feature-card-description text-body">{description}</p>
-</div>
+<li>
+  <div class="feature-card">
+    <Image
+      src={image}
+      alt={imageAlt}
+      widths={[320, 640]}
+      sizes="(max-width: 63.99rem) 100vw, 20rem"
+      loading="lazy"
+    />
+    <Heading class="feature-card-title">{title}</Heading>
+    <p class="feature-card-description text-body">{description}</p>
+  </div>
+</li>
 
 <style>
 .feature-card {

@@ -30,31 +30,31 @@
     "steps": [
       {
         "title": "Each project has its own page",
-        "description": "The dashboard groups each project's permits by agency. This lets applicants easily track their whole project in one place."
+        "body": "The dashboard groups each project's permits by agency. This lets applicants easily track their whole project in one place."
       },
       {
         "title": "Each permit shows its step",
-        "description": "Every permit shows current and completed steps, with a plain-language note on what each step mean."
+        "body": "Every permit shows current and completed steps, with a plain-language note on what each step mean."
       },
       {
         "title": "A permit appears once for the agency that has the application",
-        "description": "The dashboard doesn't predict which permits a project will need. It shows the permits that a project has applied for."
+        "body": "The dashboard doesn't predict which permits a project will need. It shows the permits that a project has applied for."
       },
       {
         "title": "Applicants stay with the agencies",
-        "description": "Projects still file and pay for permits with each agency on their existing systems. The dashboard tracks agency permit reviews, but doesn’t replace agency permit software."
+        "body": "Projects still file and pay for permits with each agency on their existing systems. The dashboard tracks agency permit reviews, but doesn’t replace agency permit software."
       },
       {
         "title": "Agency staff keep it current",
-        "description": "Staff update the status of each permit as it moves forward."
+        "body": "Staff update the status of each permit as it moves forward."
       },
       {
         "title": "Everyone sees the same record",
-        "description": "Applicants, agencies, and the Governor's Office all use the same record. When one person updates a permit, everyone gets the same information."
+        "body": "Applicants, agencies, and the Governor's Office all use the same record. When one person updates a permit, everyone gets the same information."
       },
       {
         "title": "Comments show whose turn it is",
-        "description": "Comments on each permit show what the agency needs. When an applicant needs to respond, they get an email and an alert in their dashboard."
+        "body": "Comments on each permit show what the agency needs. When an applicant needs to respond, they get an email and an alert in their dashboard."
       }
     ],
     "disclaimer": "Being on the dashboard doesn't guarantee an outcome. It doesn't give a project any legal right or any preference in review. Every permit must still meet standard requirements."

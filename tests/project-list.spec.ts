@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { projectDetailsPage } from "./helpers/content";
 import { firstProject, projects } from "./helpers/projects";
 
 // Project rows are the ones with a row header (the project name). This also skips the column-header
@@ -21,8 +22,10 @@ test.beforeEach(async ({ page }) => {
 test("renders one row per project in data order", async ({ page }) => {
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumbs" });
   await expect(breadcrumb.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText("2026 Pilot Projects");
-  await expect(page.getByRole("heading", { level: 1, name: "2026 Pilot Projects" })).toBeVisible();
+  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(projectDetailsPage.title);
+  await expect(
+    page.getByRole("heading", { level: 1, name: projectDetailsPage.title }),
+  ).toBeVisible();
 
   const rows = projectRows(page);
   await expect(rows).toHaveCount(projects.length);
@@ -38,7 +41,7 @@ test("renders one row per project in data order", async ({ page }) => {
     useInnerText: true,
   });
 
-  const list = page.getByRole("region", { name: "2026 Pilot Projects" });
+  const list = page.getByRole("region", { name: projectDetailsPage.title });
   await expect(list).not.toContainText("Approved");
   await expect(list).not.toContainText("In Review");
   await expect(page.getByRole("link", { name: "Return to top" })).toHaveCount(0);

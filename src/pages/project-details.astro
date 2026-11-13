@@ -1,10 +1,7 @@
 ---
 import { getCollection, getEntry } from "astro:content";
 
-import GovernmentHeader from "../components/GovernmentHeader.astro";
 import ProjectListSection from "../components/ProjectListSection.astro";
-import SiteFooter from "../components/SiteFooter.astro";
-import SiteNav from "../components/SiteNav.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const projectDetailsPage = await getEntry("projectDetailsPage", "page");
@@ -18,10 +15,7 @@ const { data } = projectDetailsPage;
 ---
 
 <BaseLayout title={data.metadata.title} description={data.metadata.description}>
-  <GovernmentHeader />
-  <SiteNav />
   <main id="main-content">
     <ProjectListSection content={data} projects={projects} />
   </main>
-  <SiteFooter showReturnToTop={false} />
 </BaseLayout>

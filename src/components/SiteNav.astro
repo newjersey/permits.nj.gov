@@ -4,10 +4,6 @@ import { getEntry } from "astro:content";
 import closeIconRaw from "../assets/icons/close.svg?raw";
 import menuIconRaw from "../assets/icons/menu.svg?raw";
 
-interface Props {
-  hideAbout?: boolean;
-}
-
 const config = await getEntry("siteNav", "site-nav");
 
 if (!config) {

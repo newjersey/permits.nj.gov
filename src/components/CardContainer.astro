@@ -1,0 +1,54 @@
+---
+interface Props {
+  columns?: 2 | 3 | 4;
+  "aria-labelledby"?: string;
+  class?: string;
+}
+
+const { columns = 4, "aria-labelledby": labelledBy, class: className } = Astro.props;
+---
+
+<ul
+  class:list={["card-container", `card-container--${columns}`, className]}
+  aria-labelledby={labelledBy}
+>
+  <slot />
+</ul>
+
+<style>
+.card-container {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0;
+}
+
+.card-container--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card-container--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card-container--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 63.99rem) {
+  .card-container--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-container--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
