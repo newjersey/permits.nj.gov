@@ -24,13 +24,13 @@ const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
 
     <ul class="news-list" id="news-list">
       {items.map(({ data: item }) => (
-        <li class="news-card">
-          <Card
-            label={item.label}
-            title={item.title}
-            cta={{ label: news.learnMoreLabel, href: item.href }}
-          />
-        </li>
+        <Card
+          class="news-card"
+          variant="cool-indigo"
+          label={item.label}
+          title={item.title}
+          cta={{ label: news.learnMoreLabel, href: item.href }}
+        />
       ))}
     </ul>
 
@@ -121,7 +121,7 @@ for (const container of document.querySelectorAll<HTMLElement>("[data-news]")) {
 
 <style>
 .news {
-  padding-block: 2.5rem 5rem;
+  padding-block: 2.5rem;
 }
 
 .news-heading {
@@ -137,7 +137,7 @@ for (const container of document.querySelectorAll<HTMLElement>("[data-news]")) {
   list-style: none;
 }
 
-.news-card[hidden] {
+.news-list :global(.news-card[hidden]) {
   display: none;
 }
 
@@ -159,13 +159,13 @@ for (const container of document.querySelectorAll<HTMLElement>("[data-news]")) {
 
 .usa-pagination .usa-pagination__link,
 .usa-pagination .usa-pagination__button {
-  color: var(--color-navy);
+  color: var(--color-indigo-80v);
 }
 
 .usa-pagination .usa-pagination__button.usa-current,
 .usa-pagination .usa-pagination__button.usa-current:hover {
   color: var(--color-white);
-  background: var(--color-navy);
+  background: var(--color-indigo-80v);
 }
 
 @media (max-width: 39.99rem) {

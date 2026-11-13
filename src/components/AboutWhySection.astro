@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
+import Card from "./Card.astro";
+import CardContainer from "./CardContainer.astro";
 import ExternalLink from "./ExternalLink.astro";
-import GoalCard from "./GoalCard.astro";
 import Heading from "./Heading.astro";
 
 type Props = CollectionEntry<"aboutPage">["data"]["why"];
@@ -20,13 +21,9 @@ const { title, eo5Paragraph, paragraph, goalsTitle, goals } = Astro.props;
     </p>
     <p class="usa-prose why-body">{paragraph}</p>
     <h3 class="why-goals__title" id="why-goals-title">{goalsTitle}</h3>
-    <ul class="why-goals" aria-labelledby="why-goals-title">
-      {goals.map((goal, i) => (
-        <li>
-          <GoalCard number={i + 1} label={goal} />
-        </li>
-      ))}
-    </ul>
+    <CardContainer aria-labelledby="why-goals-title">
+      {goals.map((goal, i) => <Card variant="cool-indigo" number={i + 1} title={goal} />)}
+    </CardContainer>
   </div>
 </section>
 
@@ -47,20 +44,5 @@ const { title, eo5Paragraph, paragraph, goalsTitle, goals } = Astro.props;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.35;
-}
-
-.why-goals {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-@media (max-width: 39.99rem) {
-  .why-goals {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

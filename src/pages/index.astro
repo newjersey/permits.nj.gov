@@ -3,11 +3,8 @@ import { getCollection, getEntry } from "astro:content";
 
 import DashboardAtWorkSection from "../components/DashboardAtWorkSection.astro";
 import FeaturesSection from "../components/FeaturesSection.astro";
-import GovernmentHeader from "../components/GovernmentHeader.astro";
 import HeroSection from "../components/HeroSection.astro";
 import NewsSection from "../components/NewsSection.astro";
-import SiteFooter from "../components/SiteFooter.astro";
-import SiteNav from "../components/SiteNav.astro";
 import UpdatesSection from "../components/UpdatesSection.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -22,8 +19,6 @@ const { data } = page;
 ---
 
 <BaseLayout title={data.metadata.title} description={data.metadata.description}>
-  <GovernmentHeader />
-  <SiteNav />
   <main id="main-content">
     <HeroSection hero={data.hero} align="center" />
     <FeaturesSection features={data.features} />
@@ -31,5 +26,4 @@ const { data } = page;
     <UpdatesSection updates={data.updates} />
     <NewsSection news={data.news} items={news} />
   </main>
-  <SiteFooter />
 </BaseLayout>

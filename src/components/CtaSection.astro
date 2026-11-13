@@ -1,0 +1,38 @@
+---
+import ArrowRightIcon from "../assets/icons/arrow-right.svg";
+import { slugify } from "../utils/slugify";
+import CtaBanner from "./CtaBanner.astro";
+
+interface Props {
+  content: {
+    title: string;
+    body?: string;
+    cta: { label: string; href: string };
+    disclaimer?: string;
+  };
+  variant: "light" | "dark";
+  headingLevel?: 2 | 3 | 4;
+  large?: boolean;
+  id?: string;
+}
+
+const { content, id, variant, headingLevel = 2, large = false } = Astro.props;
+const headingId = id ?? slugify(content.title);
+---
+
+<section
+  class:list={["section", "cta-section", { "section-tinted": variant === "dark" }]}
+  aria-labelledby={headingId}
+>
+  <div class="grid-container">
+    <CtaBanner content={content} headingLevel={headingLevel} large={large} id={headingId}>
+      <slot name="icon" slot="icon"><ArrowRightIcon /></slot>
+    </CtaBanner>
+  </div>
+</section>
+
+<style>
+.cta-section {
+  padding-block: 5rem;
+}
+</style>

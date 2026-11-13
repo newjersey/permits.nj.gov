@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { about, home } from "./helpers/content";
 import { firstProject } from "./helpers/projects";
 
 // Local-only refactor guard: screenshots render differently on macOS and the Linux CI runner.
@@ -74,7 +75,7 @@ test("mobile nav menu open", { tag: "@visual" }, async ({ page }) => {
 
 test("about timeline on its last step", { tag: "@visual" }, async ({ page }) => {
   await open(page, "/about");
-  const section = page.getByRole("region", { name: "How the dashboard works" });
+  const section = page.getByRole("region", { name: about.howItWorks.title });
   await settleAssets(page);
 
   await section.getByRole("tab").last().click();
@@ -85,17 +86,17 @@ test("about timeline on its last step", { tag: "@visual" }, async ({ page }) => 
 
 test("keyboard focus rings", { tag: "@visual" }, async ({ page }) => {
   await open(page, "/");
-  const hero = page.getByRole("region", { name: /Permits from 3 state agencies/ });
+  const hero = page.getByRole("region", { name: home.hero.title });
   await settleAssets(page);
 
-  await keyboardFocus(page, hero.getByRole("link", { name: "About the Permitting Dashboard" }));
+  await keyboardFocus(page, hero.getByRole("link", { name: home.hero.primaryCta.label }));
   await expect(hero).toHaveScreenshot("focus-hero-primary.png");
 
-  await keyboardFocus(page, hero.getByRole("link", { name: "Explore project details" }));
+  await keyboardFocus(page, hero.getByRole("link", { name: home.hero.secondaryCta.label }));
   await expect(hero).toHaveScreenshot("focus-hero-secondary.png");
 
   await open(page, "/about");
-  const timeline = page.getByRole("region", { name: "How the dashboard works" });
+  const timeline = page.getByRole("region", { name: about.howItWorks.title });
   await settleAssets(page);
 
   await keyboardFocus(page, timeline.getByRole("tab").first());

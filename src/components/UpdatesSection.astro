@@ -1,6 +1,5 @@
 ---
 import MailOutlineIcon from "../assets/icons/mail-outline.svg";
-import updatesImage from "../assets/images/sign-up-card.png";
 import CtaBanner from "./CtaBanner.astro";
 import Heading from "./Heading.astro";
 
@@ -17,7 +16,7 @@ const { updates } = Astro.props;
 
 <section class="section updates" aria-labelledby="updates-title">
   <div class="grid-container">
-    <CtaBanner backgroundImage={updatesImage} cta={updates.cta}>
+    <CtaBanner cta={updates.cta}>
       <Heading level={2} id="updates-title" color="light" class="updates-title"
         >{updates.title}</Heading
       >

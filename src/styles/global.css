@@ -1,5 +1,4 @@
 :root {
-  --color-navy: #1f2055;
   --color-light-blue: #a2afe8;
   --color-tint: #eeeefe;
   --color-primary: #4866ff;
@@ -78,7 +77,7 @@ body {
 .section-heading {
   max-width: 44rem;
   margin-block: 0 1.5rem;
-  color: var(--color-navy);
+  color: var(--color-indigo-80v);
   font-size: 2.5rem;
   line-height: 1.2;
 }

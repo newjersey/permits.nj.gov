@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import ctaImage from "../assets/images/cta-card.png";
+import CardContainer from "./CardContainer.astro";
 import CtaBanner from "./CtaBanner.astro";
 import FeatureCard from "./FeatureCard.astro";
 
@@ -19,19 +19,17 @@ const { features } = Astro.props;
     <h2 class="section-heading features-heading" id="features-title">{features.title}</h2>
     <p class="section-intro">{features.description}</p>
 
-    <ul class="feature-cards">
+    <CardContainer columns={3} class="feature-cards">
       {features.cards.map((card) => (
-        <li>
-          <FeatureCard
-            image={card.image}
-            imageAlt={card.imageAlt}
-            title={card.title}
-            description={card.description}
-          />
-        </li>
+        <FeatureCard
+          image={card.image}
+          imageAlt={card.imageAlt}
+          title={card.title}
+          description={card.description}
+        />
       ))}
-    </ul>
-    <CtaBanner backgroundImage={ctaImage} cta={features.callout.cta}>
+    </CardContainer>
+    <CtaBanner cta={features.callout.cta}>
       <p class="callout-text">{features.callout.text}</p>
     </CtaBanner>
   </div>
@@ -46,13 +44,8 @@ const { features } = Astro.props;
   color: var(--color-indigo-80v);
 }
 
-.feature-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+.features :global(.feature-cards) {
   margin-block: 3rem;
-  padding: 0;
-  list-style: none;
 }
 
 .callout-text {
@@ -61,12 +54,6 @@ const { features } = Astro.props;
   font-size: 1.75rem;
   font-weight: 500;
   line-height: 1.3;
-}
-
-@media (max-width: 63.99rem) {
-  .feature-cards {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 39.99rem) {

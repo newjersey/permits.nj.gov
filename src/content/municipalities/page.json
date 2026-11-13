@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "title": "Help make New Jersey a better place to build | NJ Permitting Dashboard",
+    "description": "Join a small group of New Jersey municipalities working with the State to streamline local permitting."
+  },
+  "hero": {
+    "title": "Help make New Jersey a better place to build",
+    "body": [
+      "Join a small group of municipalities working with the State to streamline local permitting. Participating municipalities get free technical assistance from process improvement experts at the New Jersey Innovation Authority.",
+      "Together, we’ll investigate what slows local permitting and what already works well. We also want to learn where the State can help and where its rules get in the way.",
+      "The end goal is better permitting experiences for residents and small businesses. We’ll also create a best practices curriculum that can improve results across the state."
+    ],
+    "primaryCta": {
+      "label": "Tell us you’re interested",
+      "href": "https://forms.cloud.microsoft/g/bhYZY9PxUK"
+    }
+  },
+  "aboutYourExperience": {
+    "title": "Eligible municipalities",
+    "body": "Any New Jersey municipality can apply. We want to hear from the people who run permitting in your municipality, including:\n\n- Construction officials and permit staff\n- Mayors, business administrators, and municipal clerks\n- Municipalities that share a construction office with other municipalities\n- Municipalities that use any permit system, including paper\n- Municipalities that are already in a State program, like NJ HOMES\n\nNot sure you’re the right person? Submit the form to tell us you’re interested. We’ll work with you to bring in the right people from your municipality.\n\nQuestions? Email [permits@nj.gov](mailto:permits@nj.gov)."
+  },
+  "readyToHelp": {
+    "title": "Ready to help improve permitting in New Jersey?",
+    "body": "Tell us you’re interested in participating. Fill out a short form with your municipality’s name and how to reach you. It takes about 2 minutes and doesn’t commit your municipality to anything. Once you submit the form, we’ll contact you to answer your questions and learn more about you.\n\nQuestions? Email [permits@nj.gov](mailto:permits@nj.gov).",
+    "cta": {
+      "label": "Submit your interest",
+      "href": "https://forms.cloud.microsoft/g/bhYZY9PxUK"
+    },
+    "disclaimer": "Participation in the survey does not create an obligation for the State, its instrumentalities, or affiliated entities."
+  },
+  "learnTogether": {
+    "title": "What we’ll learn together",
+    "body": "The Governor’s Office, the Permitting Governing Council, the New Jersey Innovation Authority, and the Department of Community Affairs (DCA) are partnering with New Jersey municipalities to identify \"smart permitting\" best practices.\n\nOur goal is to build a technical assistance program and best practices curriculum that helps municipalities put them into action. \n\nTogether we will learn:",
+    "cards": [
+      {
+        "title": "How permitting really works in your community",
+        "body": "Our technical assistance team will walk through your permit process with your staff, from the first application to final approval. We’ll see what’s working and where things get stuck."
+      },
+      {
+        "title": "What sets best practice communities apart",
+        "body": "We’ll define local permitting best practices, and create frameworks that work for different-sized offices."
+      },
+      {
+        "title": "How the State can help",
+        "body": "Participants will tell us which State rules, processes, and programs are barriers and what support would make the biggest difference."
+      }
+    ]
+  },
+  "benefits": {
+    "title": "What participating municipalities get",
+    "cards": [
+      {
+        "title": "Support from a technical assistance team.",
+        "body": "Work with experts who have helped State agencies map their permitting processes. The team will spend a few days shadowing your staff to understand current processes, barriers, and ideas for improvement."
+      },
+      {
+        "title": "A clear map of your own permit process.",
+        "body": "Understand every step, handoff, workaround in your office, and where permits wait the longest."
+      },
+      {
+        "title": "Recommendations you can act on right away.",
+        "body": "Get practical recommendations that come from your own staff and the people who apply in your municipality. These are changes within your control."
+      },
+      {
+        "title": "A say in helping the State define best practices.",
+        "body": "Help shape the State’s vision for best practices. Participating municipalities help make sure best practice recommendations fit how local offices really work."
+      }
+    ]
+  },
+  "whatToExpect": {
+    "title": "Timeline",
+    "steps": [
+      {
+        "title": "Tell us you’re interested",
+        "body": "Tell us your municipality and how to reach you. The application takes about 2 minutes to complete."
+      },
+      {
+        "title": "Have a first conversation",
+        "body": "We’ll reach out to set up a short call, answer your questions, and hear what matters to your municipality."
+      },
+      {
+        "title": "Apply in December 2026",
+        "body": "If your municipality wants to participate, we’ll send you a short application about your permitting office. You’ll share details like staff size, the permit system you use, how many permits you handle, and answer questions around what success looks like to you."
+      },
+      {
+        "title": "Get selected",
+        "body": "We’ll pick up to 10 municipalities of different sizes from different parts of the state to participate."
+      },
+      {
+        "title": "Start technical assistance in January 2027",
+        "body": "Our technical assistance team will spend a few days with your staff as they work on real permits. We’ll also talk with people who apply for permits in your municipality, like homeowners, contractors, builders, and design professionals."
+      }
+    ]
+  },
+  "signUp": {
+    "title": "Apply to help improve permitting in New Jersey",
+    "body": "Tell us you’re interested in participating. Fill out a short form with your municipality’s name and how to reach you. It takes about 2 minutes and doesn’t commit your municipality to anything. Once you submit the form, we’ll contact you to answer your questions and learn more about you.\n\nQuestions? Email [permits@nj.gov](mailto:permits@nj.gov).",
+    "cta": {
+      "label": "Sign up to learn more",
+      "href": "https://forms.cloud.microsoft/g/bhYZY9PxUK"
+    },
+    "disclaimer": "Participation in the survey does not create an obligation for the State, its instrumentalities, or affiliated entities."
+  }
+}

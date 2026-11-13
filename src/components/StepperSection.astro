@@ -1,0 +1,358 @@
+---
+import ArrowRightIcon from "../assets/icons/arrow-right.svg";
+import indigoSectionBg from "../assets/images/indigo-section.png";
+import { slugify } from "../utils/slugify";
+import Heading from "./Heading.astro";
+
+interface Props {
+  content: {
+    title: string;
+    body?: string;
+    steps: { title: string; body: string }[];
+    disclaimer?: string;
+  };
+  id?: string;
+}
+
+const { content, id } = Astro.props;
+const headingId = id ?? slugify(content.title);
+---
+
+<section
+  class="section stepper-section"
+  aria-labelledby={headingId}
+  style={`background-image: url('${indigoSectionBg.src}')`}
+>
+  <div class="grid-container">
+    <Heading level={2} id={headingId} color="light">{content.title}</Heading>
+    {content.body && <div class="stepper-section__body" set:html={content.body} />}
+
+    <div class="stepper-timeline" role="tablist" aria-labelledby={headingId}>
+      {content.steps.map((step, i) => (
+        <button
+          type="button"
+          role="tab"
+          class:list={["stepper-timeline__step", { "is-active": i === 0 }]}
+          aria-selected={i === 0 ? "true" : "false"}
+          aria-controls={`${headingId}-panel-${i}`}
+          id={`${headingId}-tab-${i}`}
+          tabindex={i === 0 ? 0 : -1}
+          data-step={i}
+        >
+          <span class="stepper-timeline__dot">{String(i + 1).padStart(2, "0")}</span>
+          <span class="stepper-timeline__label">{step.title}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="stepper-panels">
+      {content.steps.map((step, i) => (
+        <div
+          role="tabpanel"
+          id={`${headingId}-panel-${i}`}
+          aria-labelledby={`${headingId}-tab-${i}`}
+          class="stepper-panel"
+          hidden={i !== 0 ? true : undefined}
+        >
+          <div class="stepper-card">
+            <span class="stepper-card__number">{String(i + 1).padStart(2, "0")}</span>
+            <div class="stepper-card__content">
+              <h3 class="stepper-card__title">{step.title}</h3>
+              <div class="stepper-card__description" set:html={step.body} />
+            </div>
+            <div class="stepper-card__nav">
+              <button
+                type="button"
+                class="stepper-card__nav-btn"
+                data-direction="prev"
+                aria-label="Previous step"
+                disabled={i === 0 ? true : undefined}
+              >
+                <ArrowRightIcon />
+              </button>
+              <button
+                type="button"
+                class="stepper-card__nav-btn"
+                data-direction="next"
+                aria-label="Next step"
+                disabled={i === content.steps.length - 1 ? true : undefined}
+              >
+                <ArrowRightIcon />
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {content.disclaimer && <p class="stepper-section__disclaimer">{content.disclaimer}</p>}
+  </div>
+</section>
+
+<script>
+document.querySelectorAll<HTMLElement>(".stepper-section").forEach((section) => {
+  const tabs = Array.from(section.querySelectorAll<HTMLElement>(".stepper-timeline__step"));
+  const panels = Array.from(section.querySelectorAll<HTMLElement>(".stepper-panel"));
+
+  function showStep(index: number) {
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index;
+    });
+    tabs.forEach((tab, i) => {
+      tab.classList.toggle("is-active", i === index);
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+    });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => showStep(i));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && i < tabs.length - 1) {
+        tabs[i + 1].focus();
+        showStep(i + 1);
+      } else if (e.key === "ArrowLeft" && i > 0) {
+        tabs[i - 1].focus();
+        showStep(i - 1);
+      }
+    });
+  });
+
+  section.querySelectorAll<HTMLButtonElement>(".stepper-card__nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = btn.closest<HTMLElement>(".stepper-panel");
+      if (!panel) return;
+      const currentIndex = panels.indexOf(panel);
+      const next = btn.dataset.direction === "next" ? currentIndex + 1 : currentIndex - 1;
+      if (next >= 0 && next < panels.length) showStep(next);
+    });
+  });
+});
+</script>
+
+<style>
+.stepper-section {
+  background-color: var(--color-indigo-80v);
+  background-size: cover;
+  background-position: center;
+  padding-block: 4rem;
+  margin-bottom: 2.5rem;
+}
+
+.stepper-section__body {
+  max-width: 40rem;
+  margin-block: 1em 0;
+  color: var(--color-gray-cool-10);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.stepper-section__body > :global(*),
+.stepper-card__description > :global(*) {
+  margin-block: 0;
+}
+
+.stepper-section__body > :global(* + *),
+.stepper-card__description > :global(* + *) {
+  margin-block-start: 1rem;
+}
+
+.stepper-section__disclaimer {
+  max-width: 40rem;
+  margin: 3.5rem 0 0;
+  color: var(--color-gray-cool-20);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Timeline */
+.stepper-timeline {
+  --dot-size: 2.75rem;
+  --line-thickness: 0.375rem;
+
+  display: flex;
+  margin-top: 2.5rem;
+  padding-bottom: 1rem;
+}
+
+.stepper-timeline__step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 0 1.5rem 0 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+/* "timeline" connectors */
+.stepper-timeline__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--dot-size) - var(--line-thickness)) / 2);
+  left: var(--dot-size);
+  right: 0;
+  height: var(--line-thickness);
+  background: var(--color-light-blue);
+}
+
+.stepper-timeline__dot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border: 4px solid var(--color-light-blue);
+  border-radius: 50%;
+  color: var(--color-light-blue);
+  font-size: 1rem;
+}
+
+.stepper-timeline__step.is-active .stepper-timeline__dot {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-indigo-80v);
+  font-weight: 700;
+}
+
+.stepper-timeline__label {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-indigo-20v);
+}
+
+.stepper-timeline__step.is-active .stepper-timeline__label {
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.stepper-timeline__step:focus-visible .stepper-timeline__dot {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+/* Step card */
+.stepper-card {
+  border-radius: 0.75rem;
+  padding: 2.5rem 5.75rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 1rem;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--color-indigo-70v);
+}
+
+.stepper-card__number {
+  align-self: start;
+  font-family: var(--font-sans);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--color-indigo-20v);
+  line-height: 1;
+}
+
+.stepper-card__content {
+  max-width: 31rem;
+}
+
+.stepper-card__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0 0 0.5rem;
+}
+
+.stepper-card__description {
+  color: var(--color-gray-cool-20);
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.stepper-card__nav {
+  display: flex;
+  align-self: start;
+  gap: 1rem;
+}
+
+.stepper-card__nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-white);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.stepper-card__nav-btn:hover:not(:disabled) {
+  background: var(--color-white);
+  color: var(--color-indigo-80v);
+}
+
+.stepper-card__nav-btn:focus-visible {
+  outline: 0.25rem solid var(--color-light-blue);
+  outline-offset: 0.25rem;
+}
+
+.stepper-card__nav-btn[data-direction="prev"] :global(svg) {
+  transform: rotate(180deg);
+}
+
+.stepper-card__nav-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 63.99rem) {
+  .stepper-timeline {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stepper-timeline__step {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .stepper-timeline__step:not(:last-child)::before {
+    display: none;
+  }
+
+  .stepper-card {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 2.5rem;
+  }
+
+  .stepper-card__title {
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .stepper-card__description {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .stepper-card__nav {
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+}
+</style>

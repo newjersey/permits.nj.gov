@@ -4,31 +4,50 @@ import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
   title: string;
+  variant: "white" | "cool-indigo";
+  number?: number;
   label?: string;
+  body?: string;
   headingLevel?: 2 | 3 | 4;
   cta?: { label: string; href: string };
+  large?: boolean;
+  class?: string;
 }
 
-const { title, label, headingLevel = 3, cta } = Astro.props;
+const {
+  title,
+  variant,
+  number,
+  label,
+  body,
+  headingLevel = 3,
+  cta,
+  large = false,
+  class: className,
+} = Astro.props;
 const Heading = `h${headingLevel}` as const;
 ---
 
-<div class="card">
-  {label && <p class="card-label">{label}</p>}
-  <Heading class="card-title">{title}</Heading>
-  <slot />
-  {cta && (
-    <ExternalLink
-      class="usa-button button-with-icon card-button"
-      href={cta.href}
-      newTab={cta.href.startsWith("http")}
-    >
-      {cta.label}
-      <span class="usa-sr-only">: {title}</span>
-      <ArrowRightIcon />
-    </ExternalLink>
-  )}
-</div>
+<li class={className}>
+  <div class:list={["card", `card--${variant}`]}>
+    {number !== undefined && <span class="card-number">{number}</span>}
+    {label && <p class="card-label">{label}</p>}
+    <Heading class:list={["card-title", { "card-title--large": large }]}>{title}</Heading>
+    {body && <div class="card-body" set:html={body} />}
+    <slot />
+    {cta && (
+      <ExternalLink
+        class="usa-button button-with-icon card-button"
+        href={cta.href}
+        newTab={cta.href.startsWith("http")}
+      >
+        {cta.label}
+        <span class="usa-sr-only">: {title}</span>
+        <ArrowRightIcon />
+      </ExternalLink>
+    )}
+  </div>
+</li>
 
 <style>
 .card {
@@ -38,7 +57,22 @@ const Heading = `h${headingLevel}` as const;
   height: 100%;
   padding: 1.5rem 1.25rem;
   border-radius: 0.5rem;
+}
+
+.card--cool-indigo {
   background: var(--color-indigo-cool-10);
+}
+
+.card--white {
+  background: var(--color-white);
+}
+
+.card-number {
+  margin-bottom: 1rem;
+  color: var(--color-primary);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .card-label {
@@ -49,9 +83,34 @@ const Heading = `h${headingLevel}` as const;
 
 .card-title {
   margin-block: 0 1.5rem;
-  color: var(--color-navy);
+  color: var(--color-indigo-80v);
   font-size: 1.125rem;
   line-height: 1.35;
+}
+
+.card-title--large {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.card-body {
+  margin: 0 0 1.5rem;
+  color: var(--color-gray-70);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.card-body > :global(*) {
+  margin-block: 0;
+}
+
+.card-body > :global(* + *) {
+  margin-block-start: 1rem;
+}
+
+.card-title:last-child,
+.card-body:last-child {
+  margin-bottom: 0;
 }
 
 .card :global(.card-button) {
@@ -60,7 +119,7 @@ const Heading = `h${headingLevel}` as const;
 
 .card :global(.card-button),
 .card :global(.card-button:visited) {
-  background: var(--color-navy);
+  background: var(--color-indigo-80v);
 }
 
 .card :global(.card-button:hover) {

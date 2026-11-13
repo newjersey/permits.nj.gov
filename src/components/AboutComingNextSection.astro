@@ -28,15 +28,13 @@ const iconMap = {
     <p class="section-intro coming-next__intro">{intro}</p>
     <ul class="coming-next__grid">
       {items.map((item) => (
-        <li>
-          <FeatureCard
-            image={iconMap[item.icon as keyof typeof iconMap]}
-            imageAlt=""
-            title={item.title}
-            description={item.body}
-            headingLevel={3}
-          />
-        </li>
+        <FeatureCard
+          image={iconMap[item.icon as keyof typeof iconMap]}
+          imageAlt=""
+          title={item.title}
+          description={item.body}
+          headingLevel={3}
+        />
       ))}
     </ul>
   </div>

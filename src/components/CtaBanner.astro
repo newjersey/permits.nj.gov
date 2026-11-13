@@ -1,16 +1,28 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 
 import ArrowRightIcon from "../assets/icons/arrow-right.svg";
+import backgroundImage from "../assets/images/cta-card.png";
+import { slugify } from "../utils/slugify";
 import ExternalLink from "./ExternalLink.astro";
+import Heading from "./Heading.astro";
 
-interface Props {
-  backgroundImage: ImageMetadata;
-  cta: { label: string; href: string };
-}
+type Link = { label: string; href: string };
 
-const { backgroundImage, cta } = Astro.props;
+// Pass `content` to render a heading and body, or `cta` with your own markup in the default slot.
+type Props = {
+  headingLevel?: 2 | 3 | 4;
+  large?: boolean;
+  id?: string;
+} & (
+  | { content: { title: string; body?: string; cta: Link; disclaimer?: string }; cta?: never }
+  | { cta: Link; content?: never }
+);
+
+const { headingLevel = 2, large = false, id } = Astro.props;
+const content = Astro.props.content;
+const cta = Astro.props.content ? Astro.props.content.cta : Astro.props.cta;
+const headingId = content ? (id ?? slugify(content.title)) : id;
 ---
 
 <div class="cta-banner">
@@ -24,6 +36,17 @@ const { backgroundImage, cta } = Astro.props;
     />
   </div>
   <div class="background-content">
+    {content && (
+      <Heading
+        level={headingLevel}
+        id={headingId}
+        color="light"
+        class:list={["cta-banner-title", { "cta-banner-title--large": large }]}
+      >
+        {content.title}
+      </Heading>
+    )}
+    {content?.body && <div class="cta-banner-body" set:html={content.body} />}
     <slot />
     <ExternalLink
       class="usa-button primary-button button-with-icon cta-banner-button"
@@ -33,6 +56,7 @@ const { backgroundImage, cta } = Astro.props;
       {cta.label}
       <slot name="icon"><ArrowRightIcon /></slot>
     </ExternalLink>
+    {content?.disclaimer && <p class="cta-banner-disclaimer">{content.disclaimer}</p>}
   </div>
 </div>
 
@@ -43,7 +67,12 @@ const { backgroundImage, cta } = Astro.props;
   padding: 3rem 2.5rem;
   border-radius: 0.5rem;
   color: var(--color-white);
-  background: var(--color-navy);
+  background: var(--color-indigo-80v);
+}
+
+/* Space from content above, such as a section's body text. */
+:global(*) + .cta-banner {
+  margin-top: 3rem;
 }
 
 .cta-banner-media :global(img) {
@@ -52,6 +81,29 @@ const { backgroundImage, cta } = Astro.props;
 
 .cta-banner :global(.cta-banner-button) {
   margin-top: 2rem;
+}
+
+.cta-banner :global(.cta-banner-title) {
+  max-width: 34rem;
+}
+
+.cta-banner :global(.cta-banner-title--large) {
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.cta-banner-disclaimer {
+  max-width: unset;
+  margin: 1.5rem 0 0;
+  color: var(--color-gray-cool-20);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cta-banner-body :global(a),
+.cta-banner-body :global(a:visited),
+.cta-banner-body :global(a:hover) {
+  color: var(--color-white);
 }
 
 @media (max-width: 39.99rem) {

@@ -1,15 +1,11 @@
-import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { about, siteFooter } from "./helpers/content";
 
-const about = JSON.parse(
-  readFileSync(new URL("../src/content/about/page.json", import.meta.url), "utf8"),
-) as { howItWorks: { steps: unknown[] } };
-
-const stepCount = about.howItWorks.steps.length;
+const { steps } = about.howItWorks;
 
 const tabs = (page: Page) =>
-  page.getByRole("tablist", { name: "Dashboard steps" }).getByRole("tab");
+  page.getByRole("tablist", { name: about.howItWorks.title }).getByRole("tab");
 
 test.beforeEach(async ({ page }) => {
   await page.route(/googletagmanager\.com/, (route) => route.abort());
@@ -17,29 +13,25 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("renders every section of the about page", async ({ page }) => {
+  await expect(page.getByRole("heading", { level: 1, name: about.hero.title })).toBeVisible();
+
+  const why = page.getByRole("region", { name: about.why.title });
+  await expect(why.getByRole("link", { name: about.why.eo5Paragraph.linkLabel })).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 1, name: "About the New Jersey Permitting Dashboard" }),
-  ).toBeVisible();
+    why.getByRole("list", { name: about.why.goalsTitle }).getByRole("listitem"),
+  ).toHaveCount(about.why.goals.length);
 
-  const why = page.getByRole("region", { name: "Why we built the dashboard" });
-  await expect(why.getByRole("link", { name: /Executive Order 5/ })).toBeVisible();
-  await expect(
-    why
-      .getByRole("list", { name: "The Governor's Office is working toward 4 goals:" })
-      .getByRole("listitem"),
-  ).toHaveCount(4);
+  await expect(page.getByRole("region", { name: about.howItWorks.title })).toBeVisible();
+  await expect(tabs(page)).toHaveCount(steps.length);
 
-  await expect(page.getByRole("region", { name: "How the dashboard works" })).toBeVisible();
-  await expect(tabs(page)).toHaveCount(stepCount);
-
-  const howAdded = page.getByRole("region", { name: "How projects get added" });
+  const howAdded = page.getByRole("region", { name: about.howAdded.title });
   await expect(howAdded.getByRole("link")).toHaveCount(1);
 
-  const comingNext = page.getByRole("region", { name: "What's coming next" });
-  await expect(comingNext.getByRole("listitem")).toHaveCount(5);
+  const comingNext = page.getByRole("region", { name: about.comingNext.title });
+  await expect(comingNext.getByRole("listitem")).toHaveCount(about.comingNext.items.length);
 
-  await expect(page.getByRole("region", { name: "Get dashboard updates" })).toBeVisible();
-  await expect(page.getByRole("contentinfo")).toContainText("Permits.NJ.gov");
+  await expect(page.getByRole("region", { name: about.updates.title })).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toContainText(siteFooter.siteName);
 
   const images = page.locator("img").filter({ visible: true });
   for (let index = 0; index < (await images.count()); index += 1) {
@@ -65,15 +57,13 @@ test("timeline tabs switch the visible step", async ({ page }) => {
 
   await expect(stepTabs.first()).toHaveAttribute("aria-selected", "true");
   await expect(panels).toHaveCount(1);
-  await expect(panels).toContainText("Each project has its own page");
+  await expect(panels).toContainText(steps[0].title);
 
   await stepTabs.nth(2).click();
   await expect(stepTabs.nth(2)).toHaveAttribute("aria-selected", "true");
   await expect(stepTabs.first()).toHaveAttribute("aria-selected", "false");
   await expect(panels).toHaveCount(1);
-  await expect(panels).toContainText(
-    "A permit appears once for the agency that has the application",
-  );
+  await expect(panels).toContainText(steps[2].title);
 
   await page.keyboard.press("ArrowRight");
   await expect(stepTabs.nth(3)).toBeFocused();
