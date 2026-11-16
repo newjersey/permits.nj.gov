@@ -18,6 +18,7 @@ const { variant, href, newTab = false, class: className } = Astro.props;
   rel={newTab ? "noopener noreferrer" : undefined}
 >
   <slot />
+  {newTab && <span class="usa-sr-only"> (opens in new tab)</span>}
   <ArrowRightIcon />
 </a>
 
