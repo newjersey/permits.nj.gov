@@ -39,12 +39,20 @@ const paragraphs = Array.isArray(hero.body) ? hero.body : [hero.body];
     {(hero.primaryCta || hero.secondaryCta) && (
       <div class="hero__actions">
         {hero.primaryCta && (
-          <CtaButton variant="primary" href={hero.primaryCta.href}>
+          <CtaButton
+            variant="primary"
+            href={hero.primaryCta.href}
+            newTab={hero.primaryCta.href.startsWith("http")}
+          >
             {hero.primaryCta.label}
           </CtaButton>
         )}
         {hero.secondaryCta && (
-          <CtaButton variant="secondary" href={hero.secondaryCta.href}>
+          <CtaButton
+            variant="secondary"
+            href={hero.secondaryCta.href}
+            newTab={hero.secondaryCta.href.startsWith("http")}
+          >
             {hero.secondaryCta.label}
           </CtaButton>
         )}
