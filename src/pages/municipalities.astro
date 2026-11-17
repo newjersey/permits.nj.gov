@@ -1,9 +1,10 @@
 ---
 import { getEntry } from "astro:content";
+import ArrowRightIcon from "../assets/icons/arrow-right.svg";
 import Card from "../components/Card.astro";
 import CardContainer from "../components/CardContainer.astro";
-import CtaBanner from "../components/CtaBanner.astro";
 import CtaSection from "../components/CtaSection.astro";
+import ExternalLink from "../components/ExternalLink.astro";
 import HeroSection from "../components/HeroSection.astro";
 import Section from "../components/Section.astro";
 import StepperSection from "../components/StepperSection.astro";
@@ -22,7 +23,13 @@ const { data } = page;
   <main id="main-content">
     <HeroSection hero={data.hero} align="center" />
     <Section content={data.aboutYourExperience} variant="dark">
-      <CtaBanner content={data.readyToHelp} headingLevel={3} large />
+      <ExternalLink
+        class="usa-button primary-button button-with-icon cta-banner-button margin-top-2"
+        href={data.readyToHelp.cta.href}
+        newTab
+        >{data.readyToHelp.cta.label}<ArrowRightIcon /></ExternalLink
+      >
+      <!-- <CtaBanner content={data.readyToHelp} headingLevel={3} large /> -->
     </Section>
     <Section content={data.learnTogether} variant="light">
       <CardContainer columns={3}>
@@ -42,3 +49,9 @@ const { data } = page;
     <CtaSection content={data.signUp} variant="light" />
   </main>
 </BaseLayout>
+
+<style>
+:global(.margin-top-2) {
+  margin-top: 2rem;
+}
+</style>
