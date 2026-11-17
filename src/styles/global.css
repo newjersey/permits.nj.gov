@@ -118,7 +118,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 0;
+  /* Just enough to override .usa-button's right margin without blocking utility classes (e.g. .margin-top-4) */
+  margin-right: 0;
   font-size: 1rem;
   font-weight: 700;
   line-height: 1;
