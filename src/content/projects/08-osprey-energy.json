@@ -13,8 +13,8 @@
       "division": "Air, Energy & Material Sustainability",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "May 18, 2026" },
-        { "name": "Final Decision", "completedDate": "Jun 3, 2026" }
+        { "name": "Application", "completedDate": "2026-05-18" },
+        { "name": "Final Decision", "completedDate": "2026-06-03" }
       ]
     }
   ]

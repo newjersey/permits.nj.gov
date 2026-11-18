@@ -13,8 +13,8 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "Jun 8, 2023" },
-        { "name": "Final Decision", "completedDate": "Nov 8, 2023" }
+        { "name": "Application", "completedDate": "2023-06-08" },
+        { "name": "Final Decision", "completedDate": "2023-11-08" }
       ]
     },
     {
@@ -23,9 +23,9 @@
       "division": "Watershed & Land Management",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "Jun 19, 2026" },
-        { "name": "Completeness Review", "completedDate": "Jul 29, 2026" },
-        { "name": "Technical Review", "startedDate": "Jul 29, 2026" },
+        { "name": "Application", "completedDate": "2026-06-19" },
+        { "name": "Completeness Review", "completedDate": "2026-07-29" },
+        { "name": "Technical Review", "startedDate": "2026-07-29" },
         { "name": "Final Decision" }
       ]
     },
@@ -35,9 +35,9 @@
       "division": "Watershed & Land Management",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "Jun 19, 2026" },
-        { "name": "Completeness Review", "completedDate": "Jul 29, 2026" },
-        { "name": "Technical Review", "startedDate": "Jul 29, 2026" },
+        { "name": "Application", "completedDate": "2026-06-19" },
+        { "name": "Completeness Review", "completedDate": "2026-07-29" },
+        { "name": "Technical Review", "startedDate": "2026-07-29" },
         { "name": "Final Decision" }
       ]
     },
@@ -47,10 +47,10 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "Dec 4, 2025" },
-        { "name": "Completeness Review", "completedDate": "Dec 10, 2025" },
-        { "name": "Technical Review", "completedDate": "Jan 12, 2026" },
-        { "name": "Final Decision", "completedDate": "Jan 12, 2026" }
+        { "name": "Application", "completedDate": "2025-12-04" },
+        { "name": "Completeness Review", "completedDate": "2025-12-10" },
+        { "name": "Technical Review", "completedDate": "2026-01-12" },
+        { "name": "Final Decision", "completedDate": "2026-01-12" }
       ]
     },
     {
@@ -59,7 +59,7 @@
       "division": "Water Resources Management",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "Aug 5, 2026" },
+        { "name": "Application", "completedDate": "2026-08-05" },
         { "name": "Completeness Review" },
         { "name": "Technical Review" },
         { "name": "Final Decision" }

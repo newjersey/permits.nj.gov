@@ -13,8 +13,8 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "Apr 10, 2023" },
-        { "name": "Final Decision", "completedDate": "Feb 6, 2025" }
+        { "name": "Application", "completedDate": "2023-04-10" },
+        { "name": "Final Decision", "completedDate": "2025-02-06" }
       ]
     },
     {
@@ -23,7 +23,7 @@
       "division": "Watershed & Land Management",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "May 13, 2025" },
+        { "name": "Application", "completedDate": "2025-05-13" },
         { "name": "Completeness Review" },
         { "name": "Technical Review" },
         { "name": "Final Decision" }
@@ -35,9 +35,9 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "Nov 14, 2023" },
-        { "name": "Eligibility Review", "completedDate": "Nov 14, 2023" },
-        { "name": "Authorization Issued", "completedDate": "Nov 14, 2023" }
+        { "name": "Application", "completedDate": "2023-11-14" },
+        { "name": "Eligibility Review", "completedDate": "2023-11-14" },
+        { "name": "Authorization Issued", "completedDate": "2023-11-14" }
       ]
     },
     {
@@ -46,8 +46,8 @@
       "division": "Bureau of Major Access Permits",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "Dec 28, 2022" },
-        { "name": "Technical Review", "startedDate": "Sep 4, 2026" },
+        { "name": "Application", "completedDate": "2022-12-28" },
+        { "name": "Technical Review", "startedDate": "2026-09-04" },
         { "name": "Final Decision" }
       ]
     }

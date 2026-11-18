@@ -18,6 +18,8 @@
     "check:spelling": "cspell --no-progress --no-summary .",
     "lint": "biome lint .",
     "test": "playwright test",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
     "test:visual": "VISUAL=1 playwright test --grep @visual",
     "clean": "rm -rf dist .astro test-results playwright-report blob-report node_modules/.vite",
     "format": "biome format --write .",
@@ -33,7 +35,8 @@
     "cspell": "10.4.1",
     "husky": "9.1.7",
     "lint-staged": "17.6.0",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
