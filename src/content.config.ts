@@ -153,10 +153,13 @@ const permitStatusSchema = z.enum([
   "Pre-Application",
 ]);
 
+// Calendar days written as YYYY-MM-DD in content, parsed to a Date at midnight UTC.
+const contentDateSchema = z.iso.date().pipe(z.coerce.date());
+
 const permitStepSchema = z.object({
   name: z.string().min(1),
-  completedDate: z.string().optional(),
-  startedDate: z.string().optional(),
+  completedDate: contentDateSchema.optional(),
+  startedDate: contentDateSchema.optional(),
 });
 
 const projects = defineCollection({

@@ -27,7 +27,7 @@ This pull request resolves [PRMT-###](https://linear.app/innovation-authority/is
 - [ ] I have performed a self-review of my code
 - [ ] I have created and/or updated relevant documentation on the engineering documentation website
 - [ ] I have added the `pr-show` or `pr-review` label on GitHub to show or request reviews
-- [ ] I have run `pnpm check`, `pnpm build`, and `pnpm test`
+- [ ] I have run `pnpm check`, `pnpm test:unit`, `pnpm build`, and `pnpm test`
 
 ### Accessibility
 

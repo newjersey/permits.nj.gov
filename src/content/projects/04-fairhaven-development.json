@@ -13,8 +13,8 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "Jan 23, 2025" },
-        { "name": "Final Decision", "completedDate": "Mar 23, 2025" }
+        { "name": "Application", "completedDate": "2025-01-23" },
+        { "name": "Final Decision", "completedDate": "2025-03-23" }
       ]
     },
     {
@@ -23,11 +23,11 @@
       "division": "Watershed & Land Management",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "Oct 29, 2025" },
-        { "name": "Completeness Review", "completedDate": "Dec 12, 2025" },
-        { "name": "Technical Review", "startedDate": "" },
-        { "name": "Public Comment", "startedDate": "" },
-        { "name": "Final Decision", "startedDate": "" }
+        { "name": "Application", "completedDate": "2025-10-29" },
+        { "name": "Completeness Review", "completedDate": "2025-12-12" },
+        { "name": "Technical Review" },
+        { "name": "Public Comment" },
+        { "name": "Final Decision" }
       ]
     },
     {

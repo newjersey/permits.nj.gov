@@ -1,6 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
+import { formatDate, toIsoDate } from "../utils/date";
+
 interface Props {
   permit: CollectionEntry<"projects">["data"]["permits"][number];
 }
@@ -58,7 +60,9 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
               {date && (
                 <>
                   {" "}
-                  <span class="permit-step__when">{date}</span>
+                  <time class="permit-step__when" datetime={toIsoDate(date)}>
+                    {formatDate(date)}
+                  </time>
                 </>
               )}
             </p>

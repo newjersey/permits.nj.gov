@@ -13,8 +13,8 @@
       "division": "Bureau of Major Access Permits",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "Jan 12, 2023" },
-        { "name": "Technical Review", "startedDate": "Oct 2023" },
+        { "name": "Application", "completedDate": "2023-01-12" },
+        { "name": "Technical Review", "startedDate": "2023-10-01" },
         { "name": "Final Decision" }
       ]
     }
