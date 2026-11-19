@@ -20,10 +20,10 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
 
   <div class="usa-nav-container">
     <div class="usa-navbar">
-      <div class="display-flex flex-column">
+      <a class="site-nav__brand-container" href="/">
         <span class="site-nav__brand-label">{config.data.state}</span>
         <span class="site-nav__brand-name">{config.data.appName}</span>
-      </div>
+      </a>
       <button
         type="button"
         class="usa-menu-btn"
@@ -73,6 +73,12 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
 .usa-nav__primary > .usa-nav__primary-item > a:hover {
   background-color: var(--color-white-overlay);
   color: var(--color-white);
+}
+
+.site-nav__brand-container {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
 }
 
 @media (min-width: 64rem) {
