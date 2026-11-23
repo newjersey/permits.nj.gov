@@ -63,7 +63,7 @@ pnpm dev
 | `pnpm preview`     | Serve the production build locally                                                                                  |
 | `pnpm check`       | Run Biome, Astro type checking, and CSpell                                                                          |
 | `pnpm test`        | Run Playwright and axe tests against desktop, tablet, and mobile                                                    |
-| `pnpm test:unit`   | Run Vitest unit tests (`src/**/*.test.ts`); `pnpm test:unit:watch` reruns them on change                            |
+| `pnpm test:unit`   | Run Vitest unit tests; `pnpm test:unit:watch` reruns them on change                                                 |
 | `pnpm test:visual` | Compare screenshots against local baselines (local only; see [Visual regression checks](#visual-regression-checks)) |
 | `pnpm format`      | Format supported files with Biome                                                                                   |
 | `pnpm clean`       | Remove build output, test artifacts, and local caches                                                               |

@@ -6,11 +6,13 @@
   "category": "Housing",
   "location": "Monmouth County",
   "agencies": ["DEP"],
+  "depProjectId": "38056591",
   "permits": [
     {
       "name": "Freshwater Wetlands Letter of Interpretation",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "LLI260001",
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2026-04-24" },
@@ -21,6 +23,7 @@
       "name": "Flood Hazard Area Verifications",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "LUP260001",
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2026-05-28" },

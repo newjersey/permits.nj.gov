@@ -5,6 +5,6 @@ import { getViteConfig } from "astro/config";
 export default getViteConfig({
   test: {
     // Unit tests sit next to the code they cover. tests/ holds the Playwright suite.
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
   },
 });

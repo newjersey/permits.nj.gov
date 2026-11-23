@@ -6,11 +6,13 @@
   "category": "Housing",
   "location": "Cape May County",
   "agencies": ["DEP", "DOT"],
+  "depProjectId": "38067616",
   "permits": [
     {
       "name": "Freshwater Wetlands Letter of Interpretation",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "FWW250001",
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2025-01-23" },
@@ -21,6 +23,7 @@
       "name": "Water Quality Management Program Amendment",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "AMD250001",
       "status": "In Review",
       "steps": [
         { "name": "Application", "completedDate": "2025-10-29" },
