@@ -6,11 +6,13 @@
   "category": "Housing",
   "location": "Hunterdon County",
   "agencies": ["DEP", "DOT"],
+  "depProjectId": "38067544",
   "permits": [
     {
       "name": "Flood Hazard Area Individual Permit",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "LUP230001",
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2023-06-08" },
@@ -21,6 +23,7 @@
       "name": "Freshwater Wetlands General Permit",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "LUP260001",
       "status": "In Review",
       "steps": [
         { "name": "Application", "completedDate": "2026-06-19" },
@@ -33,6 +36,7 @@
       "name": "Freshwater Wetlands Transition Area Waiver",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "LUP260001",
       "status": "In Review",
       "steps": [
         { "name": "Application", "completedDate": "2026-06-19" },
@@ -45,6 +49,7 @@
       "name": "Major Technical Modification",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "FHA250001",
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2025-12-04" },
@@ -57,6 +62,7 @@
       "name": "Simplified Water Main Extension",
       "agency": "DEP",
       "division": "Water Resources Management",
+      "depActivityNumber": "WCP260003",
       "status": "In Review",
       "steps": [
         { "name": "Application", "completedDate": "2026-08-05" },

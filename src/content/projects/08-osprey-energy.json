@@ -6,11 +6,13 @@
   "category": "Energy",
   "location": "Atlantic County",
   "agencies": ["DEP", "DCA"],
+  "depProjectId": "38019167",
   "permits": [
     {
       "name": "Minor Disruption Permit",
       "agency": "DEP",
       "division": "Air, Energy & Material Sustainability",
+      "depActivityNumber": "LCB260001",
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2026-05-18" },

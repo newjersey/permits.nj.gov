@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { projectSchema } from "./schemas/project";
 import { withMarkdownBodies } from "./utils/markdown";
 
 const linkSchema = z.object({
@@ -145,45 +146,9 @@ const pages = defineCollection({
     }),
 });
 
-const permitStatusSchema = z.enum([
-  "Approved",
-  "Rejected",
-  "In Review",
-  "On Hold",
-  "Pre-Application",
-]);
-
-// Calendar days written as YYYY-MM-DD in content, parsed to a Date at midnight UTC.
-const contentDateSchema = z.iso.date().pipe(z.coerce.date());
-
-const permitStepSchema = z.object({
-  name: z.string().min(1),
-  completedDate: contentDateSchema.optional(),
-  startedDate: contentDateSchema.optional(),
-});
-
 const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "**/*.json" }),
-  schema: z.object({
-    order: z.number().int().positive(),
-    company: z.string().min(1),
-    name: z.string().min(1),
-    type: z.string().min(1),
-    category: z.enum(["Housing", "Energy", "Commercial"]),
-    location: z.string().min(1),
-    agencies: z.array(z.enum(["DEP", "DOT", "DCA"])).min(1),
-    permits: z
-      .array(
-        z.object({
-          name: z.string().min(1),
-          agency: z.enum(["DEP", "DOT", "DCA"]),
-          division: z.string().optional(),
-          status: permitStatusSchema,
-          steps: z.array(permitStepSchema).optional(),
-        }),
-      )
-      .min(1),
-  }),
+  schema: projectSchema,
 });
 
 const projectDetailsPage = defineCollection({

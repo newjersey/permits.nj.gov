@@ -6,11 +6,13 @@
   "category": "Housing",
   "location": "Monmouth County",
   "agencies": ["DEP", "DOT"],
+  "depProjectId": "38032683",
   "permits": [
     {
       "name": "Freshwater Wetlands Letter of Interpretation",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "FWW230001",
       "status": "Approved",
       "steps": [
         {
@@ -28,6 +30,7 @@
       "agency": "DEP",
       "division": "Watershed & Land Management",
       "status": "Approved",
+      "depActivityNumber": "LUP220003",
       "steps": [
         {
           "name": "Application",
@@ -47,6 +50,7 @@
       "name": "General Construction Stormwater Permit",
       "agency": "DEP",
       "division": "Watershed & Land Management",
+      "depActivityNumber": "DST230001",
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2023-11-14" },

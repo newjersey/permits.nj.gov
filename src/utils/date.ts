@@ -8,5 +8,4 @@ const displayFormat = new Intl.DateTimeFormat("en-US", {
 
 export const formatDate = (date: Date) => displayFormat.format(date);
 
-// For <time datetime>, e.g. "2026-11-18".
 export const toIsoDate = (date: Date) => date.toISOString().slice(0, 10);
