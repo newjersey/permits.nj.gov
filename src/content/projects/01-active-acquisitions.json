@@ -18,15 +18,14 @@
       ]
     },
     {
-      "name": "Freshwater Wetlands General Permit",
+      "name": "Land Use Authorization",
       "agency": "DEP",
       "division": "Watershed & Land Management",
-      "status": "In Review",
+      "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "2025-05-13" },
-        { "name": "Completeness Review" },
-        { "name": "Technical Review" },
-        { "name": "Final Decision" }
+        { "name": "Application", "completedDate": "2022-06-13" },
+        { "name": "Completeness Review" "completedDate": "2023-07-11" },
+        { "name": "Final Decision" "completedDate": "2023-06-30" }
       ]
     },
     {
