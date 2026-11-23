@@ -6,5 +6,11 @@
   "category": "Housing",
   "location": "Morris County",
   "agencies": ["DEP", "DOT"],
-  "permits": [{ "name": "No Permits Filed Yet", "agency": "DEP", "status": "Pre-Application" }]
+  "permits": [
+    {
+      "name": "No Permits Filed Yet",
+      "agency": "DEP",
+      "status": "Pre-Application"
+    }
+  ]
 }

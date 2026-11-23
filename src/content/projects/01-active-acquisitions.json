@@ -34,15 +34,16 @@
       "steps": [
         {
           "name": "Application",
-          "completedDate": "2022-06-13"
+          "completedDate": "2025-05-13"
         },
         {
-          "name": "Completeness Review",
-          "completedDate": "2023-07-11"
+          "name": "Completeness Review"
         },
         {
-          "name": "Final Decision",
-          "completedDate": "2023-06-30"
+          "name": "Technical Review"
+        },
+        {
+          "name": "Final Decision"
         }
       ]
     },
@@ -53,9 +54,18 @@
       "depActivityNumber": "DST230001",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "2023-11-14" },
-        { "name": "Eligibility Review", "completedDate": "2023-11-14" },
-        { "name": "Authorization Issued", "completedDate": "2023-11-14" }
+        {
+          "name": "Application",
+          "completedDate": "2023-11-14"
+        },
+        {
+          "name": "Eligibility Review",
+          "completedDate": "2023-11-14"
+        },
+        {
+          "name": "Authorization Issued",
+          "completedDate": "2023-11-14"
+        }
       ]
     },
     {

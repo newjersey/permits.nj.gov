@@ -56,17 +56,18 @@ pnpm dev
 
 ## Commands
 
-| Command            | Purpose                                                                                                             |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`         | Start the local Astro development server                                                                            |
-| `pnpm build`       | Build the production site into `dist/`                                                                              |
-| `pnpm preview`     | Serve the production build locally                                                                                  |
-| `pnpm check`       | Run Biome, Astro type checking, and CSpell                                                                          |
-| `pnpm test`        | Run Playwright and axe tests against desktop, tablet, and mobile                                                    |
-| `pnpm test:unit`   | Run Vitest unit tests; `pnpm test:unit:watch` reruns them on change                                                 |
-| `pnpm test:visual` | Compare screenshots against local baselines (local only; see [Visual regression checks](#visual-regression-checks)) |
-| `pnpm format`      | Format supported files with Biome                                                                                   |
-| `pnpm clean`       | Remove build output, test artifacts, and local caches                                                               |
+| Command                        | Purpose                                                                                                             |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                     | Start the local Astro development server                                                                            |
+| `pnpm build`                   | Build the production site into `dist/`                                                                              |
+| `pnpm preview`                 | Serve the production build locally                                                                                  |
+| `pnpm check`                   | Run Biome, Astro type checking, and CSpell                                                                          |
+| `pnpm test`                    | Run Playwright and axe tests against desktop, tablet, and mobile                                                    |
+| `pnpm test:unit`               | Run Vitest unit tests; `pnpm test:unit:watch` reruns them on change                                                 |
+| `pnpm test:visual`             | Compare screenshots against local baselines (local only; see [Visual regression checks](#visual-regression-checks)) |
+| `pnpm import:dep <report.csv>` | Update DEP permits from a DEP permit tracker report; add `--dry-run` to preview without writing                     |
+| `pnpm format`                  | Format supported files with Biome                                                                                   |
+| `pnpm clean`                   | Remove build output, test artifacts, and local caches                                                               |
 
 Run `pnpm check`, `pnpm test:unit`, `pnpm build`, and `pnpm test` before opening a pull request.
 The same checks run in GitHub Actions.

@@ -15,10 +15,22 @@
       "depActivityNumber": "LUP260001",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "2026-07-09" },
-        { "name": "Completeness Review", "completedDate": "2026-07-24" },
-        { "name": "Technical Review", "completedDate": "2026-10-21" },
-        { "name": "Final Decision", "completedDate": "2026-10-21" }
+        {
+          "name": "Application",
+          "completedDate": "2026-07-09"
+        },
+        {
+          "name": "Completeness Review",
+          "completedDate": "2026-07-24"
+        },
+        {
+          "name": "Technical Review",
+          "completedDate": "2026-10-21"
+        },
+        {
+          "name": "Final Decision",
+          "completedDate": "2026-10-21"
+        }
       ]
     },
     {
