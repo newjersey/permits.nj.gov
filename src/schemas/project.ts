@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import { depActivityNumberSchema, depProjectIdSchema } from "./dep";
+import { depActivityNumberSchema, depProjectIdSchema } from "./dep.ts";
 
 export const permitStatusSchema = z.enum([
   "Approved",
@@ -48,3 +48,8 @@ export const projectSchema = z.object({
   depProjectId: depProjectIdSchema.optional(),
   permits: z.array(permitSchema).min(1),
 });
+
+// Content as written in src/content/projects/*.json, before dates are parsed.
+export type PermitInput = z.input<typeof permitSchema>;
+export type ProjectInput = z.input<typeof projectSchema>;
+export type PermitStatus = z.infer<typeof permitStatusSchema>;

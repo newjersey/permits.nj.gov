@@ -15,8 +15,14 @@
       "depActivityNumber": "LUP230001",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "2023-06-08" },
-        { "name": "Final Decision", "completedDate": "2023-11-08" }
+        {
+          "name": "Application",
+          "completedDate": "2023-06-08"
+        },
+        {
+          "name": "Final Decision",
+          "completedDate": "2023-11-08"
+        }
       ]
     },
     {
@@ -26,10 +32,21 @@
       "depActivityNumber": "LUP260001",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "2026-06-19" },
-        { "name": "Completeness Review", "completedDate": "2026-07-29" },
-        { "name": "Technical Review", "startedDate": "2026-07-29" },
-        { "name": "Final Decision" }
+        {
+          "name": "Application",
+          "completedDate": "2026-06-19"
+        },
+        {
+          "name": "Completeness Review",
+          "completedDate": "2026-07-29"
+        },
+        {
+          "name": "Technical Review",
+          "startedDate": "2026-07-29"
+        },
+        {
+          "name": "Final Decision"
+        }
       ]
     },
     {
@@ -39,10 +56,21 @@
       "depActivityNumber": "LUP260001",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "2026-06-19" },
-        { "name": "Completeness Review", "completedDate": "2026-07-29" },
-        { "name": "Technical Review", "startedDate": "2026-07-29" },
-        { "name": "Final Decision" }
+        {
+          "name": "Application",
+          "completedDate": "2026-06-19"
+        },
+        {
+          "name": "Completeness Review",
+          "completedDate": "2026-07-29"
+        },
+        {
+          "name": "Technical Review",
+          "startedDate": "2026-07-29"
+        },
+        {
+          "name": "Final Decision"
+        }
       ]
     },
     {
@@ -52,10 +80,22 @@
       "depActivityNumber": "FHA250001",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "2025-12-04" },
-        { "name": "Completeness Review", "completedDate": "2025-12-10" },
-        { "name": "Technical Review", "completedDate": "2026-01-12" },
-        { "name": "Final Decision", "completedDate": "2026-01-12" }
+        {
+          "name": "Application",
+          "completedDate": "2025-12-04"
+        },
+        {
+          "name": "Completeness Review",
+          "completedDate": "2025-12-10"
+        },
+        {
+          "name": "Technical Review",
+          "completedDate": "2026-01-12"
+        },
+        {
+          "name": "Final Decision",
+          "completedDate": "2026-01-12"
+        }
       ]
     },
     {
@@ -65,10 +105,19 @@
       "depActivityNumber": "WCP260003",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "2026-08-05" },
-        { "name": "Completeness Review" },
-        { "name": "Technical Review" },
-        { "name": "Final Decision" }
+        {
+          "name": "Application",
+          "completedDate": "2026-08-05"
+        },
+        {
+          "name": "Completeness Review"
+        },
+        {
+          "name": "Technical Review"
+        },
+        {
+          "name": "Final Decision"
+        }
       ]
     }
   ]

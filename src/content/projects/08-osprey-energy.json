@@ -15,8 +15,14 @@
       "depActivityNumber": "LCB260001",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "2026-05-18" },
-        { "name": "Final Decision", "completedDate": "2026-06-03" }
+        {
+          "name": "Application",
+          "completedDate": "2026-05-18"
+        },
+        {
+          "name": "Final Decision",
+          "completedDate": "2026-06-03"
+        }
       ]
     }
   ]

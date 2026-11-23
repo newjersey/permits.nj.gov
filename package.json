@@ -24,6 +24,7 @@
     "clean": "rm -rf dist .astro test-results playwright-report blob-report node_modules/.vite",
     "format": "biome format --write .",
     "format:check": "biome format .",
+    "import:dep": "node scripts/dep-import/index.ts",
     "prepare": "husky"
   },
   "devDependencies": {
@@ -33,6 +34,7 @@
     "@emnapi/runtime": "1.11.3",
     "@playwright/test": "1.65.0",
     "cspell": "10.4.1",
+    "csv-parse": "7.0.3",
     "husky": "9.1.7",
     "lint-staged": "17.6.0",
     "typescript": "6.0.3",

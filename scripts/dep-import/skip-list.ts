@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { z } from "astro/zod";
-import { depActivityNumberSchema, depProjectIdSchema } from "../../src/schemas/dep";
+import { depActivityNumberSchema, depProjectIdSchema } from "../../src/schemas/dep.ts";
 
 const skipEntrySchema = z.strictObject({
   projectId: depProjectIdSchema,

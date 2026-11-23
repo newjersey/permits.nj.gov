@@ -1,9 +1,6 @@
-import type { z } from "astro/zod";
-import type { permitSchema, projectSchema } from "../schemas/project";
-import { toIsoDate } from "../utils/date";
-
-export type PermitInput = z.input<typeof permitSchema>;
-export type ProjectInput = z.input<typeof projectSchema>;
+import type { ReportRow } from "../../scripts/dep-import/import.ts";
+import type { PermitInput, ProjectInput } from "../schemas/project.ts";
+import { toIsoDate } from "../utils/date.ts";
 
 const randomInt = (min: number, max: number) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -49,4 +46,17 @@ export const generateProject = (overrides: Partial<ProjectInput> = {}) => {
     permits: [generatePermit()],
     ...overrides,
   } satisfies ProjectInput;
+};
+
+// A row of DEP's permit tracker report, keyed by column header, with M/D/YYYY dates like the
+// export. No final decision by default.
+export const generateReportRow = (overrides: ReportRow = {}): ReportRow => {
+  const applied = new Date(randomFutureTime());
+  return {
+    "Project ID": `99${randomDigits(6)}`,
+    "Project Activity Number": `TST${randomDigits(6)}`,
+    "Final Decision Status": "",
+    "Application Received": `${applied.getUTCMonth() + 1}/${applied.getUTCDate()}/${applied.getUTCFullYear()}`,
+    ...overrides,
+  };
 };

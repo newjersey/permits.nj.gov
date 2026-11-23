@@ -15,8 +15,14 @@
       "depActivityNumber": "FWW250001",
       "status": "Approved",
       "steps": [
-        { "name": "Application", "completedDate": "2025-01-23" },
-        { "name": "Final Decision", "completedDate": "2025-03-23" }
+        {
+          "name": "Application",
+          "completedDate": "2025-01-23"
+        },
+        {
+          "name": "Final Decision",
+          "completedDate": "2025-03-23"
+        }
       ]
     },
     {
@@ -26,11 +32,23 @@
       "depActivityNumber": "AMD250001",
       "status": "In Review",
       "steps": [
-        { "name": "Application", "completedDate": "2025-10-29" },
-        { "name": "Completeness Review", "completedDate": "2025-12-12" },
-        { "name": "Technical Review" },
-        { "name": "Public Comment" },
-        { "name": "Final Decision" }
+        {
+          "name": "Application",
+          "completedDate": "2025-10-29"
+        },
+        {
+          "name": "Completeness Review",
+          "completedDate": "2025-12-12"
+        },
+        {
+          "name": "Technical Review"
+        },
+        {
+          "name": "Public Comment"
+        },
+        {
+          "name": "Final Decision"
+        }
       ]
     },
     {

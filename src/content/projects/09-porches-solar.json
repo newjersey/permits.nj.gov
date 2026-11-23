@@ -6,5 +6,11 @@
   "category": "Energy",
   "location": "Gloucester County",
   "agencies": ["DEP"],
-  "permits": [{ "name": "No Permits Filed Yet", "agency": "DEP", "status": "Pre-Application" }]
+  "permits": [
+    {
+      "name": "No Permits Filed Yet",
+      "agency": "DEP",
+      "status": "Pre-Application"
+    }
+  ]
 }
