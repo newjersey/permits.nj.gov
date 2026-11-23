@@ -8,25 +8,13 @@
   "agencies": ["DEP"],
   "permits": [
     {
-      "name": "Flood Hazard Area Verifications",
+      "name": "Land Use Authorization",
       "agency": "DEP",
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2026-07-09" },
-        { "name": "Completeness Review", "completedDate": "2026-07-24" },
-        { "name": "Technical Review", "completedDate": "2026-10-21" },
-        { "name": "Final Decision", "completedDate": "2026-10-21" }
-      ]
-    },
-    {
-      "name": "Waterfront Development Individual Permit",
-      "agency": "DEP",
-      "division": "Watershed & Land Management",
-      "status": "Approved",
-      "steps": [
-        { "name": "Application", "completedDate": "2026-07-09" },
-        { "name": "Completeness Review", "completedDate": "2026-07-24" },
+        { "name": "Completeness Review", "completedDate": "2026-07-27" },
         { "name": "Technical Review", "completedDate": "2026-10-21" },
         { "name": "Final Decision", "completedDate": "2026-10-21" }
       ]
@@ -38,6 +26,8 @@
       "status": "Approved",
       "steps": [
         { "name": "Application", "completedDate": "2026-07-09" },
+        { "name": "Completeness Review", "completedDate": "2026-07-27" },
+        { "name": "Technical Review", "completedDate": "2026-10-19" },
         { "name": "Final Decision", "completedDate": "2026-11-03" }
       ]
     }
