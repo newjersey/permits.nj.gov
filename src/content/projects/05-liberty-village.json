@@ -17,7 +17,7 @@
       "steps": [
         {
           "name": "Application",
-          "completedDate": "2023-06-08"
+          "completedDate": "2023-06-13"
         },
         {
           "name": "Final Decision",
@@ -38,6 +38,7 @@
         },
         {
           "name": "Completeness Review",
+          "startedDate": "2026-06-22",
           "completedDate": "2026-07-29"
         },
         {
@@ -62,6 +63,7 @@
         },
         {
           "name": "Completeness Review",
+          "startedDate": "2026-06-22",
           "completedDate": "2026-07-29"
         },
         {
@@ -86,10 +88,12 @@
         },
         {
           "name": "Completeness Review",
+          "startedDate": "2025-12-04",
           "completedDate": "2025-12-10"
         },
         {
           "name": "Technical Review",
+          "startedDate": "2026-01-12",
           "completedDate": "2026-01-12"
         },
         {
@@ -110,7 +114,8 @@
           "completedDate": "2026-08-05"
         },
         {
-          "name": "Completeness Review"
+          "name": "Completeness Review",
+          "startedDate": "2026-08-05"
         },
         {
           "name": "Technical Review"

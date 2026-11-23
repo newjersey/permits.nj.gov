@@ -34,16 +34,20 @@
       "steps": [
         {
           "name": "Application",
-          "completedDate": "2025-05-13"
+          "completedDate": "2022-06-13"
         },
         {
-          "name": "Completeness Review"
+          "name": "Completeness Review",
+          "startedDate": "2022-06-13",
+          "completedDate": "2023-07-11"
         },
         {
-          "name": "Technical Review"
+          "name": "Technical Review",
+          "startedDate": "2023-07-12"
         },
         {
-          "name": "Final Decision"
+          "name": "Final Decision",
+          "completedDate": "2023-06-30"
         }
       ]
     },
