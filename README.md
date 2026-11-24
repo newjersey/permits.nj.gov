@@ -9,7 +9,7 @@ explains the pilot and publishes the selected projects; it is a statically gener
 [Astro](https://astro.build/) site built on [Grove](https://grove.nj.gov), New Jersey's design
 system.
 
-![The Permits.NJ.gov homepage: a New Jersey masthead above a hero panel reading "Launching the 2026 New Jersey Permitting Dashboard Pilot" with a Sign Up for Pilot Updates button.](docs/screenshot.webp)
+![The New Jersey Permitting Dashboard homepage, with navigation and the heading "Permits from 3 state agencies, all in one place."](docs/screenshot.webp)
 
 ## Environments
 
