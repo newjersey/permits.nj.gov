@@ -13,19 +13,19 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { 
-          "name": "Application", 
-          "completedDate": "2026-07-09" 
+        {
+          "name": "Application",
+          "completedDate": "2026-07-09"
         },
         {
           "name": "Completeness Review",
-          "completedDate": "2026-07-27" 
+          "completedDate": "2026-07-27"
         },
         {
           "name": "Technical Review",
           "completedDate": "2026-10-21"
         },
-        { 
+        {
           "name": "Final Decision",
           "completedDate": "2026-10-21"
         }
@@ -37,21 +37,21 @@
       "division": "Watershed & Land Management",
       "status": "Approved",
       "steps": [
-        { 
-          "name": "Application", 
-          "completedDate": "2026-07-09" 
+        {
+          "name": "Application",
+          "completedDate": "2026-07-09"
         },
-        { 
+        {
           "name": "Completeness Review",
-          "completedDate": "2026-07-27" 
+          "completedDate": "2026-07-27"
         },
-        { 
-          "name": "Technical Review", 
-          "completedDate": "2026-10-19" 
+        {
+          "name": "Technical Review",
+          "completedDate": "2026-10-19"
         },
-        { 
-          "name": "Final Decision", 
-          "completedDate": "2026-11-03" 
+        {
+          "name": "Final Decision",
+          "completedDate": "2026-11-03"
         }
       ]
     }
