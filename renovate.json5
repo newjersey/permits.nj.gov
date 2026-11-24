@@ -33,6 +33,11 @@
 
   packageRules: [
     {
+      // Keep Node.js on the major version supported by Amplify.
+      matchPackageNames: ["node"],
+      allowedVersions: ">=24 <25",
+    },
+    {
       // Keep Astro core, integrations, and tooling compatible.
       groupName: "Astro ecosystem",
       matchPackageNames: ["astro", "/^@astrojs\\//"],
