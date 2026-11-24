@@ -33,6 +33,11 @@
 
   packageRules: [
     {
+      // Match pnpm's 24-hour release-age policy for npm packages.
+      matchDatasources: ["npm"],
+      minimumReleaseAge: "1 day",
+    },
+    {
       // Keep Node.js on the major version supported by Amplify.
       matchPackageNames: ["node"],
       allowedVersions: ">=24 <25",
