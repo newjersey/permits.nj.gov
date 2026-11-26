@@ -30,7 +30,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@emnapi/runtime": "1.11.3",
     "@playwright/test": "1.65.1",
     "cspell": "10.5.2",
