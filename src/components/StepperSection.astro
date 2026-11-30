@@ -297,11 +297,6 @@ document.querySelectorAll<HTMLElement>(".stepper-section").forEach((section) => 
   cursor: pointer;
 }
 
-.stepper-card__nav-btn:hover:not(:disabled) {
-  background: var(--color-white);
-  color: var(--color-indigo-80v);
-}
-
 .stepper-card__nav-btn:focus-visible {
   outline: 0.25rem solid var(--color-light-blue);
   outline-offset: 0.25rem;
@@ -314,6 +309,11 @@ document.querySelectorAll<HTMLElement>(".stepper-section").forEach((section) => 
 .stepper-card__nav-btn:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+.stepper-card__nav-btn:hover:not(:disabled) {
+  background: var(--color-white);
+  color: var(--color-indigo-80v);
 }
 
 @media (max-width: 63.99rem) {

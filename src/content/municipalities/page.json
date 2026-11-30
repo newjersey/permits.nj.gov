@@ -6,9 +6,9 @@
   "hero": {
     "title": "Help make New Jersey a better place to build",
     "body": [
-      "Join a small group of municipalities working with the State to streamline local permitting. Participating municipalities get free technical assistance from process-improvement experts at the New Jersey Innovation Authority.",
-      "Together, we’ll investigate what slows local permitting and what already works well. We also want to learn where the State can help and where its rules get in the way.",
-      "The end goal is better permitting experiences for residents, builders, and small businesses."
+      "Join a small group of municipalities working with the State to streamline local approvals, from planning and zoning approvals through construction permits. Participating municipalities get free technical assistance from process-improvement experts at the New Jersey Innovation Authority.",
+      "Together, we’ll investigate what slows local approvals and permitting, and what already works well. We also want to learn where the State can help and where its rules get in the way.",
+      "The end goal is better experiences for residents, builders, and small businesses. We’ll also create a best practices curriculum that can improve results across the state."
     ],
     "primaryCta": {
       "label": "Tell us you’re interested",
@@ -17,7 +17,7 @@
   },
   "aboutYourExperience": {
     "title": "Who is eligible?",
-    "body": "Any New Jersey municipality can apply. We want to hear from the people who run permitting in your municipality, including:\n\n- Construction officials and permit staff\n- Mayors, business administrators, and municipal clerks\n- Municipalities that share a construction office with other municipalities\n- Municipalities that use any permit system, including paper\n- Municipalities that are already in a State program, like NJ HOMES\n\nNot sure you’re the right person? Submit the form to tell us you’re interested. We’ll work with you to bring in the right people from your municipality.\n\nQuestions? Email [permits@nj.gov](mailto:permits@nj.gov)."
+    "body": "Any New Jersey municipality can apply. We want to hear from the people who run planning, zoning, and permitting in your municipality, including:\n\n- Construction officials and permit staff\n- Zoning and planning officers and administrators\n- Staff or consultant planners and engineers\n- Mayors, business administrators, and municipal clerks\n- Municipalities that share a construction office with other municipalities\n- Municipalities that use any permit system, including paper\n- Municipalities that are already in a State program, like NJHOMES\n\nNot sure you’re the right person? Submit the form to tell us you’re interested. We’ll work with you to bring in the right people from your municipality.\n\nQuestions? Email [permits@nj.gov](mailto:permits@nj.gov)."
   },
   "readyToHelp": {
     "title": "Ready to help improve permitting in New Jersey?",
@@ -30,15 +30,15 @@
   },
   "learnTogether": {
     "title": "What we’ll learn together",
-    "body": "The Governor’s Office, the Permitting Governing Council, the New Jersey Innovation Authority, and the Department of Community Affairs (DCA) are partnering with New Jersey municipalities to identify \"smart permitting\" best practices.\n\nOur goal is to build a technical assistance program and best practices curriculum that helps municipalities put them into action. \n\nTogether we will learn:",
+    "body": "The Governor’s Office, the Permitting Governing Council, the New Jersey Innovation Authority, and the Department of Community Affairs (DCA) are partnering with New Jersey municipalities to identify \"smart permitting\" and approvals best practices, from planning and zoning through construction permits.\n\nOur goal is to build a best practices curriculum and technical assistance program that helps municipalities put best practices into action.\n\nTogether we will learn:",
     "cards": [
       {
-        "title": "How permitting really works in your community",
-        "body": "Our technical assistance team will walk through your permit process with your staff, from the first application to final approval. We’ll see what’s working and where things get stuck."
+        "title": "How approvals really work in your community",
+        "body": "Our technical assistance team will walk through your planning, zoning, and permitting processes with your staff, from the first application to build. We’ll see what’s working and where things get stuck."
       },
       {
         "title": "What sets best practice communities apart",
-        "body": "We’ll define local permitting best practices, and create frameworks that work for different-sized offices."
+        "body": "We’ll define local best practices and offer frameworks that work for different-sized municipalities."
       },
       {
         "title": "How the State can help",
@@ -51,11 +51,11 @@
     "cards": [
       {
         "title": "Support from a technical assistance team.",
-        "body": "Work with experts who have helped State agencies map their permitting processes. The team will spend a few days shadowing your staff to understand current processes, barriers, and ideas for improvement."
+        "body": "Work with experts who have helped State agencies map their planning, zoning, and permitting approval processes. The team will spend a few days shadowing your staff to understand current processes, barriers, and ideas for improvement."
       },
       {
-        "title": "A clear map of your own permit process.",
-        "body": "Understand every step, handoff, workaround in your office, and where permits wait the longest."
+        "title": "A clear map of your planning, zoning, and permitting processes",
+        "body": "Understand every step, handoff, and workaround in your office, and where applications and permits wait the longest."
       },
       {
         "title": "Recommendations you can act on right away.",
@@ -80,7 +80,7 @@
       },
       {
         "title": "Apply in December 2026",
-        "body": "If your municipality wants to participate, we’ll send you a short application about your permitting office. You’ll share details like staff size, the permit system you use, how many permits you handle, and answer questions around what success looks like to you."
+        "body": "If your municipality wants to participate, we’ll send you a short application about your planning, zoning, and permitting offices. You’ll share details like staff size, the systems you use, how many applications and permits you handle, and answer questions about what success looks like to you."
       },
       {
         "title": "Get selected",
@@ -88,12 +88,12 @@
       },
       {
         "title": "Start technical assistance in January 2027",
-        "body": "Our technical assistance team will spend a few days with your staff as they work on real permits. We’ll also talk with people who apply for permits in your municipality, like homeowners, contractors, builders, and design professionals."
+        "body": "Our technical assistance team will spend a few days with your staff as they work on real applications and permits. We’ll also talk with people who apply for land use approvals and permits in your municipality, like homeowners, contractors, builders, and design professionals."
       }
     ]
   },
   "signUp": {
-    "title": "Apply to help improve permitting in New Jersey",
+    "title": "Apply to help improve approvals and permitting processes in New Jersey",
     "body": "Tell us you’re interested in participating. Fill out a short form with your municipality’s name and how to reach you. It takes about 2 minutes and doesn’t commit your municipality to anything. Once you submit the form, we’ll contact you to answer your questions and learn more about you.\n\nQuestions? Email [permits@nj.gov](mailto:permits@nj.gov).",
     "cta": {
       "label": "Sign up to learn more",
