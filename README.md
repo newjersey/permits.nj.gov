@@ -72,6 +72,9 @@ pnpm dev
 Run `pnpm check`, `pnpm test:unit`, `pnpm build`, and `pnpm test` before opening a pull request.
 The same checks run in GitHub Actions.
 
+The feedback widget tests skip unless the build has the widget. To include them, build with
+`PUBLIC_FEEDBACK_WIDGET_MODE=mock pnpm build` (CI does this).
+
 To run a single gate instead of the whole `check` chain:
 
 | Command               | Purpose                                                  |
@@ -122,11 +125,28 @@ public filename, such as favicons and social sharing images, live in `public/`.
   `@newjersey/njwds` package, with site-specific additions in `src/styles/global.css`
 - **Typed content collections** validated by Zod schemas in `src/content.config.ts`
 - **`@astrojs/sitemap`** for sitemap generation and **`sharp`** for image optimization
-- **No environment variables**; the site takes no runtime configuration
+- **One build-time environment variable**, `PUBLIC_FEEDBACK_WIDGET_MODE`, set per branch in the
+  Amplify console (see [Feedback widget](#feedback-widget))
 
 `src/pages/index.astro` loads and sorts the content collections, then composes the page from focused
 Astro components. `src/layouts/BaseLayout.astro` owns the document shell, metadata, analytics, global
 Grove styles, and skip navigation.
+
+### Feedback widget
+
+Every page's footer includes the statewide
+[NJ feedback widget](https://github.com/newjersey/feedback-widget). `PUBLIC_FEEDBACK_WIDGET_MODE`
+controls it at build time:
+
+| Value  | Behavior                                                                      |
+| ------ | ----------------------------------------------------------------------------- |
+| `prod` | Renders the widget and submits ratings, comments, and emails for real         |
+| `mock` | Renders the widget but stubs its API calls in the browser, so nothing is sent |
+| `off`  | Renders nothing and never loads the widget bundle                             |
+
+Unset or unrecognized values fall back to `off`. Use `prod` only on the `release` branch so staging
+and local testing stay out of the shared feedback dataset. The widget still pushes a
+`click_feedback_rating` event to `window.dataLayer` in every mode except `off`.
 
 ## Testing and quality
 

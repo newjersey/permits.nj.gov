@@ -188,6 +188,9 @@ importers:
       '@astrojs/sitemap':
         specifier: 3.7.7
         version: 3.7.7
+      '@newjersey/feedback-widget':
+        specifier: 0.8.3
+        version: 0.8.3
       '@newjersey/njwds':
         specifier: 2.12.1
         version: 2.12.1

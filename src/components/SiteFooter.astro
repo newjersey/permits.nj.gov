@@ -2,6 +2,7 @@
 import { getEntry } from "astro:content";
 
 import ExternalLink from "./ExternalLink.astro";
+import FeedbackWidget from "./FeedbackWidget.astro";
 
 interface Props {
   showReturnToTop?: boolean;
@@ -26,6 +27,7 @@ const { data: footer } = config;
       </a>
     </div>
   )}
+  <FeedbackWidget />
   <div class="footer-main">
     <div class="grid-container footer-brand">
       <img src="/nj_state_seal.png" alt="New Jersey state seal" width="30" height="30">

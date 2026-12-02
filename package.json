@@ -42,6 +42,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
+    "@newjersey/feedback-widget": "0.8.3",
     "@newjersey/njwds": "2.12.1",
     "astro": "7.4.14",
     "sharp": "0.35.6"
