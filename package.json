@@ -41,9 +41,9 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/sitemap": "3.7.7",
     "@newjersey/njwds": "2.12.1",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "sharp": "0.35.6"
   },
   "lint-staged": {
