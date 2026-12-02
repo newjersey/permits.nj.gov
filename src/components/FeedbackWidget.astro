@@ -1,0 +1,58 @@
+---
+/**
+ * Mounts the statewide NJ feedback widget, controlled at build time by
+ * PUBLIC_FEEDBACK_WIDGET_MODE (`prod` | `mock` | `off`; anything else is `off`).
+ */
+import { parseFeedbackWidgetMode } from "../utils/feedback-widget";
+
+const mode = parseFeedbackWidgetMode(import.meta.env.PUBLIC_FEEDBACK_WIDGET_MODE);
+---
+
+{mode !== "off" && (
+  <section class="feedback-widget" aria-label="Page feedback" data-mode={mode}>
+    {/* Set explicitly rather than relying on the widget defaults, which may change between releases. */}
+    <feedback-widget
+      contact-link="https://www.nj.gov/nj/feedback.html"
+      only-save-rating-to-analytics="false"
+      show-comment-disclaimer="false"
+      skip-email-step="true"
+    ></feedback-widget>
+  </section>
+)}
+
+<script>
+import { installMockFeedbackTransport } from "../utils/feedback-widget";
+
+const section = document.querySelector<HTMLElement>(".feedback-widget[data-mode]");
+
+if (section) {
+  // The stub must be in place before the bundle loads and can submit anything.
+  if (section.dataset.mode === "mock") {
+    installMockFeedbackTransport();
+  }
+
+  import("@newjersey/feedback-widget/feedback-widget.min.js").catch((error: unknown) => {
+    console.error("Failed to load the NJ feedback widget.", error);
+  });
+}
+</script>
+
+<style>
+.feedback-widget {
+  --grid-container-max-width: 64rem;
+  --grid-container-padding: 1rem;
+}
+
+.feedback-widget :global(.feedback-container) {
+  padding-inline: max(
+    var(--grid-container-padding),
+    calc((100% - var(--grid-container-max-width)) / 2 + var(--grid-container-padding))
+  );
+}
+
+@media (min-width: 64em) {
+  .feedback-widget {
+    --grid-container-padding: 2rem;
+  }
+}
+</style>
