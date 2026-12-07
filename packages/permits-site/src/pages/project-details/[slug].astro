@@ -4,6 +4,7 @@ import { getCollection, getEntry } from "astro:content";
 import PermitCard from "../../components/PermitCard.astro";
 import ProjectTypeBadge from "../../components/ProjectTypeBadge.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { isShown } from "../../utils/permits";
 import { slugify } from "../../utils/slugify";
 
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const permits = project.permits.filter(isShown);
 const projectDetailsPage = await getEntry("projectDetailsPage", "page");
 
 if (!projectDetailsPage) {
@@ -62,7 +64,7 @@ const { data } = projectDetailsPage;
     </section>
     <section class="section" aria-label="Permits">
       <div class="grid-container">
-        {project.permits.map((permit) => <PermitCard permit={permit} />)}
+        {permits.map((permit) => <PermitCard permit={permit} />)}
       </div>
     </section>
   </main>
