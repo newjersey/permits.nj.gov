@@ -30,13 +30,13 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@emnapi/runtime": "1.11.3",
     "@playwright/test": "1.65.2",
     "cspell": "10.7.0",
     "csv-parse": "7.0.3",
     "husky": "9.1.7",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
