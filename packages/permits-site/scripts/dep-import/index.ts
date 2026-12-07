@@ -50,6 +50,7 @@ const print = (title: string, lines: string[]) => {
 };
 console.log(`DEP import: ${reportPath}`);
 print("✅ Changed permits", result.changes);
+print("➕ Added permits", result.added);
 print("⚠️ Not matched to a site permit", result.unmatched);
 print("👀 Needs review", result.review);
 print("⏩ Skipped", result.skipped);

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 
 import { formatDate, toIsoDate } from "../utils/date";
+import type { PermitStatus } from "../utils/permits";
 
 interface Props {
   permit: CollectionEntry<"projects">["data"]["permits"][number];
@@ -10,15 +11,17 @@ interface Props {
 const { permit } = Astro.props;
 const { name, agency, division, status, steps } = permit;
 
-const statusTokens: Record<string, string> = {
+const statusTokens: Record<PermitStatus, string> = {
+  "Pre-Application": "on-hold",
+  "In Review": "in-review",
   Approved: "approved",
   Rejected: "rejected",
-  "In Review": "in-review",
   "On Hold": "on-hold",
-  "Pre-Application": "on-hold",
+  Withdrawn: "default",
+  "Administratively Closed": "default",
 };
 
-const statusToken = statusTokens[status] ?? "default";
+const statusToken = statusTokens[status];
 const badgeBg = `var(--color-status-${statusToken}-bg)`;
 const badgeText = `var(--color-status-${statusToken}-text)`;
 
