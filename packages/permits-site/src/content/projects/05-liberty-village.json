@@ -107,7 +107,7 @@
       "agency": "DEP",
       "division": "Water Resources Management",
       "depActivityNumber": "WCP260003",
-      "status": "In Review",
+      "status": "Administratively Closed",
       "steps": [
         {
           "name": "Application",
@@ -121,7 +121,8 @@
           "name": "Technical Review"
         },
         {
-          "name": "Final Decision"
+          "name": "Final Decision",
+          "completedDate": "2026-08-21"
         }
       ]
     }
