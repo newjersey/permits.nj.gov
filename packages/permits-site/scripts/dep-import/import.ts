@@ -1,10 +1,9 @@
-import type { PermitInput, PermitStatus, ProjectInput } from "../../src/schemas/project.ts";
+import type { PermitInput, ProjectInput } from "../../src/schemas/project.ts";
 import { toIsoDate } from "../../src/utils/date.ts";
+import { type PermitStatus, statusForDepDecision } from "../../src/utils/permits.ts";
 import { findSkip, type SkipEntry } from "./skip-list.ts";
 
-// A row of DEP's permit tracker report, keyed by column header.
 export type ReportRow = Record<string, string>;
-
 export interface ProjectFile {
   file: string;
   project: ProjectInput;
@@ -13,10 +12,9 @@ export interface ProjectFile {
 type Step = NonNullable<PermitInput["steps"]>[number];
 type StepDate = "startedDate" | "completedDate";
 
+const ACTIVITY_TYPE = "Project Activity Type";
 const FINAL_DECISION = "Final Decision Status";
 const FINAL_DECISION_DATE = "Final Decision Status Date";
-
-// The report column that fills each date on a site step. Other steps aren't updated.
 const STEP_COLUMNS: Record<string, Partial<Record<StepDate, string>>> = {
   Application: { completedDate: "Application Received" },
   "Completeness Review": { startedDate: "Start Admin Review", completedDate: "Completeness Date" },
@@ -26,32 +24,73 @@ const STEP_COLUMNS: Record<string, Partial<Record<StepDate, string>>> = {
   "Authorization Issued": { completedDate: FINAL_DECISION_DATE },
 };
 
-// Final decisions with a site status. Others are flagged for review and leave the permit alone.
-const STATUS_BY_DECISION: Record<string, PermitStatus> = {
-  Approved: "Approved",
-  Issued: "Approved",
-  Denied: "Rejected",
-};
-
 export const REQUIRED_COLUMNS = [
   "Project ID",
   "Project Activity Number",
+  ACTIVITY_TYPE,
   FINAL_DECISION,
   ...new Set(Object.values(STEP_COLUMNS).flatMap((columns) => Object.values(columns))),
 ];
 
-// Report dates are M/D/YYYY, e.g. 11/3/2026 → 2026-11-03.
+// e.g. 11/3/2026 → 2026-11-03
 export const reportDate = (value: string) => {
   const [month, day, year] = value.split("/").map(Number);
   return toIsoDate(new Date(Date.UTC(year, month - 1, day)));
 };
 
-// Keeps step keys in the content files' order.
 const orderStep = ({ name, startedDate, completedDate }: Step): Step => ({
   name,
   ...(startedDate && { startedDate }),
   ...(completedDate && { completedDate }),
 });
+
+const applyRow = (props: {
+  permit: PermitInput;
+  row: ReportRow;
+  status: PermitStatus | undefined;
+}) => {
+  const changes: string[] = [];
+  props.permit.steps = props.permit.steps?.map((step) => {
+    const columns = Object.entries(STEP_COLUMNS[step.name] ?? {}) as [StepDate, string][];
+    let updated = step;
+    for (const [field, column] of columns) {
+      if (column === FINAL_DECISION_DATE && !props.status) continue;
+      if (!props.row[column]) continue;
+      const date = reportDate(props.row[column]);
+      if (date === step[field]) continue;
+      const verb = field === "startedDate" ? "started" : "completed";
+      changes.push(`${step.name} ${verb}: ${step[field] ?? "(none)"} → ${date}`);
+      updated = orderStep({ ...updated, [field]: date });
+    }
+    return updated;
+  });
+
+  if (props.status && props.status !== props.permit.status) {
+    changes.push(`Status: ${props.permit.status} → ${props.status}`);
+    props.permit.status = props.status;
+  }
+  return changes;
+};
+
+const newPermit = (row: ReportRow, activityNumber: string): PermitInput => {
+  const hasPublicComment = row["Public Comments Start"] || row["Public Comments End"];
+  return {
+    name: row[ACTIVITY_TYPE] || activityNumber,
+    agency: "DEP",
+    depActivityNumber: activityNumber,
+    status: "In Review",
+    steps: [
+      { name: "Application" },
+      { name: "Completeness Review" },
+      { name: "Technical Review" },
+      ...(hasPublicComment ? [{ name: "Public Comment" }] : []),
+      { name: "Final Decision" },
+    ],
+  };
+};
+
+const isPlaceholder = (permit: PermitInput) =>
+  permit.agency === "DEP" && permit.status === "Pre-Application" && !permit.depActivityNumber;
 
 export const importReport = ({
   rows,
@@ -66,6 +105,7 @@ export const importReport = ({
   const changed = new Set<ProjectFile>();
   const skipped: string[] = [];
   const changes: string[] = [];
+  const added: string[] = [];
   const unmatched: string[] = [];
   const review: string[] = [];
 
@@ -82,48 +122,38 @@ export const importReport = ({
     }
 
     const projectFile = working.find(({ project }) => project.depProjectId === projectId);
-    // One DEP application can cover several permits, so update all of them.
-    const permits =
-      projectFile?.project.permits.filter(
-        (permit) => permit.depActivityNumber === activityNumber,
-      ) ?? [];
-    if (!projectFile || permits.length === 0) {
-      unmatched.push(`${label}: no site permit has this project ID and activity number`);
+    if (!projectFile) {
+      unmatched.push(`${label}: no site project has this DEP Project ID`); // NOTE: Intentionally keeping project creation manual
       continue;
     }
-
+    const { project } = projectFile;
     const decision = row[FINAL_DECISION];
-    const status = STATUS_BY_DECISION[decision];
+    const status = statusForDepDecision(decision);
     if (decision && !status) {
       review.push(
         `${label}: final decision "${decision}" has no site status, so the status and final decision date weren't changed`,
       );
     }
 
-    for (const permit of permits) {
-      const permitChanges: string[] = [];
-      permit.steps = permit.steps?.map((step) => {
-        const columns = Object.entries(STEP_COLUMNS[step.name] ?? {}) as [StepDate, string][];
-        let updated = step;
-        for (const [field, column] of columns) {
-          if (column === FINAL_DECISION_DATE && !status) continue;
-          // A blank report cell never erases a site date.
-          if (!row[column]) continue;
-          const date = reportDate(row[column]);
-          if (date === step[field]) continue;
-          const verb = field === "startedDate" ? "started" : "completed";
-          permitChanges.push(`${step.name} ${verb}: ${step[field] ?? "(none)"} → ${date}`);
-          updated = orderStep({ ...updated, [field]: date });
-        }
-        return updated;
-      });
+    const permits = project.permits.filter((permit) => permit.depActivityNumber === activityNumber);
 
-      if (status && status !== permit.status) {
-        permitChanges.push(`Status: ${permit.status} → ${status}`);
-        permit.status = status;
-      }
+    if (permits.length === 0) {
+      const permit = newPermit(row, activityNumber);
+      applyRow({ permit, row, status });
+      const placeholders = project.permits.filter(isPlaceholder);
+      project.permits = [...project.permits.filter((other) => !isPlaceholder(other)), permit];
+      const replaced = placeholders.length > 0 ? `, replacing "${placeholders[0].name}"` : "";
+      added.push(
+        `${project.name}: ${permit.name} [${activityNumber}] (${permit.status}${replaced})`,
+      );
+      changed.add(projectFile);
+      continue;
+    }
+
+    for (const permit of permits) {
+      const permitChanges = applyRow({ permit, row, status });
       if (permitChanges.length > 0) {
-        const heading = `${projectFile.project.name}: ${permit.name} [${activityNumber}]`;
+        const heading = `${project.name}: ${permit.name} [${activityNumber}]`;
         changes.push([heading, ...permitChanges].join("\n    "));
         changed.add(projectFile);
       }
@@ -134,6 +164,7 @@ export const importReport = ({
     updated: working.filter((file) => changed.has(file)),
     skipped,
     changes,
+    added,
     unmatched,
     review,
   };

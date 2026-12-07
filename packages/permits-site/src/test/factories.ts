@@ -55,6 +55,7 @@ export const generateReportRow = (overrides: ReportRow = {}): ReportRow => {
   return {
     "Project ID": `99${randomDigits(6)}`,
     "Project Activity Number": `TST${randomDigits(6)}`,
+    "Project Activity Type": "Land Use Authorization",
     "Final Decision Status": "",
     "Application Received": `${applied.getUTCMonth() + 1}/${applied.getUTCDate()}/${applied.getUTCFullYear()}`,
     ...overrides,
