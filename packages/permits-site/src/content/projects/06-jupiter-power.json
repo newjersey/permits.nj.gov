@@ -61,6 +61,27 @@
           "completedDate": "2026-11-03"
         }
       ]
+    },
+    {
+      "name": "Tidelands Grant",
+      "agency": "DEP",
+      "depActivityNumber": "TDG250001",
+      "status": "In Review",
+      "steps": [
+        {
+          "name": "Application",
+          "completedDate": "2025-12-17"
+        },
+        {
+          "name": "Completeness Review"
+        },
+        {
+          "name": "Technical Review"
+        },
+        {
+          "name": "Final Decision"
+        }
+      ]
     }
   ]
 }

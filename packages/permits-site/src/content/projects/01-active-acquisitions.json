@@ -90,6 +90,54 @@
           "name": "Final Decision"
         }
       ]
+    },
+    {
+      "name": "Land Use Authorization",
+      "agency": "DEP",
+      "depActivityNumber": "LUP220001",
+      "status": "Withdrawn",
+      "steps": [
+        {
+          "name": "Application",
+          "completedDate": "2022-01-25"
+        },
+        {
+          "name": "Completeness Review",
+          "startedDate": "2022-01-25",
+          "completedDate": "2022-01-27"
+        },
+        {
+          "name": "Technical Review",
+          "startedDate": "2022-02-22"
+        },
+        {
+          "name": "Final Decision",
+          "completedDate": "2022-05-20"
+        }
+      ]
+    },
+    {
+      "name": "Land Use Authorization",
+      "agency": "DEP",
+      "depActivityNumber": "LUP260001",
+      "status": "In Review",
+      "steps": [
+        {
+          "name": "Application",
+          "completedDate": "2026-11-23"
+        },
+        {
+          "name": "Completeness Review",
+          "startedDate": "2026-11-23",
+          "completedDate": "2026-11-24"
+        },
+        {
+          "name": "Technical Review"
+        },
+        {
+          "name": "Final Decision"
+        }
+      ]
     }
   ]
 }
