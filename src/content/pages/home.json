@@ -15,7 +15,7 @@
     },
     "secondaryCta": {
       "label": "Explore project details",
-      "href": "/project-details"
+      "href": "/projects"
     }
   },
   "features": {
@@ -61,7 +61,7 @@
     "caption": "An example of a project detail page. Each permit shows its agency, current status, and review steps.",
     "cta": {
       "label": "Explore project details",
-      "href": "/project-details"
+      "href": "/projects"
     }
   },
   "updates": {

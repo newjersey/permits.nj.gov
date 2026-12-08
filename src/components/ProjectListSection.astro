@@ -47,7 +47,7 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
         {projects.map(({ data: project }) => (
           <tr class="project-list__row">
             <th scope="row" class="project-list__project">
-              <a class="project-list__link" href={`/project-details/${slugify(project.name)}`}>
+              <a class="project-list__link" href={`/projects/${slugify(project.name)}`}>
                 {project.name}
               </a>
               <span class="project-list__company">{project.company}</span>

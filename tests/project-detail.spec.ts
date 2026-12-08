@@ -19,7 +19,7 @@ for (const project of projects) {
       await expect(breadcrumb.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
       await expect(
         breadcrumb.getByRole("link", { name: projectDetailsPage.title }),
-      ).toHaveAttribute("href", "/project-details");
+      ).toHaveAttribute("href", "/projects");
       await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(project.name);
 
       await expect(page.getByRole("heading", { level: 1, name: project.name })).toBeVisible();
