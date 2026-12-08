@@ -8,6 +8,8 @@ export default defineConfig({
   site: "https://permits.nj.gov",
   redirects: {
     "/towns": "/municipalities",
+    "/project-details": "/projects",
+    "/project-details/[slug]": "/projects/[slug]",
   },
   integrations: [
     sitemap({

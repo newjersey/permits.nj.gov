@@ -4,6 +4,6 @@
   "nav": [
     { "label": "Home", "href": "/" },
     { "label": "About", "href": "/about" },
-    { "label": "Project details", "href": "/project-details" }
+    { "label": "Project details", "href": "/projects" }
   ]
 }

@@ -16,7 +16,7 @@ const countyCell = (row: ReturnType<typeof projectRows>) => row.getByRole("cell"
 
 test.beforeEach(async ({ page }) => {
   await page.route(/googletagmanager\.com/, (route) => route.abort());
-  await page.goto("/project-details");
+  await page.goto("/projects");
 });
 
 test("renders one row per project in data order", async ({ page }) => {

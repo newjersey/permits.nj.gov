@@ -12,7 +12,7 @@ export interface ProjectFixture {
 }
 
 export const projects: ProjectFixture[] = readCollection<Omit<ProjectFixture, "path">>("projects")
-  .map((data) => ({ ...data, path: `/project-details/${slugify(data.name)}` }))
+  .map((data) => ({ ...data, path: `/projects/${slugify(data.name)}` }))
   .sort((a, b) => a.order - b.order);
 
 export const firstProject = projects[0];
