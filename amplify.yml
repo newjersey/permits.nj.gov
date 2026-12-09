@@ -8,7 +8,7 @@ applications:
           commands:
             - nvm install --skip-default-packages "$(cat .nvmrc)"
             - nvm use "$(cat .nvmrc)"
-            - corepack enable
+            - npm install --global pnpm@12.26.0
             - pnpm install --frozen-lockfile
         build:
           commands:
