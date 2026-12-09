@@ -12,8 +12,6 @@
 The pre-commit hook runs lint-staged. It is a fast local guard, not a replacement for the full
 checks.
 
-We follow "ship, show, ask"; a human approval is not a repository-wide merge requirement.
-
 ## Content Changes
 
 Prefer content collection entries over hard-coded copy:
