@@ -31,7 +31,7 @@ Install dependencies from the repository root:
 ```sh
 nvm install
 nvm use
-npm install --global pnpm@12.26.0
+corepack enable
 pnpm install --frozen-lockfile
 ```
 
@@ -66,14 +66,15 @@ checks. `pnpm test:unit` and `pnpm test:browser` are aliases. Run Astro checking
 sequentially because they share generated content caches.
 
 Use `pnpm format` to rewrite formatting intentionally. The pre-commit hook runs lint-staged as a
-fast local guard, not a replacement for full verification. CI runs separate quality, unit-test,
-build, browser/accessibility, and dependency-audit jobs. Renovate manages dependency updates.
+fast local guard, not a replacement for full verification. CI runs quality, unit-test, dependency
+audit, build, and browser/accessibility checks in one job, sharing the dependency installation and
+mock-feedback build. Renovate manages dependency updates.
 
 ## Deployment
 
 AWS Amplify builds from the workspace root and publishes `packages/permits-site/dist`.
 Configure `AMPLIFY_MONOREPO_APP_ROOT=packages/permits-site` for each deployed branch to match
-`amplify.yml`. Keep the pinned pnpm version in `amplify.yml` aligned with `package.json`.
+`amplify.yml`. Corepack uses the pnpm version pinned in the root `package.json`.
 
 Each branch has its own deployment and feedback mode:
 

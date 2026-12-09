@@ -92,7 +92,8 @@ git commit -S -m "fix: preserve keyboard access to permit timelines"
 Explain why the change is necessary. Reference a GitHub issue or internal ticket when available.
 Complete the [pull request template](.github/pull_request_template.md) with the outcome, important
 tradeoffs, exact verification, and accessibility considerations. Include before-and-after screenshots
-for visual changes. Internal maintainers can apply `pr-review` or `pr-show` to same-repository PRs;
+for visual changes alongside the explanation they support. Internal maintainers can apply
+`pr-review` or `pr-show` to same-repository PRs;
 outside contributors do not need access to internal review automation.
 
 Reviewer automation uses the existing `GH_SLACK_USER_MAP` variable and GitHub App and Slack secrets.

@@ -16,9 +16,9 @@ The workspace separates shared policy from the deployed application:
 - Root and package `AGENTS.md` files provide scoped guidance, with sibling `CLAUDE.md` symlinks.
 - Contributor documentation, the Code of Conduct, and the pull request template support outside
   contributions without requiring internal tickets or review tools.
-- Separate reusable workflows run quality, unit tests, builds, and browser/accessibility checks.
-  A dependency-audit workflow retains the production high-severity gate and adds the template’s
-  critical-severity gate across development dependencies.
+- CI retains the template’s pinned setup actions and verification commands. Dependency audits retain
+  the production high-severity gate and add the template’s critical-severity gate across development
+  dependencies.
 - Amplify builds at the workspace root and publishes the application package’s static output.
 
 ## Intentional differences
@@ -34,6 +34,8 @@ The migration avoids unused infrastructure and preserves compatible tooling:
 - Renovate remains the dependency-update system. Adding the template’s Dependabot configuration
   would duplicate package and GitHub Actions update requests.
 - Existing Grove imports remain; the template’s asset-copy scripts are unnecessary for this site.
+- Amplify uses Corepack from the pinned Node.js 24 environment to select pnpm from `package.json`,
+  rather than repeating its version in a global-install command.
 
 ### Product and quality
 
@@ -45,6 +47,8 @@ The migration retains product-specific behavior and existing quality checks:
   an immutable commit, and fork PRs skip this automation.
 - CSpell and the full browser suite remain, including route, content, feedback, and axe checks.
   `pnpm test` now means unit tests; `pnpm test:accessibility` runs the existing browser suite.
+- CI uses one job rather than the template’s reusable-workflow split. This single application shares
+  one dependency installation and one mock-feedback build instead of repeating setup across runners.
 - Astro linting stays enabled, unlike the template’s Astro override. The scrollable permit timeline
   keeps a file-scoped `tabindex` exception. Playwright environment flags and importer console output
   have narrowly scoped exceptions to the template’s TypeScript rules.

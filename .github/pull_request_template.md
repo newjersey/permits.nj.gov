@@ -4,7 +4,9 @@
 
 ## Outcome and approach
 
-<!-- Explain the user-visible result, why it matters, and non-obvious choices or alternatives. -->
+<!-- Explain the user-visible result, why it matters, and non-obvious choices or alternatives.
+     For visual changes, include desktop and mobile before-and-after screenshots alongside the
+     explanation they support. Omit screenshots when they would not help explain the change. -->
 
 ## Steps to test
 
@@ -19,10 +21,6 @@
 - [ ] Heading order, focus visibility, focus management, and reading order make sense.
 - [ ] The change works at mobile, tablet, and desktop sizes, including zoom.
 - [ ] Automated accessibility checks pass; manual checks and any exceptions are documented.
-
-## Screenshots
-
-<!-- Include before-and-after screenshots for visual changes. -->
 
 ## Author checklist
 
