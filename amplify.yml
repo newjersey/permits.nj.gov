@@ -1,20 +1,24 @@
 version: 1
-frontend:
-  phases:
-    preBuild:
-      commands:
-        - nvm install
-        - nvm use
-        - node --version
-        - corepack enable && corepack prepare pnpm@latest --activate
-        - pnpm install
-    build:
-      commands:
-        - pnpm run build
-  artifacts:
-    baseDirectory: dist
-    files:
-      - "**/*"
-  cache:
-    paths:
-      - node_modules/**/*
+applications:
+  - appRoot: packages/permits-site
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - nvm install --skip-default-packages "$(cat .nvmrc)"
+            - nvm use "$(cat .nvmrc)"
+            - npm install --global pnpm@12.26.0
+            - pnpm install --frozen-lockfile
+        build:
+          commands:
+            - pnpm --filter @newjersey/permits-site build
+      artifacts:
+        baseDirectory: packages/permits-site/dist
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - "node_modules/**/*"
+          - "packages/permits-site/node_modules/**/*"
+          - "packages/permits-site/.astro/**/*"

@@ -1,54 +1,45 @@
 {
-  "name": "business-permit-promotion",
-  "private": true,
-  "type": "module",
+  "name": "permits-nj-gov",
   "version": "1.0.0",
-  "packageManager": "pnpm@12.25.1",
+  "description": "New Jersey's public Permitting Dashboard Pilot information site",
+  "private": true,
+  "repository": "github:newjersey/permits.nj.gov",
+  "homepage": "https://permits.nj.gov",
+  "bugs": "https://github.com/newjersey/permits.nj.gov/issues",
+  "author": {
+    "name": "New Jersey Innovation Authority",
+    "url": "https://github.com/newjersey"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": "24.23.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "check": "pnpm check:biome && pnpm check:types && pnpm check:spelling",
-    "check:biome": "biome check .",
-    "check:types": "astro check",
-    "check:spelling": "cspell --no-progress --no-summary .",
-    "lint": "biome lint .",
-    "test": "playwright test",
-    "test:unit": "vitest run",
-    "test:unit:watch": "vitest",
-    "test:visual": "VISUAL=1 playwright test --grep @visual",
-    "clean": "rm -rf dist .astro test-results playwright-report blob-report node_modules/.vite",
+    "build": "pnpm --recursive --if-present run build",
+    "test": "pnpm --recursive --if-present run test",
+    "test:unit": "pnpm test",
+    "test:accessibility:install": "pnpm --recursive --workspace-concurrency=1 --if-present run test:accessibility:install",
+    "test:accessibility": "pnpm --recursive --workspace-concurrency=1 --if-present run test:accessibility",
+    "test:browser": "pnpm test:accessibility",
+    "typecheck": "pnpm --recursive --if-present run typecheck",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "import:dep": "node scripts/dep-import/index.ts",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "check": "biome check . && pnpm typecheck && pnpm check:spelling",
+    "check:spelling": "cspell --no-progress --no-summary .",
+    "check:fix": "biome check --write .",
     "prepare": "husky"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
-    "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.9",
-    "@emnapi/runtime": "1.11.3",
-    "@playwright/test": "1.65.2",
+    "@biomejs/biome": "2.6.10",
     "cspell": "10.7.0",
-    "csv-parse": "7.0.3",
     "husky": "9.1.7",
-    "lint-staged": "17.6.3",
-    "typescript": "6.0.3",
-    "vitest": "5.1.2"
-  },
-  "dependencies": {
-    "@astrojs/sitemap": "3.7.7",
-    "@newjersey/feedback-widget": "0.8.3",
-    "@newjersey/njwds": "2.12.1",
-    "astro": "7.4.14",
-    "sharp": "0.35.6"
+    "lint-staged": "17.7.0"
   },
   "lint-staged": {
-    "*.{astro,css,js,json,json5,jsonc,mjs,ts}": "biome check --write --no-errors-on-unmatched",
+    "*": "biome check --write --no-errors-on-unmatched",
     "*.{astro,css,js,json,json5,jsonc,md,mjs,ts,yaml,yml}": "cspell --no-progress --no-summary --no-must-find-files"
   }
 }

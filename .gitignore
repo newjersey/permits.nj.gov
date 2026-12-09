@@ -111,10 +111,8 @@ web_modules/
 
 # dotenv environment variable files
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -207,13 +205,20 @@ $RECYCLE.BIN/
 # build output
 dist/
 # generated types
-.astro/
+**/.astro/
 # browser test output
-blob-report/
-playwright-report/
-test-results/
+**/blob-report/
+**/playwright-report/
+**/test-results/
 # local visual baselines (pnpm test:visual)
-tests/visual.spec.ts-snapshots/
+**/tests/visual.spec.ts-snapshots/
+
+# Local browser automation and generated Grove assets
+.playwright-mcp/
+**/public/assets/grove/
 
 ## IDE Specific
 .idea
+
+# Private, local review notes are not publication material.
+/docs/pr-reviews/

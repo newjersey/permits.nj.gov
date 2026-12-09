@@ -2,30 +2,92 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-This repository contains the public information site for New Jersey's 2026 Permitting Dashboard
+This repository contains the public information site for New Jersey’s 2026 Permitting Dashboard
 Pilot. The pilot gives developers, businesses, and nonprofits a single place to track permit
-applications for ten selected housing, energy, and commercial real estate projects. This site
-explains the pilot and publishes the selected projects; it is a statically generated
-[Astro](https://astro.build/) site built on [Grove](https://grove.nj.gov), New Jersey's design
-system.
+applications for 10 selected housing, energy, and commercial real estate projects.
 
-![The New Jersey Permitting Dashboard homepage, with navigation and the heading "Permits from 3 state agencies, all in one place."](docs/screenshot.webp)
+![The New Jersey Permitting Dashboard homepage, with navigation and the heading “Permits from 3 state agencies, all in one place.”](docs/screenshot.webp)
 
-## Environments
+## Architecture
 
-AWS Amplify builds and publishes the site on every push. Each branch is linked to one environment:
+This pnpm monorepo follows the shared standards in the
+[Innovation monorepo template](https://github.com/newjersey/innovation-monorepo-template). It retains
+a single application, `@newjersey/permits-site`, in `packages/permits-site`.
 
-| Branch    | Environment | URL                                                      |
-| --------- | ----------- | -------------------------------------------------------- |
-| `main`    | Staging     | [staging.permits.nj.gov](https://staging.permits.nj.gov) |
-| `release` | Production  | [permits.nj.gov](https://permits.nj.gov)                 |
+The application uses [Astro](https://astro.build/) to generate static HTML and
+[Grove](https://grove.nj.gov), New Jersey’s design system, for its design foundation. It has no runtime
+backend or client-side UI framework. Typed content collections validate editorial JSON and Markdown
+at build time. Small browser scripts provide interactive behavior, analytics, and the feedback widget.
 
-`pnpm build` produces the static site in `dist/`, which is what Amplify publishes. The `ci` workflow
-runs on pull requests to `main` and on pushes to `main`.
+The root owns shared tooling, dependency policy, CI, and deployment configuration. The application
+package owns its source, content, DEP importer, framework configuration, and tests. Read the
+[application guide](packages/permits-site/README.md) for those details.
 
-## Releasing
+## Installation
 
-Merge to `main` first and confirm the change on staging. Then promote `main` to `release`:
+Use Node.js `24.23.0`, pinned in `.nvmrc`, and pnpm `12.26.0`, pinned in `package.json`.
+Install dependencies from the repository root:
+
+```sh
+nvm install
+nvm use
+npm install --global pnpm@12.26.0
+pnpm install --frozen-lockfile
+```
+
+## Development
+
+Start the application explicitly from the repository root:
+
+```sh
+pnpm --filter @newjersey/permits-site dev
+```
+
+Astro serves the site at `http://localhost:4321` by default. Local development does not require
+credentials. The feedback widget defaults to off; use `PUBLIC_FEEDBACK_WIDGET_MODE=mock` to test it
+without submitting responses. Local environment files belong in `packages/permits-site` and must not
+be committed.
+
+## Verification
+
+Run the shared verification commands from the repository root:
+
+```sh
+pnpm check
+pnpm test
+PUBLIC_FEEDBACK_WIDGET_MODE=mock pnpm build
+pnpm test:accessibility:install
+pnpm test:accessibility
+```
+
+`pnpm check` runs Biome, Astro type checking, and CSpell. `pnpm test` runs unit tests; browser tests
+now run through `pnpm test:accessibility`, including the existing route, content, feedback, and axe
+checks. `pnpm test:unit` and `pnpm test:browser` are aliases. Run Astro checking and building
+sequentially because they share generated content caches.
+
+Use `pnpm format` to rewrite formatting intentionally. The pre-commit hook runs lint-staged as a
+fast local guard, not a replacement for full verification. CI runs separate quality, unit-test,
+build, browser/accessibility, and dependency-audit jobs. Renovate manages dependency updates.
+
+## Deployment
+
+AWS Amplify builds from the workspace root and publishes `packages/permits-site/dist`.
+Configure `AMPLIFY_MONOREPO_APP_ROOT=packages/permits-site` for each deployed branch to match
+`amplify.yml`. Keep the pinned pnpm version in `amplify.yml` aligned with `package.json`.
+
+Each branch has its own deployment and feedback mode:
+
+| Branch    | Environment | URL                                                      | `PUBLIC_FEEDBACK_WIDGET_MODE` |
+| --------- | ----------- | -------------------------------------------------------- | ----------------------------- |
+| `main`    | Staging     | [staging.permits.nj.gov](https://staging.permits.nj.gov) | `mock` or `off`               |
+| `release` | Production  | [permits.nj.gov](https://permits.nj.gov)                 | `prod`                        |
+
+Set the feedback mode in Amplify’s branch environment settings. Unset or unrecognized values disable
+the widget. Use `prod` only for production so testing stays out of the shared feedback dataset.
+
+### Releasing
+
+Merge to `main` and confirm staging before promoting the change to `release`:
 
 ```sh
 git fetch origin
@@ -34,194 +96,48 @@ git merge --ff-only origin/main
 git push origin release
 ```
 
-Amplify picks up the push and deploys to production; verify the change on
-[permits.nj.gov](https://permits.nj.gov) afterward.
+If the fast-forward merge fails, stop and reconcile branch drift rather than creating a merge
+commit. Amplify deploys the push to production. Verify the published site afterward.
 
-`--ff-only` is deliberate. If `release` has drifted from `main`, the merge fails instead of creating a
-merge commit, which is the signal to stop and reconcile the branches by hand.
+Pushing to `release` also creates a Git tag and GitHub release. The default version change is a
+patch; include `#minor` or `#major` in a commit message to select a different change.
 
-Pushing to `release` also auto-creates a git tag (patch bump by default). Include `#minor` or
-`#major` in a commit message on `release` to bump differently.
+### Monorepo rollout
 
-## Getting started
+Coordinate these settings when merging the workspace migration:
 
-Requires Node.js 24 (see `.nvmrc`). Corepack ships with Node.js and installs the pnpm version pinned
-in `package.json`.
+1. Set `AMPLIFY_MONOREPO_APP_ROOT=packages/permits-site` for staging before its first migrated build.
+2. Configure branch protection or rulesets with the new CI job names after they have run on the
+   migration PR. Preserve any existing required checks until their replacements are active.
+3. Verify staging routes, images, redirects, and feedback behavior before promoting to `release`.
+4. Set the production package root when promoting the migration, then verify production and tagging.
 
-```sh
-corepack enable
-pnpm install
-pnpm dev
-```
-
-## Commands
-
-| Command                        | Purpose                                                                                                             |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                     | Start the local Astro development server                                                                            |
-| `pnpm build`                   | Build the production site into `dist/`                                                                              |
-| `pnpm preview`                 | Serve the production build locally                                                                                  |
-| `pnpm check`                   | Run Biome, Astro type checking, and CSpell                                                                          |
-| `pnpm test`                    | Run Playwright and axe tests against desktop, tablet, and mobile                                                    |
-| `pnpm test:unit`               | Run Vitest unit tests; `pnpm test:unit:watch` reruns them on change                                                 |
-| `pnpm test:visual`             | Compare screenshots against local baselines (local only; see [Visual regression checks](#visual-regression-checks)) |
-| `pnpm import:dep <report.csv>` | Update DEP permits from a DEP permit tracker report; add `--dry-run` to preview without writing                     |
-| `pnpm format`                  | Format supported files with Biome                                                                                   |
-| `pnpm clean`                   | Remove build output, test artifacts, and local caches                                                               |
-
-Run `pnpm check`, `pnpm test:unit`, `pnpm build`, and `pnpm test` before opening a pull request.
-The same checks run in GitHub Actions.
-
-The feedback widget tests skip unless the build has the widget. To include them, build with
-`PUBLIC_FEEDBACK_WIDGET_MODE=mock pnpm build` (CI does this).
-
-To run a single gate instead of the whole `check` chain:
-
-| Command               | Purpose                                                  |
-| --------------------- | -------------------------------------------------------- |
-| `pnpm check:biome`    | Lint and check formatting with Biome                     |
-| `pnpm check:types`    | Validate templates and collection types with Astro Check |
-| `pnpm check:spelling` | Check spelling with CSpell                               |
-| `pnpm lint`           | Lint only, without the formatting check                  |
-| `pnpm format:check`   | Report formatting problems without writing changes       |
-
-## Project structure
-
-```text
-src/
-├── assets/          # Images and icons processed by Astro
-├── components/      # Stateless page sections and shared UI
-├── content/         # Editor-facing page, project, and FAQ content
-├── content.config.ts
-├── layouts/         # Shared document structure and metadata
-├── pages/           # File-based routes; index.astro is the only route
-└── styles/          # Site-wide additions to Grove
-public/              # Files served verbatim, such as favicons and robots.txt
-tests/               # Playwright browser and accessibility tests
-docs/                # Repository documentation assets
-```
-
-The site is static HTML. There is no client-side framework and no application JavaScript.
-
-## Content
-
-Most approved messaging can be changed without editing a component:
-
-- General page content and metadata: `src/content/pages/home.json`
-- Pilot projects: one JSON file per project in `src/content/projects/`
-- FAQ questions and answers: one Markdown file per entry in `src/content/faqs/`
-
-`src/content.config.ts` defines and validates all three collections during development and builds, so
-a malformed entry fails the build rather than reaching the site. The numeric `order` field controls
-display sequence. See [CONTRIBUTING.md](CONTRIBUTING.md) for content conventions.
-
-Images imported from `src/assets/` are optimized by Astro at build time. Files that need a stable
-public filename, such as favicons and social sharing images, live in `public/`.
-
-## Architecture
-
-- **Astro**, building to static HTML with no adapter and no runtime backend
-- **[Grove](https://grove.nj.gov)** as the design-system baseline, delivered by the
-  `@newjersey/njwds` package, with site-specific additions in `src/styles/global.css`
-- **Typed content collections** validated by Zod schemas in `src/content.config.ts`
-- **`@astrojs/sitemap`** for sitemap generation and **`sharp`** for image optimization
-- **One build-time environment variable**, `PUBLIC_FEEDBACK_WIDGET_MODE`, set per branch in the
-  Amplify console (see [Feedback widget](#feedback-widget))
-
-`src/pages/index.astro` loads and sorts the content collections, then composes the page from focused
-Astro components. `src/layouts/BaseLayout.astro` owns the document shell, metadata, analytics, global
-Grove styles, and skip navigation.
-
-### Feedback widget
-
-Every page's footer includes the statewide
-[NJ feedback widget](https://github.com/newjersey/feedback-widget). `PUBLIC_FEEDBACK_WIDGET_MODE`
-controls it at build time:
-
-| Value  | Behavior                                                                      |
-| ------ | ----------------------------------------------------------------------------- |
-| `prod` | Renders the widget and submits ratings, comments, and emails for real         |
-| `mock` | Renders the widget but stubs its API calls in the browser, so nothing is sent |
-| `off`  | Renders nothing and never loads the widget bundle                             |
-
-Unset or unrecognized values fall back to `off`. Use `prod` only on the `release` branch so staging
-and local testing stay out of the shared feedback dataset. The widget still pushes a
-`click_feedback_rating` event to `window.dataLayer` in every mode except `off`.
-
-## Testing and quality
-
-- **Biome** handles formatting and linting, including experimental Astro file support.
-- **Astro Check** validates templates and collection types.
-- **CSpell** catches copy errors across source and documentation.
-- **Playwright** tests the production build at desktop and mobile viewports, verifying primary page
-  content, image loading, local links, and safe new-tab links.
-- **`@axe-core/playwright`** asserts WCAG 2.1 A and AA rules against the built page.
-
-A Husky pre-commit hook runs `lint-staged` as a fast local guard. It is not a substitute for the full
-checks.
-
-### Visual regression checks (local only)
-
-`tests/visual.spec.ts` screenshots each page, plus a few interactive states (open mobile menu, About
-timeline, keyboard focus), at every viewport and compares them pixel by pixel against baselines. Use it
-to confirm that a styling or refactoring change looks the same as `main`, or changes only what you
-intended.
-
-This only runs locally because screenshots render differently on development machines and the CI runner,
-so the suite is excluded from `pnpm test` and CI, and baselines in `tests/visual.spec.ts-snapshots/` are
-gitignored.
-
-Record baselines from `main` before you compare your branch. The tests run against the production
-build, so rebuild after every branch switch:
-
-```sh
-# 1. Record baselines from main
-git switch main
-pnpm build
-pnpm test:visual --update-snapshots
-
-# 2. Compare your branch against them
-git switch your-branch
-pnpm build
-pnpm test:visual
-```
-
-Baselines are untracked, so they stay in place when you switch branches. If a comparison fails,
-`test-results/` contains the expected, actual, and diff images for each screenshot; the diff highlights
-changed pixels in red. Re-record baselines from `main` whenever `main` changes.
-
-## Accessibility
-
-The site targets WCAG 2.1 AA. Automated axe checks run in CI on every pull request, but they do not
-cover everything: reviewers are also expected to verify keyboard navigation, visible focus, heading
-order, and responsive behavior, as listed in the
-[pull request template](.github/pull_request_template.md).
+These are deployment and repository settings; changing `amplify.yml` alone does not configure them.
 
 ## Contributing
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) — development workflow, content and component conventions,
-  dependency and pull request expectations
-- [SECURITY.md](SECURITY.md) — how to report a vulnerability
-- [Issue templates](.github/ISSUE_TEMPLATE) — bug reports and tasks
+We welcome bug reports, documentation improvements, accessibility feedback, and code contributions.
+Read the [contribution guide](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), and
+[development guidance](AGENTS.md) before contributing. Report vulnerabilities privately using the
+[security policy](SECURITY.md), not a public issue.
 
-## About the pilot
+## Contact
 
-The Permitting Dashboard Pilot is run with the Governor's Cross-Agency Permitting Team and involves
-the New Jersey Department of Environmental Protection (DEP), the Department of Transportation (DOT),
-and the Department of Community Affairs (DCA). The State randomly selected the ten projects tracked in
-the pilot, and it will expand to more projects and project types throughout 2026.
+For questions about permits or the pilot, email [permits@nj.gov](mailto:permits@nj.gov). You can
+[sign up for permitting updates](https://public.govdelivery.com/accounts/NJGOV/signup/49470).
+For repository support, email [team@innovation.nj.gov](mailto:team@innovation.nj.gov).
 
-Eligible projects that applied but were not selected can participate in the broader advisory group,
-which provides feedback and recommendations to the Cross-Agency Permitting Team. Input is welcome from
-all New Jerseyans, whether or not they applied:
-
-- Share feedback at [permits@nj.gov](mailto:permits@nj.gov)
-- [Sign up for email updates](https://public.govdelivery.com/accounts/NJGOV/signup/49470) about future
-  phases
-
-The pilot does not confer any enforceable rights on any party, and it does not guarantee any
-particular outcome for entities that submit their projects or are selected to participate.
+To explore working with the New Jersey Innovation Authority, read about
+[joining the team](https://innovation.nj.gov/join.html).
 
 ## License
 
 Code in this repository is licensed under the [MIT License](LICENSE).
+
+## Disclaimer
+
+The inclusion of development tools and technologies does not imply endorsement or recommendation.
+Evaluate their suitability for your own use.
+
+The pilot does not confer any enforceable rights on any party, and it does not guarantee any
+particular outcome for entities that submit their projects or are selected to participate.
