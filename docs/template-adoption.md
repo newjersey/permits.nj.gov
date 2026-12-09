@@ -41,7 +41,7 @@ The migration retains product-specific behavior and existing quality checks:
 
 - Existing content collections, routes, analytics, feedback modes, and release tagging remain.
 - Existing reviewer selection stays scoped to this team rather than adopting the template’s team
-  and Slack channel. Its mapping comes from a repository secret, its shared scripts are pinned to
+  and Slack channel. Its mapping remains a variable, its shared scripts are pinned to
   an immutable commit, and fork PRs skip this automation.
 - CSpell and the full browser suite remain, including route, content, feedback, and axe checks.
   `pnpm test` now means unit tests; `pnpm test:accessibility` runs the existing browser suite.

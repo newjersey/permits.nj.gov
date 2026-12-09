@@ -12,15 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - name: Check reviewer mapping configuration
-        env:
-          GH_SLACK_USER_MAP: ${{ secrets.GH_SLACK_USER_MAP }}
-        run: |
-          if [ -z "$GH_SLACK_USER_MAP" ]; then
-            echo "::error::Set the GH_SLACK_USER_MAP repository secret before using reviewer automation."
-            exit 1
-          fi
-
       - name: Generate GitHub App Token
         id: generate-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -53,7 +44,7 @@ jobs:
           NUMBER_OF_REVIEWERS: 2
           GH_PR_NUMBER: ${{ github.event.pull_request.number }}
           GH_PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          GH_SLACK_USER_MAP: ${{ secrets.GH_SLACK_USER_MAP }}
+          GH_SLACK_USER_MAP: ${{ vars.GH_SLACK_USER_MAP }}
           SLACK_TOKEN: ${{ secrets.SLACK_OAUTH_TOKEN }}
 
       - name: Look up new reviewers in Slack
@@ -62,7 +53,7 @@ jobs:
         uses: ./.github/actions/lookup-slack-users
         with:
           github_usernames: ${{ steps.select-reviewers.outputs.picked_reviewers }}
-          github_slack_mapping: ${{ secrets.GH_SLACK_USER_MAP }}
+          github_slack_mapping: ${{ vars.GH_SLACK_USER_MAP }}
 
       - name: Gather reviewers for Slack message
         id: reviewers-for-slack
@@ -84,7 +75,7 @@ jobs:
         uses: ./.github/actions/lookup-slack-users
         with:
           github_usernames: ${{ steps.reviewers-for-slack.outputs.github-usernames }}
-          github_slack_mapping: ${{ secrets.GH_SLACK_USER_MAP }}
+          github_slack_mapping: ${{ vars.GH_SLACK_USER_MAP }}
 
       - name: Look up PR author in Slack
         id: lookup-pr-author

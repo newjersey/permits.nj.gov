@@ -23,6 +23,10 @@ An internal ticket is not required for an outside contribution.
 Use a short-lived branch for each logical change. Keep pull requests small enough to review in one
 sitting; split larger work into independently useful increments.
 
+We follow “ship, show, ask.” Ship straightforward changes without prior review, show changes when
+sharing context is useful, and ask for review when you need feedback before shipping. There is no
+repository-wide requirement for a human approval before merging.
+
 ## Development workflow
 
 Follow the [installation instructions](README.md#installation), then work from the repository root:
@@ -91,9 +95,8 @@ tradeoffs, exact verification, and accessibility considerations. Include before-
 for visual changes. Internal maintainers can apply `pr-review` or `pr-show` to same-repository PRs;
 outside contributors do not need access to internal review automation.
 
-Maintainers must configure the `GH_SLACK_USER_MAP` repository secret before using reviewer
-automation. Keep the mapping out of repository variables and public logs. The workflow also requires
-the existing GitHub App and Slack secrets; it does not run for fork pull requests.
+Reviewer automation uses the existing `GH_SLACK_USER_MAP` variable and GitHub App and Slack secrets.
+The username mapping is not treated as confidential. The workflow does not run for fork pull requests.
 
 If no reviewer responds within a few days, email
 [team@innovation.nj.gov](mailto:team@innovation.nj.gov).

@@ -107,8 +107,8 @@ patch; include `#minor` or `#major` in a commit message to select a different ch
 Coordinate these settings when merging the workspace migration:
 
 1. Set `AMPLIFY_MONOREPO_APP_ROOT=packages/permits-site` for staging before its first migrated build.
-2. Configure branch protection or rulesets with the new CI job names after they have run on the
-   migration PR. Preserve any existing required checks until their replacements are active.
+2. Confirm branch rules and any required status checks before merging. The team follows “ship,
+   show, ask”; a human approval is not a repository-wide merge requirement.
 3. Verify staging routes, images, redirects, and feedback behavior before promoting to `release`.
 4. Set the production package root when promoting the migration, then verify production and tagging.
 
