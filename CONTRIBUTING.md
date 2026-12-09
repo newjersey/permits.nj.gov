@@ -1,108 +1,86 @@
 # Contributing
 
-This project is built with public money for public benefit. We welcome contributions from other
-agencies, civic technologists, and people who use the site. You can report a bug, suggest a feature,
-improve documentation, share accessibility feedback, or contribute code.
+## Development Workflow
 
-## Community and support
+1. Use Node.js 24 and run `corepack enable`.
+2. Install dependencies from the repository root with `pnpm install --frozen-lockfile`.
+3. Start the site with `pnpm dev`.
+4. Keep changes focused and preserve approved content and visual design unless the work explicitly
+   changes them.
+5. Run `pnpm check`, `pnpm test:unit`, `pnpm build`, and `pnpm test` before requesting review.
 
-Follow our [Code of Conduct](CODE_OF_CONDUCT.md). Email
-[team@innovation.nj.gov](mailto:team@innovation.nj.gov) for conduct concerns or repository support.
-Use [GitHub issues](https://github.com/newjersey/permits.nj.gov/issues) for general bugs and questions.
-Search existing issues before opening a new report and include reproduction steps when possible.
+The pre-commit hook runs lint-staged. It is a fast local guard, not a replacement for the full
+checks.
 
-Report security concerns privately using [SECURITY.md](SECURITY.md). Do not include sensitive data
-or credentials in public issues, pull requests, screenshots, or logs.
+We follow "ship, show, ask"; a human approval is not a repository-wide merge requirement.
 
-## Proposing a change
+## Content Changes
 
-Open an issue before substantial feature work. Explain the user problem, intended outcome, and
-acceptance criteria so the team can discuss feasibility and scope before implementation.
-An internal ticket is not required for an outside contribution.
+Prefer content collection entries over hard-coded copy:
 
-Use a short-lived branch for each logical change. Keep pull requests small enough to review in one
-sitting; split larger work into independently useful increments.
+- Update shared page content in `packages/permits-site/src/content/pages/home.json`.
+- Add or update one file per project in `packages/permits-site/src/content/projects/`.
+- Add or update one Markdown file per FAQ in `packages/permits-site/src/content/faqs/`.
 
-We follow “ship, show, ask.” Ship straightforward changes without prior review, show changes when
-sharing context is useful, and ask for review when you need feedback before shipping. There is no
-repository-wide requirement for a human approval before merging.
+When the content model changes, update `packages/permits-site/src/content.config.ts` first. Use explicit schemas and
+constrained values where the allowed content is known. Do not bypass collection types with casts.
 
-## Development workflow
+Project and FAQ filenames begin with their display order for readability, but rendering uses the
+numeric `order` field. Keep both in sync.
 
-Follow the [installation instructions](README.md#installation), then work from the repository root:
+## Component Design
 
-```sh
-pnpm install --frozen-lockfile
-pnpm --filter @newjersey/permits-site dev
-```
+Use focused Astro components under `packages/permits-site/src/components/`. Organize by meaningful page section or
+reusable behavior rather than a formal atoms/molecules hierarchy.
 
-Preserve approved content and visual design unless the change explicitly addresses them. Keep
-credentials, raw agency reports, local review notes, and generated artifacts out of commits.
+Components should:
 
-Use the shared verification commands before requesting review:
+- Accept typed props and remain stateless by default.
+- Own the markup and scoped styles for one clear responsibility.
+- Use semantic HTML before adding ARIA.
+- Reuse a component when it removes meaningful duplication or centralizes behavior.
+- Import local images from `packages/permits-site/src/assets/` and render them with Astro's `Image` or `Picture`.
+- Use Grove's `uswds-init.min.js` and `uswds.min.js` for documented interactions when the server-rendered document is the sole DOM owner.
+  - This will not be compatible in an Astro island that uses React, if we ever incorporate one.
 
-```sh
-pnpm check
-pnpm test
-PUBLIC_FEEDBACK_WIDGET_MODE=mock pnpm build
-pnpm test:accessibility:install
-pnpm test:accessibility
-```
+Do not add React or another UI framework for a static component. If future functionality requires
+browser state, use the smallest suitable Astro island, document why hydration is needed, and choose
+the narrowest appropriate `client:*` directive.
 
-The pre-commit hook runs lint-staged. CI enforces static checks, unit tests, production builds,
-browser/accessibility tests, and dependency audits. Formatting and linting belong to tooling;
-human review focuses on correctness, contracts, security, accessibility, and maintainability.
+## Styles
 
-## Content and component changes
+[Grove](https://grove.nj.gov) is the design-system baseline, delivered by the `@newjersey/njwds`
+package. Put truly global tokens and compatibility rules in
+`packages/permits-site/src/styles/global.css`; keep component-specific rules in scoped component styles.
 
-Read the [application guidance](packages/permits-site/AGENTS.md) and
-[application guide](packages/permits-site/README.md) before editing the site.
+Preserve keyboard access, visible focus, responsive behavior, heading order, and sufficient color
+contrast. New-tab links must use `rel="noopener"` and include accessible new-tab text; use
+`ExternalLink.astro` for this behavior.
 
-Keep editorial content in `packages/permits-site/src/content/`. Update validation schemas with
-content-model changes. Filenames help editors navigate content, but numeric `order` fields control
-display order. Confirm source data and publication approval separately from schema validity.
+## Dependencies
 
-Use focused, typed Astro components and Grove primitives. Preserve keyboard access, visible focus,
-responsive behavior, heading order, and color contrast. Use `ExternalLink.astro` for new-tab links.
-New work targets WCAG 2.2 AA; the current automated suite scans WCAG 2.1 A and AA and does not replace
-manual verification. Describe which checks you performed and any remaining gaps.
+Use pnpm and commit changes to `pnpm-lock.yaml`. Prefer Astro's built-in capabilities before adding
+a package. Explain new runtime dependencies in the pull request and remove packages that are no
+longer used.
 
-## Dependencies and code style
+For framework upgrades, use Astro's official upgrader when available, then run all quality gates
+sequentially. Avoid running `astro check` and `astro build` concurrently because they share Astro's
+generated content cache.
 
-Use the pinned Node.js and pnpm versions. Direct dependencies must have exact versions. Add
-application dependencies to `@newjersey/permits-site` and shared tooling at the root, then commit the
-lockfile. Explain new runtime dependencies in the pull request and remove unused packages.
+TypeScript is pinned to 6.0 because the current `@astrojs/check` release does not support TypeScript
+7. Revisit the pin when Astro Check adds support.
 
-Renovate manages package and GitHub Actions updates; do not add a second update bot. Keep TypeScript
-on version 6 until Astro Check supports version 7. For framework upgrades, prefer Astro’s official
-upgrader and run quality gates sequentially; Astro checking and building share generated caches.
+## Analytics
 
-Follow [AGENTS.md](AGENTS.md), the package guidance, and the configured Biome and TypeScript rules.
-Preserve documented configuration and command-line exceptions rather than removing useful behavior
-to satisfy a lint rule.
+`BaseLayout.astro` loads both Google Analytics measurement ID `G-MQW66RVY5X` and Google Tag Manager
+container `GTM-WC35BQ2B`. The GTM container must not emit the same Google Analytics measurement ID, or
+visits will be counted twice. Browser tests block analytics requests.
 
-## Commits and pull requests
+## Pull Requests
 
-Cryptographically sign commits and use conventional commit syntax:
+Describe the user-visible result, implementation choices that affect future work, and exact
+verification performed. Include desktop and mobile screenshots for visual changes. Do not include
+generated `dist/`, `.astro/`, Playwright reports, or local environment files.
 
-```sh
-git commit -S -m "fix: preserve keyboard access to permit timelines"
-```
-
-Explain why the change is necessary. Reference a GitHub issue or internal ticket when available.
-Complete the [pull request template](.github/pull_request_template.md) with the outcome, important
-tradeoffs, exact verification, and accessibility considerations. Include before-and-after screenshots
-for visual changes alongside the explanation they support. Internal maintainers can apply
-`pr-review` or `pr-show` to same-repository PRs;
-outside contributors do not need access to internal review automation.
-
-Reviewer automation uses the existing `GH_SLACK_USER_MAP` variable and GitHub App and Slack secrets.
-The username mapping is not treated as confidential. The workflow does not run for fork pull requests.
-
-If no reviewer responds within a few days, email
-[team@innovation.nj.gov](mailto:team@innovation.nj.gov).
-
-## License
-
-This project uses the [MIT License](LICENSE). By contributing, you agree to release your work
-under that license.
+Internal tickets and review tools are not required for outside contributors. Follow the
+[Code of Conduct](CODE_OF_CONDUCT.md), and use [SECURITY.md](SECURITY.md) to report vulnerabilities.

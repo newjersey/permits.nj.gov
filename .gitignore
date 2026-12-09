@@ -219,6 +219,3 @@ dist/
 
 ## IDE Specific
 .idea
-
-# Private, local review notes are not publication material.
-/docs/pr-reviews/

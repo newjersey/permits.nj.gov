@@ -13,7 +13,7 @@ Read the nearest `AGENTS.md` before changing files. More specific instructions o
 - Use the Node.js version in `.nvmrc` and the exact pnpm version in root `package.json`.
 - Install from the repository root with `pnpm install --frozen-lockfile`.
 - Pin direct dependencies to exact versions and commit `pnpm-lock.yaml`.
-- Never commit credentials, raw agency reports, local review notes, or generated build output.
+- Never commit credentials or generated build output.
 
 ## Commands
 
@@ -21,12 +21,12 @@ Run verification from the repository root:
 
 ```sh
 pnpm check
-pnpm test
+pnpm test:unit
 pnpm build
-pnpm test:accessibility
+pnpm test
 ```
 
-Run development, preview, import, and watch commands with `pnpm --filter @newjersey/permits-site`.
+Existing root commands forward to the application; explicit package filters are also available.
 Build with `PUBLIC_FEEDBACK_WIDGET_MODE=mock` before browser tests to exercise feedback behavior
 without submitting real responses. Do not run Astro checking and building concurrently; they share
 generated content caches. Use `pnpm format` only when intentionally rewriting files.
@@ -44,7 +44,7 @@ generated content caches. Use `pnpm format` only when intentionally rewriting fi
 Use the repository documents for detailed requirements:
 
 - `README.md` explains setup, architecture, commands, and deployment.
-- `CONTRIBUTING.md` defines contribution, signing, and review requirements.
+- `CONTRIBUTING.md` explains content changes, development conventions, and review expectations.
 - `SECURITY.md` defines private vulnerability reporting.
 - `.claude/rules/typescript.md` contains path-scoped TypeScript guidance.
 - `packages/permits-site/AGENTS.md` describes Astro, Grove, content, and testing practices.

@@ -1,5 +1,5 @@
 {
-  "name": "permits-nj-gov",
+  "name": "business-permit-promotion",
   "version": "1.0.0",
   "description": "New Jersey's public Permitting Dashboard Pilot information site",
   "private": true,
@@ -16,9 +16,16 @@
     "node": "24.23.0"
   },
   "scripts": {
+    "dev": "pnpm --filter @newjersey/permits-site dev",
     "build": "pnpm --recursive --if-present run build",
-    "test": "pnpm --recursive --if-present run test",
-    "test:unit": "pnpm test",
+    "preview": "pnpm --filter @newjersey/permits-site preview",
+    "astro": "pnpm --filter @newjersey/permits-site astro",
+    "test": "pnpm test:accessibility",
+    "test:unit": "pnpm --recursive --if-present run test",
+    "test:unit:watch": "pnpm --filter @newjersey/permits-site test:unit:watch",
+    "test:visual": "pnpm --filter @newjersey/permits-site test:visual",
+    "clean": "pnpm --filter @newjersey/permits-site clean",
+    "import:dep": "node packages/permits-site/scripts/dep-import/index.ts",
     "test:accessibility:install": "pnpm --recursive --workspace-concurrency=1 --if-present run test:accessibility:install",
     "test:accessibility": "pnpm --recursive --workspace-concurrency=1 --if-present run test:accessibility",
     "test:browser": "pnpm test:accessibility",
@@ -27,7 +34,9 @@
     "format:check": "biome format .",
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
-    "check": "biome check . && pnpm typecheck && pnpm check:spelling",
+    "check": "pnpm check:biome && pnpm check:types && pnpm check:spelling",
+    "check:biome": "biome check .",
+    "check:types": "pnpm typecheck",
     "check:spelling": "cspell --no-progress --no-summary .",
     "check:fix": "biome check --write .",
     "prepare": "husky"

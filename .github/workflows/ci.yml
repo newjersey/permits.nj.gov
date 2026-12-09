@@ -31,22 +31,23 @@ jobs:
       - name: Run static checks
         run: pnpm check
       - name: Run unit tests
-        run: pnpm test
+        run: pnpm test:unit
+      - name: Build production site
+        run: pnpm build
+        env:
+          PUBLIC_FEEDBACK_WIDGET_MODE: mock
+      # The widget tests skip when the widget is missing, so fail here instead of passing silently.
+      - name: Check feedback widget is in the build
+        run: |
+          grep -q '<feedback-widget' packages/permits-site/dist/index.html || {
+            echo "::error::packages/permits-site/dist/index.html has no <feedback-widget>; was PUBLIC_FEEDBACK_WIDGET_MODE=mock set?"
+            exit 1
+          }
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level high
       - name: Audit all dependencies
         run: pnpm audit --audit-level critical
-      - name: Build production site with mock feedback
-        run: pnpm build
-        env:
-          PUBLIC_FEEDBACK_WIDGET_MODE: mock
-      - name: Check feedback widget is in the build
-        run: |
-          grep -q '<feedback-widget' packages/permits-site/dist/index.html || {
-            echo "::error::The built site has no <feedback-widget>; was PUBLIC_FEEDBACK_WIDGET_MODE=mock set?"
-            exit 1
-          }
-      - name: Install Chromium
+      - name: Install Playwright
         run: pnpm test:accessibility:install
-      - name: Run browser and accessibility tests
-        run: pnpm test:accessibility
+      - name: Run browser tests
+        run: pnpm test

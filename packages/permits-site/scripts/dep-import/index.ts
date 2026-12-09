@@ -1,7 +1,7 @@
 // Updates DEP permits in src/content/projects from a DEP permit tracker report (CSV).
 //
-// From the repository root, use pnpm --filter @newjersey/permits-site import:dep
-// with an absolute report path. Add --dry-run to preview without writing files.
+//   pnpm import:dep <report.csv>            Apply the report and write changed project files.
+//   pnpm import:dep <report.csv> --dry-run  Show what would change without writing anything.
 
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,9 +20,7 @@ const { values, positionals } = parseArgs({
 });
 const [reportPath] = positionals;
 if (!reportPath) {
-  console.error(
-    "Usage: pnpm --filter @newjersey/permits-site import:dep /absolute/path/to/report.csv [--dry-run]",
-  );
+  console.error("Usage: pnpm import:dep <report.csv> [--dry-run]");
   process.exit(1);
 }
 
