@@ -11,9 +11,9 @@
     "url": "https://github.com/newjersey"
   },
   "license": "MIT",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
-    "node": "24.23.0"
+    "node": "24.24.0"
   },
   "scripts": {
     "dev": "pnpm --filter @newjersey/permits-site dev",

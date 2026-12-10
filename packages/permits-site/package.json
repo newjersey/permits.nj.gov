@@ -5,7 +5,7 @@
   "type": "module",
   "version": "1.0.0",
   "engines": {
-    "node": "24.23.0"
+    "node": "24.24.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -33,7 +33,7 @@
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
     "@newjersey/feedback-widget": "0.8.3",
-    "@newjersey/njwds": "2.12.1",
+    "@newjersey/njwds": "2.12.2",
     "astro": "7.4.14",
     "sharp": "0.35.6"
   }
