@@ -20,8 +20,11 @@ AWS Amplify builds and publishes the site on every push. Each branch is linked t
 | `main`    | Staging     | [staging.permits.nj.gov](https://staging.permits.nj.gov) |
 | `release` | Production  | [permits.nj.gov](https://permits.nj.gov)                 |
 
-`pnpm build` produces the static site in `dist/`, which is what Amplify publishes. The `ci` workflow
-runs on pull requests to `main` and on pushes to `main`.
+`pnpm build` produces the static site in `packages/permits-site/dist/`, which is what Amplify publishes.
+The `ci` workflow runs on pull requests to `main` and on pushes to `main`.
+
+Set `AMPLIFY_MONOREPO_APP_ROOT=packages/permits-site` for each Amplify branch when it adopts the
+workspace layout, matching the `appRoot` in `amplify.yml`.
 
 ## Releasing
 
@@ -50,16 +53,19 @@ in `package.json`.
 
 ```sh
 corepack enable
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
+
+The application lives in `packages/permits-site`. Run commands from the repository root; existing
+root commands forward to the application, while shared tooling and configuration remain at the root.
 
 ## Commands
 
 | Command                        | Purpose                                                                                                             |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `pnpm dev`                     | Start the local Astro development server                                                                            |
-| `pnpm build`                   | Build the production site into `dist/`                                                                              |
+| `pnpm build`                   | Build the production site into `packages/permits-site/dist/`                                                        |
 | `pnpm preview`                 | Serve the production build locally                                                                                  |
 | `pnpm check`                   | Run Biome, Astro type checking, and CSpell                                                                          |
 | `pnpm test`                    | Run Playwright and axe tests against desktop, tablet, and mobile                                                    |
@@ -88,48 +94,50 @@ To run a single gate instead of the whole `check` chain:
 ## Project structure
 
 ```text
-src/
-├── assets/          # Images and icons processed by Astro
-├── components/      # Stateless page sections and shared UI
-├── content/         # Editor-facing page, project, and FAQ content
-├── content.config.ts
-├── layouts/         # Shared document structure and metadata
-├── pages/           # File-based routes; index.astro is the only route
-└── styles/          # Site-wide additions to Grove
-public/              # Files served verbatim, such as favicons and robots.txt
-tests/               # Playwright browser and accessibility tests
-docs/                # Repository documentation assets
+packages/permits-site/
+├── src/
+│   ├── assets/          # Images and icons processed by Astro
+│   ├── components/      # Stateless page sections and shared UI
+│   ├── content/         # Editor-facing page, project, and FAQ content
+│   ├── content.config.ts
+│   ├── layouts/         # Shared document structure and metadata
+│   ├── pages/           # File-based routes
+│   └── styles/          # Site-wide additions to Grove
+├── public/              # Files served verbatim, such as favicons and robots.txt
+├── scripts/dep-import/  # DEP report importer
+└── tests/               # Playwright browser and accessibility tests
+docs/                    # Repository documentation assets
 ```
 
-The site is static HTML. There is no client-side framework and no application JavaScript.
+The site is static HTML. There is no client-side framework.
 
 ## Content
 
 Most approved messaging can be changed without editing a component:
 
-- General page content and metadata: `src/content/pages/home.json`
-- Pilot projects: one JSON file per project in `src/content/projects/`
-- FAQ questions and answers: one Markdown file per entry in `src/content/faqs/`
+- General page content and metadata: `packages/permits-site/src/content/pages/home.json`
+- Pilot projects: one JSON file per project in `packages/permits-site/src/content/projects/`
+- FAQ questions and answers: one Markdown file per entry in `packages/permits-site/src/content/faqs/`
 
-`src/content.config.ts` defines and validates all three collections during development and builds, so
+`packages/permits-site/src/content.config.ts` defines and validates the collections during development and builds, so
 a malformed entry fails the build rather than reaching the site. The numeric `order` field controls
 display sequence. See [CONTRIBUTING.md](CONTRIBUTING.md) for content conventions.
 
-Images imported from `src/assets/` are optimized by Astro at build time. Files that need a stable
-public filename, such as favicons and social sharing images, live in `public/`.
+Images imported from `packages/permits-site/src/assets/` are optimized by Astro at build time. Files that need a stable
+public filename, such as favicons and social sharing images, live in `packages/permits-site/public/`.
 
 ## Architecture
 
 - **Astro**, building to static HTML with no adapter and no runtime backend
 - **[Grove](https://grove.nj.gov)** as the design-system baseline, delivered by the
-  `@newjersey/njwds` package, with site-specific additions in `src/styles/global.css`
-- **Typed content collections** validated by Zod schemas in `src/content.config.ts`
+  `@newjersey/njwds` package, with site-specific additions in `packages/permits-site/src/styles/global.css`
+- **Typed content collections** validated by Zod schemas in `packages/permits-site/src/content.config.ts`
 - **`@astrojs/sitemap`** for sitemap generation and **`sharp`** for image optimization
 - **One build-time environment variable**, `PUBLIC_FEEDBACK_WIDGET_MODE`, set per branch in the
   Amplify console (see [Feedback widget](#feedback-widget))
 
-`src/pages/index.astro` loads and sorts the content collections, then composes the page from focused
-Astro components. `src/layouts/BaseLayout.astro` owns the document shell, metadata, analytics, global
+`packages/permits-site/src/pages/index.astro` loads and sorts the content collections, then composes the page from focused
+Astro components. `packages/permits-site/src/layouts/BaseLayout.astro` owns the document shell, metadata, analytics, global
 Grove styles, and skip navigation.
 
 ### Feedback widget
@@ -162,13 +170,13 @@ checks.
 
 ### Visual regression checks (local only)
 
-`tests/visual.spec.ts` screenshots each page, plus a few interactive states (open mobile menu, About
+`packages/permits-site/tests/visual.spec.ts` screenshots each page, plus a few interactive states (open mobile menu, About
 timeline, keyboard focus), at every viewport and compares them pixel by pixel against baselines. Use it
 to confirm that a styling or refactoring change looks the same as `main`, or changes only what you
 intended.
 
 This only runs locally because screenshots render differently on development machines and the CI runner,
-so the suite is excluded from `pnpm test` and CI, and baselines in `tests/visual.spec.ts-snapshots/` are
+so the suite is excluded from `pnpm test` and CI, and baselines in `packages/permits-site/tests/visual.spec.ts-snapshots/` are
 gitignored.
 
 Record baselines from `main` before you compare your branch. The tests run against the production
@@ -186,9 +194,12 @@ pnpm build
 pnpm test:visual
 ```
 
-Baselines are untracked, so they stay in place when you switch branches. If a comparison fails,
-`test-results/` contains the expected, actual, and diff images for each screenshot; the diff highlights
-changed pixels in red. Re-record baselines from `main` whenever `main` changes.
+Baselines are untracked, so they stay in place when you switch branches. When comparing against a
+revision before the workspace move, copy the root `tests/visual.spec.ts-snapshots/` baselines into
+`packages/permits-site/tests/visual.spec.ts-snapshots/` after returning to your branch.
+If a comparison fails, `packages/permits-site/test-results/` contains the expected, actual, and diff
+images for each screenshot; the diff highlights changed pixels in red. Re-record baselines from
+`main` whenever `main` changes.
 
 ## Accessibility
 
@@ -203,6 +214,7 @@ order, and responsive behavior, as listed in the
   dependency and pull request expectations
 - [SECURITY.md](SECURITY.md) — how to report a vulnerability
 - [Issue templates](.github/ISSUE_TEMPLATE) — bug reports and tasks
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community expectations
 
 ## About the pilot
 

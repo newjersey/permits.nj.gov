@@ -4,9 +4,9 @@
 
 ## Ticket
 
-<!-- Link to ticket in Linear. Append ticket_id to the URL -->
+<!-- Link to a GitHub issue or ticket in Linear, if applicable. -->
 
-This pull request resolves [PRMT-###](https://linear.app/innovation-authority/issue/PRMT-000).
+<!-- This pull request resolves [PRMT-###](https://linear.app/innovation-authority/issue/PRMT-000). -->
 
 ## Approach
 
@@ -23,6 +23,9 @@ This pull request resolves [PRMT-###](https://linear.app/innovation-authority/is
 <!-- Is there any follow-up work required? Include any information that might not fit into other sections. -->
 
 ## Code author checklist
+
+<!-- Internal documentation and review-label items apply to maintainers when relevant;
+     outside contributors do not need access to those tools. -->
 
 - [ ] I have performed a self-review of my code
 - [ ] I have created and/or updated relevant documentation on the engineering documentation website

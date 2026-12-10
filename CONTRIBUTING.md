@@ -3,11 +3,11 @@
 ## Development Workflow
 
 1. Use Node.js 24 and run `corepack enable`.
-2. Install dependencies with `pnpm install`.
+2. Install dependencies from the repository root with `pnpm install --frozen-lockfile`.
 3. Start the site with `pnpm dev`.
 4. Keep changes focused and preserve approved content and visual design unless the work explicitly
    changes them.
-5. Run `pnpm check`, `pnpm build`, and `pnpm test` before requesting review.
+5. Run `pnpm check`, `pnpm test:unit`, `pnpm build`, and `pnpm test` before requesting review.
 
 The pre-commit hook runs lint-staged. It is a fast local guard, not a replacement for the full
 checks.
@@ -16,11 +16,11 @@ checks.
 
 Prefer content collection entries over hard-coded copy:
 
-- Update shared page content in `src/content/pages/home.json`.
-- Add or update one file per project in `src/content/projects/`.
-- Add or update one Markdown file per FAQ in `src/content/faqs/`.
+- Update shared page content in `packages/permits-site/src/content/pages/home.json`.
+- Add or update one file per project in `packages/permits-site/src/content/projects/`.
+- Add or update one Markdown file per FAQ in `packages/permits-site/src/content/faqs/`.
 
-When the content model changes, update `src/content.config.ts` first. Use explicit schemas and
+When the content model changes, update `packages/permits-site/src/content.config.ts` first. Use explicit schemas and
 constrained values where the allowed content is known. Do not bypass collection types with casts.
 
 Project and FAQ filenames begin with their display order for readability, but rendering uses the
@@ -28,7 +28,7 @@ numeric `order` field. Keep both in sync.
 
 ## Component Design
 
-Use focused Astro components under `src/components/`. Organize by meaningful page section or
+Use focused Astro components under `packages/permits-site/src/components/`. Organize by meaningful page section or
 reusable behavior rather than a formal atoms/molecules hierarchy.
 
 Components should:
@@ -37,7 +37,7 @@ Components should:
 - Own the markup and scoped styles for one clear responsibility.
 - Use semantic HTML before adding ARIA.
 - Reuse a component when it removes meaningful duplication or centralizes behavior.
-- Import local images from `src/assets/` and render them with Astro's `Image` or `Picture`.
+- Import local images from `packages/permits-site/src/assets/` and render them with Astro's `Image` or `Picture`.
 - Use Grove's `uswds-init.min.js` and `uswds.min.js` for documented interactions when the server-rendered document is the sole DOM owner.
   - This will not be compatible in an Astro island that uses React, if we ever incorporate one.
 
@@ -49,7 +49,7 @@ the narrowest appropriate `client:*` directive.
 
 [Grove](https://grove.nj.gov) is the design-system baseline, delivered by the `@newjersey/njwds`
 package. Put truly global tokens and compatibility rules in
-`src/styles/global.css`; keep component-specific rules in scoped component styles.
+`packages/permits-site/src/styles/global.css`; keep component-specific rules in scoped component styles.
 
 Preserve keyboard access, visible focus, responsive behavior, heading order, and sufficient color
 contrast. New-tab links must use `rel="noopener"` and include accessible new-tab text; use
@@ -79,3 +79,6 @@ visits will be counted twice. Browser tests block analytics requests.
 Describe the user-visible result, implementation choices that affect future work, and exact
 verification performed. Include desktop and mobile screenshots for visual changes. Do not include
 generated `dist/`, `.astro/`, Playwright reports, or local environment files.
+
+Internal tickets and review tools are not required for outside contributors. Follow the
+[Code of Conduct](CODE_OF_CONDUCT.md), and use [SECURITY.md](SECURITY.md) to report vulnerabilities.

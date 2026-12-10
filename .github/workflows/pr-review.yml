@@ -7,7 +7,8 @@ on:
 jobs:
   pickaroo:
     if: >-
-      github.event.label.name == 'pr-review' || github.event.label.name == 'pr-show'
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.label.name == 'pr-review' || github.event.label.name == 'pr-show')
     runs-on: ubuntu-latest
     permissions: {}
     steps:
@@ -21,8 +22,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: newjersey/innovation-shared-actions
-        env:
-          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
+          ref: d062ab35b8a70c59c5af34343831509d58b3a700
+          token: ${{ steps.generate-token.outputs.token }}
+          persist-credentials: false
 
       - name: Find existing pickaroo comment
         id: find-comment
@@ -117,7 +119,7 @@ jobs:
   remove-label:
     needs: pickaroo
     if: >-
-      always() && (
+      always() && github.event.pull_request.head.repo.full_name == github.repository && (
         github.event.label.name == 'pr-review' ||
         github.event.label.name == 'pr-show'
       )

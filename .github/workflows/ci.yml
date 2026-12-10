@@ -17,12 +17,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up pnpm and Node.js
+      - name: Set up pnpm
         uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          runtime: "node@24.23.0"
-          cache: true
           install: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          cache: "pnpm"
+          node-version-file: ".nvmrc"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Run static checks
@@ -36,13 +39,15 @@ jobs:
       # The widget tests skip when the widget is missing, so fail here instead of passing silently.
       - name: Check feedback widget is in the build
         run: |
-          grep -q '<feedback-widget' dist/index.html || {
-            echo "::error::dist/index.html has no <feedback-widget>; was PUBLIC_FEEDBACK_WIDGET_MODE=mock set?"
+          grep -q '<feedback-widget' packages/permits-site/dist/index.html || {
+            echo "::error::packages/permits-site/dist/index.html has no <feedback-widget>; was PUBLIC_FEEDBACK_WIDGET_MODE=mock set?"
             exit 1
           }
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level high
+      - name: Audit all dependencies
+        run: pnpm audit --audit-level critical
       - name: Install Playwright
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm test:accessibility:install
       - name: Run browser tests
         run: pnpm test

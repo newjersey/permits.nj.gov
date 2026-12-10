@@ -1,14 +1,21 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
     "includes": [
       "**",
-      "!!dist",
-      "!!node_modules",
-      "!!.astro",
-      "!!test-results",
-      "!!playwright-report",
-      "!!blob-report",
+      "!!**/dist",
+      "!!**/node_modules",
+      "!!**/.astro",
+      "!!**/test-results",
+      "!!**/playwright-report",
+      "!!**/blob-report",
+      "!!**/coverage",
+      "!!.claude",
       "!!pnpm-lock.yaml"
     ]
   },
@@ -30,6 +37,56 @@
       "enabled": true
     }
   },
+  "overrides": [
+    {
+      "includes": ["**/*.ts", "**/*.mjs"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noForEach": "error",
+            "useArrowFunction": "error",
+            "useMaxParams": { "level": "error", "options": { "max": 2 } }
+          },
+          "correctness": {
+            "noUnusedImports": "error",
+            "noUnusedVariables": "error"
+          },
+          "style": {
+            "noCommonJs": "error",
+            "noParameterAssign": "error",
+            "noProcessEnv": "error",
+            "useConst": "error",
+            "useExportType": "error",
+            "useImportType": "error",
+            "useNodejsImportProtocol": "error",
+            "useTemplate": "error",
+            "useThrowOnlyError": "error",
+            "useErrorCause": "error"
+          },
+          "suspicious": {
+            "noConsole": "error",
+            "noExplicitAny": "error",
+            "noImportCycles": "error",
+            "noVar": "error",
+            "noNestedPromises": "error"
+          },
+          "nursery": { "noFloatingPromises": "error" }
+        }
+      }
+    },
+    {
+      "includes": ["packages/permits-site/playwright.config.ts"],
+      "linter": { "rules": { "style": { "noProcessEnv": "off" } } }
+    },
+    {
+      "includes": ["packages/permits-site/scripts/dep-import/index.ts"],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+    },
+    {
+      "includes": ["packages/permits-site/src/components/PermitCard.astro"],
+      "linter": { "rules": { "a11y": { "noNoninteractiveTabindex": "off" } } }
+    }
+  ],
   "javascript": {
     "formatter": {
       "quoteStyle": "double",

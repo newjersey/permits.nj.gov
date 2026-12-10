@@ -1,0 +1,40 @@
+{
+  "name": "@newjersey/permits-site",
+  "description": "Static Astro and Grove site for New Jersey's Permitting Dashboard Pilot",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": "24.23.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:accessibility:install": "playwright install --with-deps chromium",
+    "test:accessibility": "playwright test",
+    "test:visual": "VISUAL=1 playwright test --grep @visual",
+    "clean": "rm -rf dist .astro test-results playwright-report blob-report node_modules/.vite",
+    "import:dep": "node scripts/dep-import/index.ts"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "csv-parse": "7.0.3",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@newjersey/feedback-widget": "0.8.3",
+    "@newjersey/njwds": "2.12.1",
+    "astro": "7.4.14",
+    "sharp": "0.35.6"
+  }
+}

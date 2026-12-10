@@ -2,8 +2,8 @@
 
 ## Supported Version
 
-Security fixes are applied to the current production version on the `main` branch. Older commits,
-forks, and local deployments are not supported.
+Security fixes target the current production version on `release`, with development and staging
+changes on `main`. Older commits, forks, and local deployments are not supported.
 
 ## Reporting a Vulnerability
 
