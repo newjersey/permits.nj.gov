@@ -1,8 +1,9 @@
 ---
-import { getCollection, getEntry } from "astro:content";
+import { getEntry } from "astro:content";
 
 import ProjectListSection from "../components/ProjectListSection.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getProjects } from "../models/helpers";
 
 const projectDetailsPage = await getEntry("projectDetailsPage", "page");
 
@@ -10,7 +11,7 @@ if (!projectDetailsPage) {
   throw new Error("The project-details page content entry is missing.");
 }
 
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projects = await getProjects();
 const { data } = projectDetailsPage;
 ---
 

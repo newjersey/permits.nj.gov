@@ -4,7 +4,7 @@
   "name": "Enclave at Middletown",
   "type": "Multifamily Residential Redevelopment with Affordable Housing",
   "category": "Housing",
-  "location": "Monmouth County",
+  "county": "Monmouth",
   "agencies": ["DEP"],
   "depProjectId": "38056591",
   "permits": [

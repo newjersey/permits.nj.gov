@@ -4,7 +4,7 @@
   "name": "Woods Landing Energy Storage",
   "type": "Utility-Scale Battery Storage Project",
   "category": "Energy",
-  "location": "Middlesex County",
+  "county": "Middlesex",
   "agencies": ["DEP"],
   "depProjectId": "38045748",
   "permits": [

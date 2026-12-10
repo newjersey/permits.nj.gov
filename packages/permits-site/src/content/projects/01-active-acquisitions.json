@@ -4,7 +4,7 @@
   "name": "McDowell Sand Mine Redevelopment",
   "type": "Multifamily Residential Development with Affordable Housing",
   "category": "Housing",
-  "location": "Monmouth County",
+  "county": "Monmouth",
   "agencies": ["DEP", "DOT"],
   "depProjectId": "38032683",
   "permits": [
