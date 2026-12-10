@@ -4,7 +4,7 @@ import { depActivityNumberSchema, depProjectIdSchema } from "./dep.ts";
 
 export const permitStatusSchema = z.enum(PERMIT_STATUS_NAMES);
 
-export const contentDateSchema = z.iso.date().pipe(z.coerce.date());
+export const contentDateSchema = z.iso.date();
 
 export const permitStepSchema = z.object({
   name: z.string().min(1),
@@ -38,12 +38,12 @@ export const projectSchema = z.object({
   name: z.string().min(1),
   type: z.string().min(1),
   category: z.enum(["Housing", "Energy", "Commercial"]),
-  location: z.string().min(1),
+  county: z.string().min(1),
   agencies: z.array(z.enum(["DEP", "DOT", "DCA"])).min(1),
   depProjectId: depProjectIdSchema.optional(),
   permits: z.array(permitSchema).min(1),
 });
 
-// Content as written in src/content/projects/*.json, before dates are parsed.
+// Content as written in src/content/projects/*.json.
 export type PermitInput = z.input<typeof permitSchema>;
 export type ProjectInput = z.input<typeof projectSchema>;

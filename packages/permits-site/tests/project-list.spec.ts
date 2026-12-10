@@ -31,15 +31,18 @@ test("renders one row per project in data order", async ({ page }) => {
   await expect(rows).toHaveCount(projects.length);
   await expect(rows.getByRole("link")).toHaveText(projects.map((project) => project.name));
 
-  const county = firstProject.location.replace(/\s+County$/i, "");
+  const { county } = firstProject;
   const firstRow = rows.first();
   await expect(firstRow.getByRole("rowheader")).toContainText(firstProject.company);
   await expect(firstRow.getByRole("cell").first()).toContainText(firstProject.category);
   // The County column header is hidden on mobile, so each value carries the label instead.
   const showsCountySuffix = (page.viewportSize()?.width ?? 0) < 640;
-  await expect(countyCell(firstRow)).toHaveText(showsCountySuffix ? `${county} County` : county, {
-    useInnerText: true,
-  });
+  await expect(countyCell(firstRow)).toHaveText(
+    showsCountySuffix ? `${county} ${projectDetailsPage.headers.county}` : county,
+    {
+      useInnerText: true,
+    },
+  );
 
   const list = page.getByRole("region", { name: projectDetailsPage.title });
   await expect(list).not.toContainText("Approved");

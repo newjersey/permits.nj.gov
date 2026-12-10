@@ -33,6 +33,7 @@ export const projectDetailsPage = readContent<{
   title: string;
   proposedByLabel: string;
   locationLabel: string;
+  headers: { county: string };
 }>("project-details/page.json");
 
 export const siteFooter = readContent<{ siteName: string }>("components/site-footer.json");

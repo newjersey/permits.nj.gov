@@ -36,9 +36,6 @@ export const PERMIT_STATUS_NAMES = Object.keys(PERMIT_STATUSES) as [
   ...PermitStatus[],
 ];
 
-export const isShown = (permit: { status: PermitStatus }) =>
-  PERMIT_STATUSES[permit.status].showOnDashboard;
-
 export const statusForDepDecision = (decision: string): PermitStatus | undefined =>
   PERMIT_STATUS_NAMES.find((status) =>
     (PERMIT_STATUSES[status].depDecisions as readonly string[]).includes(decision),

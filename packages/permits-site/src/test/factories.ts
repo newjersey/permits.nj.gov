@@ -1,4 +1,6 @@
 import type { ReportRow } from "../../scripts/dep-import/import.ts";
+import { Permit } from "../models/permit.ts";
+import { Project } from "../models/project.ts";
 import type { PermitInput, ProjectInput } from "../schemas/project.ts";
 import { toIsoDate } from "../utils/date.ts";
 
@@ -40,13 +42,19 @@ export const generateProject = (overrides: Partial<ProjectInput> = {}) => {
     name: `Test Project ${id}`,
     type: "Mixed Use Residential Redevelopment",
     category: "Housing",
-    location: "Mercer County",
+    county: "Mercer",
     agencies: ["DEP"],
     depProjectId: `99${id}`,
     permits: [generatePermit()],
     ...overrides,
   } satisfies ProjectInput;
 };
+
+export const buildPermit = (overrides: Partial<PermitInput> = {}) =>
+  new Permit(generatePermit(overrides));
+
+export const buildProject = (overrides: Partial<ProjectInput> = {}) =>
+  new Project(generateProject(overrides));
 
 // A row of DEP's permit tracker report, keyed by column header, with M/D/YYYY dates like the
 // export. No final decision by default.

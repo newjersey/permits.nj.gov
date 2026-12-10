@@ -4,7 +4,7 @@
   "name": "White Rock at Jacksonville",
   "type": "Multifamily Residential Development with Affordable Housing",
   "category": "Housing",
-  "location": "Morris County",
+  "county": "Morris",
   "agencies": ["DEP", "DOT"],
   "permits": [
     {
