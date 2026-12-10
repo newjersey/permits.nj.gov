@@ -4,7 +4,7 @@
   "name": "Heritage Minerals",
   "type": "Multifamily Residential Development with Affordable Housing",
   "category": "Housing",
-  "location": "Ocean County",
+  "county": "Ocean",
   "agencies": ["DOT"],
   "permits": [
     {

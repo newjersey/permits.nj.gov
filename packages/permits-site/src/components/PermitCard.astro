@@ -1,11 +1,10 @@
 ---
-import type { CollectionEntry } from "astro:content";
-
+import type { Permit } from "../models/permit";
 import { formatDate, toIsoDate } from "../utils/date";
 import type { PermitStatus } from "../utils/permits";
 
 interface Props {
-  permit: CollectionEntry<"projects">["data"]["permits"][number];
+  permit: Permit;
 }
 
 const { permit } = Astro.props;
@@ -45,21 +44,16 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
       tabindex="0"
     >
       {steps?.map((step) => {
-        const isCompleted = Boolean(step.completedDate);
-        const isActive = !isCompleted && Boolean(step.startedDate);
-        const stateClass = isCompleted
-          ? "permit-step--completed"
-          : isActive
-            ? "permit-step--active"
-            : "permit-step--pending";
-        const dateVerb = isCompleted ? "Completed" : isActive ? "Started" : "Not Started";
-        const date = isCompleted ? step.completedDate : isActive ? step.startedDate : undefined;
+        const { state, date } = permit.stepState(step);
+        const stepStatus = { completed: "Completed", active: "Started", pending: "Not Started" }[
+          state
+        ];
         return (
-          <li class={`permit-step ${stateClass}`}>
+          <li class={`permit-step permit-step--${state}`}>
             <div class="permit-step__bar" aria-hidden="true"></div>
             <p class="permit-step__name">{step.name}</p>
             <p class="permit-step__date">
-              {dateVerb}
+              {stepStatus}
               {date && (
                 <>
                   {" "}

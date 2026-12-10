@@ -1,0 +1,66 @@
+import type { PermitInput } from "../schemas/project.ts";
+import { toIsoDate } from "../utils/date.ts";
+import { PERMIT_STATUSES, type PermitStatus } from "../utils/permits.ts";
+
+type PermitStepInput = NonNullable<PermitInput["steps"]>[number];
+
+export interface PermitStep {
+  name: string;
+  startedDate?: Date;
+  completedDate?: Date;
+}
+
+export type StepState = "completed" | "active" | "pending";
+
+const parseDate = (value: string | undefined) => (value ? new Date(value) : undefined);
+
+const parseStep = ({ name, startedDate, completedDate }: PermitStepInput): PermitStep => ({
+  name,
+  startedDate: parseDate(startedDate),
+  completedDate: parseDate(completedDate),
+});
+
+const writeStep = ({ name, startedDate, completedDate }: PermitStep): PermitStepInput => ({
+  name,
+  ...(startedDate && { startedDate: toIsoDate(startedDate) }),
+  ...(completedDate && { completedDate: toIsoDate(completedDate) }),
+});
+
+export class Permit {
+  name: string;
+  agency: PermitInput["agency"];
+  division?: string;
+  depActivityNumber?: string;
+  status: PermitStatus;
+  steps?: PermitStep[];
+
+  constructor(data: PermitInput) {
+    this.name = data.name;
+    this.agency = data.agency;
+    this.division = data.division;
+    this.depActivityNumber = data.depActivityNumber;
+    this.status = data.status;
+    this.steps = data.steps?.map(parseStep);
+  }
+
+  get isVisible() {
+    return PERMIT_STATUSES[this.status].showOnDashboard;
+  }
+
+  stepState(step: PermitStep): { state: StepState; date: Date | undefined } {
+    if (step.completedDate) return { state: "completed", date: step.completedDate };
+    if (step.startedDate) return { state: "active", date: step.startedDate };
+    return { state: "pending", date: undefined };
+  }
+
+  toJSON(): PermitInput {
+    return {
+      name: this.name,
+      agency: this.agency,
+      ...(this.division !== undefined && { division: this.division }),
+      ...(this.depActivityNumber !== undefined && { depActivityNumber: this.depActivityNumber }),
+      status: this.status,
+      ...(this.steps && { steps: this.steps.map(writeStep) }),
+    };
+  }
+}

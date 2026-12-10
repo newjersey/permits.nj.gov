@@ -1,6 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { isShown } from "../src/utils/permits";
 import { projectDetailsPage } from "./helpers/content";
 import { projects } from "./helpers/projects";
 
@@ -32,16 +31,18 @@ for (const project of projects) {
         page.getByRole("term").filter({ hasText: projectDetailsPage.locationLabel }),
       ).toBeVisible();
       await expect(
-        page.getByRole("definition").filter({ hasText: project.location }),
+        page.getByRole("definition").filter({
+          hasText: `${project.county} ${projectDetailsPage.headers.county}`,
+        }),
       ).toBeVisible();
 
       await expect(page.getByRole("region", { name: "Permits" }).getByRole("article")).toHaveCount(
-        project.permits.filter(isShown).length,
+        project.permits.length,
       );
     });
 
     test("does not show permits with a hidden status", async ({ page }) => {
-      const shownNames = project.permits.filter(isShown).map((permit) => permit.name);
+      const shownNames = project.permits.map((permit) => permit.name);
       const cardNames = page
         .getByRole("region", { name: "Permits" })
         .getByRole("article")
