@@ -4,7 +4,7 @@
   "name": "11 US 9 Marmora",
   "type": "Mixed Use Residential Development with Affordable Housing",
   "category": "Housing",
-  "location": "Cape May County",
+  "county": "Cape May",
   "agencies": ["DEP", "DOT"],
   "depProjectId": "38067616",
   "permits": [

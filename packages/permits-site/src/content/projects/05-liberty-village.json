@@ -4,7 +4,7 @@
   "name": "Liberty Village",
   "type": "Mixed Use Residential Redevelopment with Affordable Housing",
   "category": "Housing",
-  "location": "Hunterdon County",
+  "county": "Hunterdon",
   "agencies": ["DEP", "DOT"],
   "depProjectId": "38067544",
   "permits": [

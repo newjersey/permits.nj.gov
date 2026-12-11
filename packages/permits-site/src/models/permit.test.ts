@@ -1,0 +1,88 @@
+import { describe, expect, it } from "vitest";
+import { buildPermit, generatePermit } from "../test/factories.ts";
+import type { PermitStatus } from "../utils/permits.ts";
+import { Permit } from "./permit.ts";
+
+describe("Permit", () => {
+  it("output from toJSON matches source JSON", () => {
+    const json = generatePermit();
+    expect(new Permit(json).toJSON()).toEqual(json);
+  });
+
+  it("output preserves key order and omits missing fields", () => {
+    const json = generatePermit({
+      division: undefined,
+      steps: [{ name: "Application", completedDate: "2026-06-19", startedDate: "2026-06-01" }],
+    });
+    const written = new Permit(json).toJSON();
+    expect(Object.keys(written)).toEqual([
+      "name",
+      "agency",
+      "depActivityNumber",
+      "status",
+      "steps",
+    ]);
+    expect(Object.keys(written.steps?.[0] ?? {})).toEqual(["name", "startedDate", "completedDate"]);
+  });
+
+  it("parses step date strings into Dates at midnight UTC", () => {
+    const permit = new Permit(
+      generatePermit({
+        steps: [
+          { name: "Technical Review", startedDate: "2026-07-28", completedDate: "2026-10-21" },
+        ],
+      }),
+    );
+    const [step] = permit.steps ?? [];
+    expect(step.startedDate).toEqual(new Date("2026-07-28T00:00:00Z"));
+    expect(step.completedDate).toEqual(new Date("2026-10-21T00:00:00Z"));
+  });
+
+  it("handles a permit with no steps", () => {
+    const json = generatePermit({ status: "Pre-Application", steps: undefined });
+    expect(new Permit(json).steps).toBeUndefined();
+    expect(new Permit(json).toJSON()).toEqual(json);
+  });
+
+  it.each<[boolean, PermitStatus]>([
+    [true, "Approved"],
+    [true, "Rejected"],
+    [true, "In Review"],
+    [true, "On Hold"],
+    [true, "Pre-Application"],
+    [false, "Withdrawn"],
+    [false, "Administratively Closed"],
+  ])("isVisible returns %s when permit status is %s", (expected, status) => {
+    expect(buildPermit({ status }).isVisible).toBe(expected);
+  });
+  describe("stepState", () => {
+    const permit = buildPermit({
+      steps: [
+        { name: "Application", completedDate: "2026-06-19" },
+        { name: "Completeness Review", startedDate: "2026-06-22", completedDate: "2026-07-27" },
+        { name: "Technical Review", startedDate: "2026-07-28" },
+        { name: "Final Decision" },
+      ],
+    });
+    const [application, completeness, technical, decision] = permit.steps ?? [];
+
+    it("is completed, with the completed date, once a step has finished", () => {
+      expect(permit.stepState(application)).toEqual({
+        state: "completed",
+        date: new Date("2026-06-19T00:00:00Z"),
+      });
+      expect(permit.stepState(completeness).date).toEqual(new Date("2026-07-27T00:00:00Z"));
+    });
+
+    it("is active, with the started date, while a step is underway", () => {
+      expect(permit.stepState(technical)).toEqual({
+        state: "active",
+        date: new Date("2026-07-28T00:00:00Z"),
+      });
+    });
+
+    it("is pending, with no date, before a step starts", () => {
+      expect(permit.stepState(decision)).toEqual({ state: "pending", date: undefined });
+    });
+  });
+});

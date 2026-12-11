@@ -1,11 +1,10 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import { slugify } from "../utils/slugify";
+import type { Project } from "../models/project";
 import ProjectTypeBadge from "./ProjectTypeBadge.astro";
 
 type Content = CollectionEntry<"projectDetailsPage">["data"];
-type Project = CollectionEntry<"projects">;
 
 interface Props {
   content: Content;
@@ -14,8 +13,6 @@ interface Props {
 
 const { content, projects } = Astro.props;
 const { headers } = content;
-
-const toCounty = (location: string) => location.replace(/\s+County$/i, "");
 ---
 
 <section class="section" id="project-list" aria-labelledby="project-list-title">
@@ -44,10 +41,10 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
         </tr>
       </thead>
       <tbody>
-        {projects.map(({ data: project }) => (
+        {projects.map((project) => (
           <tr class="project-list__row">
             <th scope="row" class="project-list__project">
-              <a class="project-list__link" href={`/project-details/${slugify(project.name)}`}>
+              <a class="project-list__link" href={project.path}>
                 {project.name}
               </a>
               <span class="project-list__company">{project.company}</span>
@@ -56,7 +53,7 @@ const toCounty = (location: string) => location.replace(/\s+County$/i, "");
               <ProjectTypeBadge category={project.category} />
             </td>
             <td class="project-list__county">
-              {toCounty(project.location)}
+              {project.county}
               <span class="project-list__county-suffix">{` ${headers.county}`}</span>
             </td>
             <td class="project-list__chevron">

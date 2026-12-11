@@ -4,7 +4,7 @@
   "name": "Egg Harbor City Landfill",
   "type": "Community Solar Project",
   "category": "Energy",
-  "location": "Atlantic County",
+  "county": "Atlantic",
   "agencies": ["DEP", "DCA"],
   "depProjectId": "38019167",
   "permits": [
