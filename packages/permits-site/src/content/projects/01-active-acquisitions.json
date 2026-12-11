@@ -94,6 +94,7 @@
     {
       "name": "Land Use Authorization",
       "agency": "DEP",
+      "division": "Watershed & Land Management",
       "depActivityNumber": "LUP220001",
       "status": "Withdrawn",
       "steps": [
@@ -119,6 +120,7 @@
     {
       "name": "Land Use Authorization",
       "agency": "DEP",
+      "division": "Watershed & Land Management",
       "depActivityNumber": "LUP260001",
       "status": "In Review",
       "steps": [
