@@ -83,6 +83,31 @@ test("has valid local navigation and new-tab links", async ({ page }) => {
   expect(unsafeNewTabLinks).toEqual([]);
 });
 
+test("has the right banner navigation links which behave as same-tab links", async ({ page }) => {
+  const bannerLinks = page.locator(".nj-banner a");
+  await expect(bannerLinks).toHaveCount(4);
+
+  const bannerLinkTexts = await bannerLinks.evaluateAll((links) =>
+    links.map((link) => link.textContent),
+  );
+  expect(bannerLinkTexts[0]).toBe("Official Site of the State of New Jersey");
+  expect(bannerLinkTexts[1]).toMatch(/^Governor/);
+  expect(bannerLinkTexts[2]).toMatch(/^Lt\. Governor/);
+  expect(bannerLinkTexts[3]).toBe("Get Updates");
+
+  const bannerLinksWithBlankTarget = await bannerLinks.evaluateAll((links) =>
+    links
+      .filter((link) => link.getAttribute("target") === "_blank")
+      .map((link) => link.getAttribute("href")),
+  );
+  expect(bannerLinksWithBlankTarget).toHaveLength(0);
+
+  const bannerLinksWithRel = await bannerLinks.evaluateAll((links) =>
+    links.filter((link) => link.getAttribute("rel")).map((link) => link.getAttribute("href")),
+  );
+  expect(bannerLinksWithRel).toHaveLength(0);
+});
+
 test("expands and collapses the here's how you know banner", async ({ page }) => {
   const toggle = page.getByRole("button", { name: "Here’s how you know" });
   const content = page.locator("#gov-banner");
