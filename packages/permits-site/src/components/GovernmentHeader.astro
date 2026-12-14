@@ -4,8 +4,6 @@
 import dotGovIcon from "@newjersey/njwds/dist/img/icon-dot-gov.svg";
 import httpsIcon from "@newjersey/njwds/dist/img/icon-https.svg";
 import sealIcon from "@newjersey/njwds/dist/img/nj_state_seal.png";
-
-import ExternalLink from "./ExternalLink.astro";
 ---
 
 <section aria-label="Official website of the State of New Jersey">
@@ -89,26 +87,18 @@ import ExternalLink from "./ExternalLink.astro";
             <img class="nj-banner__header-seal" src={sealIcon.src} alt="New Jersey state seal">
           </div>
           <div class="grid-col-fill">
-            <ExternalLink href="https://nj.gov" newTab>
-              Official Site of the State of New Jersey
-            </ExternalLink>
+            <a href="https://nj.gov">Official Site of the State of New Jersey</a>
           </div>
           <ul class="grid-col-auto display-flex flex-align-center">
             <li>
-              <ExternalLink href="https://nj.gov/governor/" newTab>
-                Governor Mikie Sherrill
-              </ExternalLink>
+              <a href="https://nj.gov/governor/">Governor Mikie Sherrill</a>
               <span aria-hidden="true">&nbsp;&bull;&nbsp;</span>
-              <ExternalLink href="https://www.nj.gov/governor/admin/ltgovernor/" newTab>
-                Lt. Governor Shirley U. Emehelu
-              </ExternalLink>
+              <a href="https://www.nj.gov/governor/admin/ltgovernor/"
+                >Lt. Governor Shirley U. Emehelu</a
+              >
             </li>
             <li class="grid-col-auto">
-              <ExternalLink
-                class="display-flex flex-align-center"
-                href="https://nj.gov/subscribe/"
-                newTab
-              >
+              <a class="display-flex flex-align-center" href="https://nj.gov/subscribe/">
                 <svg
                   class="usa-icon usa-icon--size-3 nj-banner__mail-icon"
                   role="img"
@@ -120,7 +110,7 @@ import ExternalLink from "./ExternalLink.astro";
                   ></path>
                 </svg>
                 Get Updates
-              </ExternalLink>
+              </a>
             </li>
           </ul>
         </div>
