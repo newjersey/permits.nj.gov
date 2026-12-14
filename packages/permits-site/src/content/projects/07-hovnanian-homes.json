@@ -51,6 +51,30 @@
           "completedDate": "2026-08-20"
         }
       ]
+    },
+    {
+      "name": "Land Use Authorization",
+      "agency": "DEP",
+      "division": "Watershed & Land Management",
+      "depActivityNumber": "LUP260002",
+      "status": "In Review",
+      "steps": [
+        {
+          "name": "Application",
+          "completedDate": "2026-12-02"
+        },
+        {
+          "name": "Completeness Review",
+          "startedDate": "2026-12-08",
+          "completedDate": "2026-12-09"
+        },
+        {
+          "name": "Technical Review"
+        },
+        {
+          "name": "Final Decision"
+        }
+      ]
     }
   ]
 }

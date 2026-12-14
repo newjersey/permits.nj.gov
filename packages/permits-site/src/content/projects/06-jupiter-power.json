@@ -83,6 +83,55 @@
           "name": "Final Decision"
         }
       ]
+    },
+    {
+      "name": "Remedial Action Permit",
+      "agency": "DEP",
+      "division": "Contaminated Site Remediation and Redevelopment",
+      "depActivityNumber": "RAP260001",
+      "status": "In Review",
+      "steps": [
+        {
+          "name": "Application",
+          "completedDate": "2026-11-09"
+        },
+        {
+          "name": "Completeness Review",
+          "startedDate": "2026-11-18",
+          "completedDate": "2026-11-20"
+        },
+        {
+          "name": "Technical Review",
+          "startedDate": "2026-12-01"
+        },
+        {
+          "name": "Final Decision"
+        }
+      ]
+    },
+    {
+      "name": "Remedial Action Permit",
+      "agency": "DEP",
+      "division": "Contaminated Site Remediation and Redevelopment",
+      "depActivityNumber": "RAP260002",
+      "status": "In Review",
+      "steps": [
+        {
+          "name": "Application",
+          "completedDate": "2026-11-09"
+        },
+        {
+          "name": "Completeness Review",
+          "startedDate": "2026-11-18",
+          "completedDate": "2026-11-20"
+        },
+        {
+          "name": "Technical Review"
+        },
+        {
+          "name": "Final Decision"
+        }
+      ]
     }
   ]
 }
