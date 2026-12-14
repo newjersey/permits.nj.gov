@@ -23,7 +23,7 @@ jobs:
 
   pickaroo:
     needs: prepare
-    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@bc7c7f74de833642bffe915af09981bc47255639 # PR #76
+    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@bc7c7f74de833642bffe915af09981bc47255639
     permissions: {}
     with:
       include_teams: "business-dev"
