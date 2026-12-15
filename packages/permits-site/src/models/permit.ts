@@ -53,6 +53,7 @@ export class Permit {
   status: PermitStatus;
   steps?: PermitStep[];
   requests?: PermitRequest[];
+  lastSeen: Date | null;
 
   constructor(data: PermitInput) {
     this.name = data.name;
@@ -62,6 +63,7 @@ export class Permit {
     this.status = data.status;
     this.steps = data.steps?.map(parseStep);
     this.requests = data.requests?.map(parseRequest);
+    this.lastSeen = data.lastSeen ? new Date(data.lastSeen) : null;
   }
 
   get isVisible() {
@@ -88,6 +90,7 @@ export class Permit {
       status: this.status,
       ...(this.steps && { steps: this.steps.map(writeStep) }),
       ...(this.requests && { requests: this.requests.map(writeRequest) }),
+      lastSeen: this.lastSeen && toIsoDate(this.lastSeen),
     };
   }
 }

@@ -24,7 +24,7 @@ describe("toIsoDate", () => {
     expect(toIsoDate(contentDate("2026-06-19"))).toBe("2026-06-19");
   });
 
-  it("round-trips the content value", () => {
+  it("date output is in format YYYY-MM-DD", () => {
     expect(toIsoDate(contentDate("2023-10-01"))).toBe("2023-10-01");
   });
 });

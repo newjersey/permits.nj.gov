@@ -61,7 +61,7 @@ describe("Project", () => {
     expect(JSON.parse(JSON.stringify(new Project(json)))).toEqual(json);
   });
 
-  it.each(projectFiles)("round-trips $file without changing its data", ({ json }) => {
+  it.each(projectFiles)("$file - project's toJSON output matches the input", ({ json }) => {
     expect(new Project(json).toJSON()).toEqual(json);
   });
 });
