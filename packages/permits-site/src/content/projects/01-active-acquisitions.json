@@ -23,7 +23,8 @@
           "name": "Final Decision",
           "completedDate": "2025-02-06"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "Land Use Authorization",
@@ -49,7 +50,8 @@
           "name": "Final Decision",
           "completedDate": "2023-06-30"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "General Construction Stormwater Permit",
@@ -70,7 +72,8 @@
           "name": "Authorization Issued",
           "completedDate": "2023-11-14"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "Major Access Permit",
@@ -89,7 +92,8 @@
         {
           "name": "Final Decision"
         }
-      ]
+      ],
+      "lastSeen": null
     },
     {
       "name": "Land Use Authorization",
@@ -115,7 +119,8 @@
           "name": "Final Decision",
           "completedDate": "2022-05-20"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "Land Use Authorization",
@@ -139,7 +144,8 @@
         {
           "name": "Final Decision"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "Land Use Authorization",
@@ -164,7 +170,8 @@
         {
           "name": "Final Decision"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     }
   ]
 }

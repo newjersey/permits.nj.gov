@@ -9,6 +9,27 @@ export interface ProjectFile {
   project: ProjectInput;
 }
 
+export interface ImportResult {
+  // Project files with any edit, including lastSeen-only edits, to write back to disk.
+  readonly updated: ProjectFile[];
+  // Report rows the skip list told the importer to ignore, with the skip reason.
+  readonly skipped: string[];
+  // Existing permits whose step dates or status changed, one entry per permit listing each edit.
+  readonly changes: string[];
+  // Permits created from report rows, noting any DEP placeholder they replaced.
+  readonly added: string[];
+  // Report rows whose DEP Project ID matches no site project.
+  readonly unmatched: string[];
+  // Rows with a final decision the site has no status for; their status and date are unchanged.
+  readonly review: string[];
+  // DEP permits this report included, with their lastSeen date.
+  readonly seen: string[];
+  // The UTC date of this run, written to lastSeen on every permit the report included.
+  readonly seenOn: string;
+  // DEP permits this report didn't include, with their earlier lastSeen date or "never".
+  readonly notSeen: string[];
+}
+
 type Step = NonNullable<PermitInput["steps"]>[number];
 type StepDate = "startedDate" | "completedDate";
 
@@ -86,7 +107,12 @@ const newPermit = (row: ReportRow, activityNumber: string): PermitInput => {
       ...(hasPublicComment ? [{ name: "Public Comment" }] : []),
       { name: "Final Decision" },
     ],
+    lastSeen: null,
   };
+};
+
+const permitLabel = (project: ProjectInput, permit: PermitInput) => {
+  return `${project.name} - ${permit.name}: [${project.depProjectId}] [${permit.depActivityNumber}]`;
 };
 
 const isPlaceholder = (permit: PermitInput) =>
@@ -100,7 +126,8 @@ export const importReport = ({
   rows: ReportRow[];
   projects: ProjectFile[];
   skipList: SkipEntry[];
-}) => {
+}): ImportResult => {
+  const seenOn = toIsoDate(new Date());
   const working = structuredClone(projects);
   const changed = new Set<ProjectFile>();
   const skipped: string[] = [];
@@ -108,6 +135,14 @@ export const importReport = ({
   const added: string[] = [];
   const unmatched: string[] = [];
   const review: string[] = [];
+  const seenPermits = new Set<PermitInput>();
+
+  const markSeen = (projectFile: ProjectFile, permit: PermitInput) => {
+    seenPermits.add(permit);
+    if (permit.lastSeen === seenOn) return;
+    permit.lastSeen = seenOn;
+    changed.add(projectFile);
+  };
 
   for (const row of rows) {
     const projectId = row["Project ID"];
@@ -140,23 +175,32 @@ export const importReport = ({
     if (permits.length === 0) {
       const permit = newPermit(row, activityNumber);
       applyRow({ permit, row, status });
+      markSeen(projectFile, permit);
       const placeholders = project.permits.filter(isPlaceholder);
       project.permits = [...project.permits.filter((other) => !isPlaceholder(other)), permit];
       const replaced = placeholders.length > 0 ? `, replacing "${placeholders[0].name}"` : "";
-      added.push(
-        `${project.name}: ${permit.name} [${activityNumber}] (${permit.status}${replaced})`,
-      );
+      added.push(`${permitLabel(project, permit)} (${permit.status}${replaced})`);
       changed.add(projectFile);
       continue;
     }
 
     for (const permit of permits) {
       const permitChanges = applyRow({ permit, row, status });
+      markSeen(projectFile, permit);
       if (permitChanges.length > 0) {
-        const heading = `${project.name}: ${permit.name} [${activityNumber}]`;
-        changes.push([heading, ...permitChanges].join("\n    "));
+        changes.push([permitLabel(project, permit), ...permitChanges].join("\n    "));
         changed.add(projectFile);
       }
+    }
+  }
+
+  const seen: string[] = [];
+  const notSeen: string[] = [];
+  for (const { project } of working) {
+    for (const permit of project.permits) {
+      if (permit.agency !== "DEP") continue;
+      const label = `${permitLabel(project, permit)} — ${permit.lastSeen ?? "never"}`;
+      (seenPermits.has(permit) ? seen : notSeen).push(label);
     }
   }
 
@@ -167,5 +211,8 @@ export const importReport = ({
     added,
     unmatched,
     review,
+    seen,
+    seenOn,
+    notSeen,
   };
 };

@@ -54,6 +54,8 @@ print("➕ Added permits", result.added);
 print("⚠️ Not matched to a site permit", result.unmatched);
 print("👀 Needs review", result.review);
 print("⏩ Skipped", result.skipped);
+print(`📅 Seen in this report on ${result.seenOn}`, result.seen);
+print("🕵️ Not in this report", result.notSeen);
 
 if (values["dry-run"]) {
   console.log(`\nDry run: ${result.updated.length} project files would change.`);

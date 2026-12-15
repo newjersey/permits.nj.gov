@@ -33,7 +33,8 @@
           "name": "Final Decision",
           "completedDate": "2026-10-21"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "Freshwater Wetlands Letter of Interpretation",
@@ -60,7 +61,8 @@
           "name": "Final Decision",
           "completedDate": "2026-11-03"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "Tidelands Grant",
@@ -82,7 +84,8 @@
         {
           "name": "Final Decision"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "Remedial Action Permit",
@@ -107,7 +110,8 @@
         {
           "name": "Final Decision"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     },
     {
       "name": "Remedial Action Permit",
@@ -131,7 +135,8 @@
         {
           "name": "Final Decision"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-14"
     }
   ]
 }

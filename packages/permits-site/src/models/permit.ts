@@ -33,6 +33,7 @@ export class Permit {
   depActivityNumber?: string;
   status: PermitStatus;
   steps?: PermitStep[];
+  lastSeen: Date | null;
 
   constructor(data: PermitInput) {
     this.name = data.name;
@@ -41,6 +42,7 @@ export class Permit {
     this.depActivityNumber = data.depActivityNumber;
     this.status = data.status;
     this.steps = data.steps?.map(parseStep);
+    this.lastSeen = data.lastSeen ? new Date(data.lastSeen) : null;
   }
 
   get isVisible() {
@@ -61,6 +63,7 @@ export class Permit {
       ...(this.depActivityNumber !== undefined && { depActivityNumber: this.depActivityNumber }),
       status: this.status,
       ...(this.steps && { steps: this.steps.map(writeStep) }),
+      lastSeen: this.lastSeen && toIsoDate(this.lastSeen),
     };
   }
 }
