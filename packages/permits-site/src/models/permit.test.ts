@@ -23,6 +23,7 @@ describe("Permit", () => {
         "depActivityNumber",
         "status",
         "steps",
+        "lastSeen",
       ]);
       expect(Object.keys(written.steps?.[0] ?? {})).toEqual([
         "name",
@@ -30,6 +31,18 @@ describe("Permit", () => {
         "completedDate",
       ]);
     });
+    it("writes lastSeen as null when no report has included the permit", () => {
+      const written = new Permit(generatePermit({ lastSeen: null })).toJSON();
+      expect(written).toHaveProperty("lastSeen", null);
+    });
+
+    it("lastSeen date input matches output", () => {
+      const json = generatePermit({ lastSeen: "2026-12-15" });
+      const permit = new Permit(json);
+      expect(permit.lastSeen).toEqual(new Date("2026-12-15T00:00:00Z"));
+      expect(permit.toJSON()).toEqual(json);
+    });
+
     it("parses step date strings into Dates at midnight UTC", () => {
       const permit = new Permit(
         generatePermit({
@@ -100,7 +113,7 @@ describe("Permit", () => {
     const withRequests = (requests: PermitInput["requests"], status: PermitStatus = "In Review") =>
       buildPermit({ status, steps, requests });
 
-    it("round-trips requests through toJSON, omitting missing dates", () => {
+    it("requests data output via toJSON matches input", () => {
       const json = generatePermit({
         steps,
         requests: [

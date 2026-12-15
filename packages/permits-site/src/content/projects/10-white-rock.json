@@ -10,7 +10,8 @@
     {
       "name": "No Permits Filed Yet",
       "agency": "DEP",
-      "status": "Pre-Application"
+      "status": "Pre-Application",
+      "lastSeen": null
     }
   ]
 }

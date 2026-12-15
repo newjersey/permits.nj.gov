@@ -30,6 +30,7 @@ export const generatePermit = (overrides: Partial<PermitInput> = {}) => {
       { name: "Technical Review", startedDate: toIsoDate(new Date(reviewStarted)) },
       { name: "Final Decision" },
     ],
+    lastSeen: null,
     ...overrides,
   } satisfies PermitInput;
 };

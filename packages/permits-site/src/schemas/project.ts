@@ -32,6 +32,7 @@ export const permitSchema = z
     status: permitStatusSchema,
     steps: z.array(permitStepSchema).optional(),
     requests: z.array(permitRequestSchema).optional(),
+    lastSeen: contentDateSchema.nullable(),
   })
   .superRefine((permit, context) => {
     const stepNames = new Set(permit.steps?.map((step) => step.name));

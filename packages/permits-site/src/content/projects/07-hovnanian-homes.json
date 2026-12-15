@@ -23,7 +23,8 @@
           "name": "Final Decision",
           "completedDate": "2026-08-18"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-21"
     },
     {
       "name": "Flood Hazard Area Verifications",
@@ -50,7 +51,8 @@
           "name": "Final Decision",
           "completedDate": "2026-08-20"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-21"
     },
     {
       "name": "Land Use Authorization",
@@ -75,7 +77,8 @@
         {
           "name": "Final Decision"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-21"
     }
   ]
 }

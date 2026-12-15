@@ -71,7 +71,7 @@ root commands forward to the application, while shared tooling and configuration
 | `pnpm test`                    | Run Playwright and axe tests against desktop, tablet, and mobile                                                    |
 | `pnpm test:unit`               | Run Vitest unit tests; `pnpm test:unit:watch` reruns them on change                                                 |
 | `pnpm test:visual`             | Compare screenshots against local baselines (local only; see [Visual regression checks](#visual-regression-checks)) |
-| `pnpm import:dep <report.csv>` | Update DEP permits from a DEP permit tracker report; add `--dry-run` to preview without writing                     |
+| `pnpm import:dep <report.csv>` | Update DEP permits from a DEP tracker report; requires `--date YYYY-MM-DD`; `--dry-run` previews without writing    |
 | `pnpm format`                  | Format supported files with Biome                                                                                   |
 | `pnpm clean`                   | Remove build output, test artifacts, and local caches                                                               |
 

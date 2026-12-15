@@ -23,7 +23,8 @@
           "name": "Final Decision",
           "completedDate": "2025-03-23"
         }
-      ]
+      ],
+      "lastSeen": "2026-12-21"
     },
     {
       "name": "Water Quality Management Program Amendment",
@@ -49,12 +50,14 @@
         {
           "name": "Final Decision"
         }
-      ]
+      ],
+      "lastSeen": null
     },
     {
       "name": "No Permits Filed Yet",
       "agency": "DOT",
-      "status": "Pre-Application"
+      "status": "Pre-Application",
+      "lastSeen": null
     }
   ]
 }
