@@ -167,6 +167,7 @@ const projectsPage = defineCollection({
     }),
     proposedByLabel: z.string().min(1),
     locationLabel: z.string().min(1),
+    activityNumberLabel: z.string().min(1),
   }),
 });
 

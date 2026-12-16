@@ -64,7 +64,9 @@ const { data } = projectsPage;
     </section>
     <section class="section" aria-label="Permits">
       <div class="grid-container">
-        {project.permits.map((permit) => <PermitCard permit={permit} />)}
+        {project.permits.map((permit) => (
+          <PermitCard permit={permit} activityNumberLabel={data.activityNumberLabel} />
+        ))}
       </div>
     </section>
   </main>

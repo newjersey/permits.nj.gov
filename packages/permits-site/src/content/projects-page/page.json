@@ -11,5 +11,6 @@
     "county": "County"
   },
   "proposedByLabel": "Proposed by",
-  "locationLabel": "Location"
+  "locationLabel": "Location",
+  "activityNumberLabel": "DEP activity number"
 }
