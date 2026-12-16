@@ -34,6 +34,7 @@ export const projectsPage = readContent<{
   title: string;
   proposedByLabel: string;
   locationLabel: string;
+  activityNumberLabel: string;
   headers: { county: string };
   applicantAction: ApplicantActionCopy;
 }>("projects-page/page.json");

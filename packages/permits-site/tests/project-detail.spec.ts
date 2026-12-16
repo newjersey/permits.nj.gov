@@ -52,6 +52,30 @@ for (const project of projects) {
       await expect(cardNames).toHaveText(shownNames);
     });
 
+    test("shows DEP activity numbers on the agency line", async ({ page }) => {
+      const cards = page.getByRole("region", { name: "Permits" }).getByRole("article");
+      for (const [index, permit] of project.permits.entries()) {
+        const card = cards.nth(index);
+        const agencyLine = card.locator(".permit-card__agency");
+        const label = agencyLine.locator(".usa-sr-only");
+        const agencyText = permit.division
+          ? `${permit.agency} · ${permit.division}`
+          : permit.agency;
+        if (permit.depActivityNumber) {
+          await expect(agencyLine).toHaveText(
+            `${agencyText} · ${projectsPage.activityNumberLabel} ${permit.depActivityNumber}`,
+          );
+          await expect(label).toHaveText(projectsPage.activityNumberLabel);
+          await expect(card.getByRole("heading", { level: 2 })).not.toContainText(
+            permit.depActivityNumber,
+          );
+        } else {
+          await expect(label).toHaveCount(0);
+          await expect(agencyLine).toHaveText(agencyText);
+        }
+      }
+    });
+
     test("shows the applicant action chip only when permits are waiting", async ({ page }) => {
       const header = page.getByRole("region", { name: project.name });
       const chip = header.locator(".applicant-action-chip");
