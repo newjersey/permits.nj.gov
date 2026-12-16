@@ -5,14 +5,14 @@ import ProjectListSection from "../components/ProjectListSection.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getProjects } from "../models/helpers";
 
-const projectDetailsPage = await getEntry("projectDetailsPage", "page");
+const projectsPage = await getEntry("projectsPage", "page");
 
-if (!projectDetailsPage) {
-  throw new Error("The project-details page content entry is missing.");
+if (!projectsPage) {
+  throw new Error("The projects page content entry is missing.");
 }
 
 const projects = await getProjects();
-const { data } = projectDetailsPage;
+const { data } = projectsPage;
 ---
 
 <BaseLayout title={data.metadata.title} description={data.metadata.description}>

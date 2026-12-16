@@ -20,7 +20,7 @@ describe("Project", () => {
   it("links to its project page, using a slug of its name", () => {
     const project = buildProject({ name: "Woods Landing Energy Storage" });
     expect(project.slug).toBe("woods-landing-energy-storage");
-    expect(project.path).toBe("/project-details/woods-landing-energy-storage");
+    expect(project.path).toBe("/projects/woods-landing-energy-storage");
   });
 
   describe("permits", () => {

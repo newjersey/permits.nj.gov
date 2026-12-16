@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { projectDetailsPage } from "./helpers/content";
+import { projectsPage } from "./helpers/content";
 import { projects } from "./helpers/projects";
 
 test("there is at least one project to test", () => {
@@ -17,22 +17,23 @@ for (const project of projects) {
     test("renders the project header, facts, and permits", async ({ page }) => {
       const breadcrumb = page.getByRole("navigation", { name: "Breadcrumbs" });
       await expect(breadcrumb.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-      await expect(
-        breadcrumb.getByRole("link", { name: projectDetailsPage.title }),
-      ).toHaveAttribute("href", "/project-details");
+      await expect(breadcrumb.getByRole("link", { name: projectsPage.title })).toHaveAttribute(
+        "href",
+        "/projects",
+      );
       await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(project.name);
 
       await expect(page.getByRole("heading", { level: 1, name: project.name })).toBeVisible();
       await expect(
-        page.getByRole("term").filter({ hasText: projectDetailsPage.proposedByLabel }),
+        page.getByRole("term").filter({ hasText: projectsPage.proposedByLabel }),
       ).toBeVisible();
       await expect(page.getByRole("definition").filter({ hasText: project.company })).toBeVisible();
       await expect(
-        page.getByRole("term").filter({ hasText: projectDetailsPage.locationLabel }),
+        page.getByRole("term").filter({ hasText: projectsPage.locationLabel }),
       ).toBeVisible();
       await expect(
         page.getByRole("definition").filter({
-          hasText: `${project.county} ${projectDetailsPage.headers.county}`,
+          hasText: `${project.county} ${projectsPage.headers.county}`,
         }),
       ).toBeVisible();
 
