@@ -1,7 +1,6 @@
 ---
 import { getEntry } from "astro:content";
 
-import ExternalLink from "./ExternalLink.astro";
 import FeedbackWidget from "./FeedbackWidget.astro";
 
 interface Props {
@@ -35,11 +34,11 @@ const { data: footer } = config;
       <p class="footer-description">{footer.siteDescription}</p>
     </div>
     <nav class="grid-container footer-nav" aria-label="Footer navigation">
-      {footer.links.map((link) => <ExternalLink href={link.href}>{link.label}</ExternalLink>)}
+      {footer.links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
     <div class="grid-container footer-legal">
       <p class="usa-prose width-full">
-        {footer.moreInfo} <ExternalLink href={footer.visit.href}>{footer.visit.label}</ExternalLink>
+        {footer.moreInfo} <a href={footer.visit.href}>{footer.visit.label}</a>
       </p>
       <p class="usa-prose width-full">{footer.disclaimer}</p>
     </div>
