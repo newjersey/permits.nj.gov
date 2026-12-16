@@ -29,12 +29,12 @@ export const about = readContent<{
   updates: { title: string };
 }>("about/page.json");
 
-export const projectDetailsPage = readContent<{
+export const projectsPage = readContent<{
   title: string;
   proposedByLabel: string;
   locationLabel: string;
   headers: { county: string };
-}>("project-details/page.json");
+}>("projects-page/page.json");
 
 export const siteFooter = readContent<{ siteName: string }>("components/site-footer.json");
 

@@ -31,7 +31,7 @@ export class Project {
   }
 
   get path() {
-    return `/project-details/${this.slug}`;
+    return `/projects/${this.slug}`;
   }
 
   get permits() {

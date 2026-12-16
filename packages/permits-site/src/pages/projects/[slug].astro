@@ -17,13 +17,13 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const projectDetailsPage = await getEntry("projectDetailsPage", "page");
+const projectsPage = await getEntry("projectsPage", "page");
 
-if (!projectDetailsPage) {
-  throw new Error("The project-details page content entry is missing.");
+if (!projectsPage) {
+  throw new Error("The projects page content entry is missing.");
 }
 
-const { data } = projectDetailsPage;
+const { data } = projectsPage;
 ---
 
 <BaseLayout
@@ -39,7 +39,7 @@ const { data } = projectDetailsPage;
               <a href="/" class="usa-breadcrumb__link"><span>Home</span></a>
             </li>
             <li class="usa-breadcrumb__list-item">
-              <a href="/project-details" class="usa-breadcrumb__link"><span>{data.title}</span></a>
+              <a href="/projects" class="usa-breadcrumb__link"><span>{data.title}</span></a>
             </li>
             <li class="usa-breadcrumb__list-item usa-current" aria-current="page">
               <span>{project.name}</span>

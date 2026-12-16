@@ -151,8 +151,8 @@ const projects = defineCollection({
   schema: projectSchema,
 });
 
-const projectDetailsPage = defineCollection({
-  loader: glob({ base: "./src/content/project-details", pattern: "*.json" }),
+const projectsPage = defineCollection({
+  loader: glob({ base: "./src/content/projects-page", pattern: "*.json" }),
   schema: z.object({
     metadata: z.object({
       title: z.string().min(1),
@@ -259,7 +259,7 @@ export const collections = {
   municipalities,
   news,
   pages,
-  projectDetailsPage,
+  projectsPage,
   projects,
   siteFooter,
   siteNav,

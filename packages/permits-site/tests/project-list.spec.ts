@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { projectDetailsPage } from "./helpers/content";
+import { projectsPage } from "./helpers/content";
 import { firstProject, projects } from "./helpers/projects";
 
 // Project rows are the ones with a row header (the project name). This also skips the column-header
@@ -16,16 +16,14 @@ const countyCell = (row: ReturnType<typeof projectRows>) => row.getByRole("cell"
 
 test.beforeEach(async ({ page }) => {
   await page.route(/googletagmanager\.com/, (route) => route.abort());
-  await page.goto("/project-details");
+  await page.goto("/projects");
 });
 
 test("renders one row per project in data order", async ({ page }) => {
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumbs" });
   await expect(breadcrumb.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(projectDetailsPage.title);
-  await expect(
-    page.getByRole("heading", { level: 1, name: projectDetailsPage.title }),
-  ).toBeVisible();
+  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(projectsPage.title);
+  await expect(page.getByRole("heading", { level: 1, name: projectsPage.title })).toBeVisible();
 
   const rows = projectRows(page);
   await expect(rows).toHaveCount(projects.length);
@@ -38,13 +36,13 @@ test("renders one row per project in data order", async ({ page }) => {
   // The County column header is hidden on mobile, so each value carries the label instead.
   const showsCountySuffix = (page.viewportSize()?.width ?? 0) < 640;
   await expect(countyCell(firstRow)).toHaveText(
-    showsCountySuffix ? `${county} ${projectDetailsPage.headers.county}` : county,
+    showsCountySuffix ? `${county} ${projectsPage.headers.county}` : county,
     {
       useInnerText: true,
     },
   );
 
-  const list = page.getByRole("region", { name: projectDetailsPage.title });
+  const list = page.getByRole("region", { name: projectsPage.title });
   await expect(list).not.toContainText("Approved");
   await expect(list).not.toContainText("In Review");
   await expect(page.getByRole("link", { name: "Return to top" })).toHaveCount(0);

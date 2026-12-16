@@ -6,7 +6,7 @@ import { firstProject } from "./helpers/projects";
 const pages = [
   { name: "home", path: "/" },
   { name: "about", path: "/about" },
-  { name: "project-list", path: "/project-details" },
+  { name: "project-list", path: "/projects" },
   { name: "project-detail", path: firstProject.path },
 ];
 
