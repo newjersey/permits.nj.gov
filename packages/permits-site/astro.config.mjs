@@ -3,12 +3,12 @@
 import { satteri } from "@astrojs/markdown-satteri";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
-
+import { SITE_URL } from "./src/utils/constants.ts";
 import { hastExternalLinks } from "./src/utils/hast-external-links.ts";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://permits.nj.gov",
+  site: SITE_URL,
   markdown: {
     processor: satteri({
       hastPlugins: [hastExternalLinks],
