@@ -45,7 +45,7 @@
     {
       // Keep Astro core, integrations, and tooling compatible.
       groupName: "Astro ecosystem",
-      matchPackageNames: ["astro", "/^@astrojs\\//"],
+      matchPackageNames: ["astro", "/^@astrojs\\//", "satteri"],
     },
     {
       // Update the browser test runner and accessibility adapter together.
