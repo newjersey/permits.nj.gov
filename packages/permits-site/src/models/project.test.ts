@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { projectSchema } from "../schemas/project.ts";
+import { type PermitInput, projectSchema } from "../schemas/project.ts";
 import { buildProject, generatePermit, generateProject } from "../test/factories.ts";
 import { Permit } from "./permit.ts";
 import { Project } from "./project.ts";
@@ -31,6 +31,16 @@ describe("Project", () => {
       const project = buildProject({ permits: [shown, hidden, later] });
       expect(project.permits.map((permit) => permit.name)).toEqual([shown.name, later.name]);
     });
+  });
+
+  it("counts In Review permits with an open request as waiting on the applicant", () => {
+    const steps = [{ name: "Completeness Review", startedDate: "2026-05-16" }];
+    const waiting = (overrides: Partial<PermitInput> = {}) =>
+      generatePermit({ steps, requests: [{ step: "Completeness Review" }], ...overrides });
+    const project = buildProject({
+      permits: [waiting(), waiting(), waiting({ status: "Approved" }), generatePermit({ steps })],
+    });
+    expect(project.waitingOnApplicantCount).toBe(2);
   });
 
   it("keeps hidden permits when written back", () => {
@@ -70,5 +80,28 @@ describe("projectSchema", () => {
       permits: [generatePermit({ steps: [{ name: "Application", completedDate: "6/19/2026" }] })],
     });
     expect(projectSchema.safeParse(json).success).toBe(false);
+  });
+  describe("permit requests", () => {
+    const steps = [{ name: "Completeness Review" }, { name: "Technical Review" }];
+    const parseRequests = (requests: PermitInput["requests"]) =>
+      projectSchema.safeParse(generateProject({ permits: [generatePermit({ steps, requests })] }));
+
+    it("rejects a request for a step the permit does not have", () => {
+      const result = parseRequests([{ step: "Field Inspection" }]);
+      expect(result.error?.issues[0].path).toEqual(["permits", 0, "requests", 0, "step"]);
+    });
+
+    it("rejects a response dated before the request, but allows the same day", () => {
+      const result = parseRequests([
+        { step: "Technical Review", sentDate: "2026-07-01", responseDate: "2026-06-30" },
+      ]);
+      expect(result.error?.issues[0].path).toEqual(["permits", 0, "requests", 0, "responseDate"]);
+      const sameDay = {
+        step: "Technical Review",
+        sentDate: "2026-07-01",
+        responseDate: "2026-07-01",
+      };
+      expect(parseRequests([sameDay]).success).toBe(true);
+    });
   });
 });

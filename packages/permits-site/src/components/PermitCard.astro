@@ -1,14 +1,17 @@
 ---
 import type { Permit } from "../models/permit";
+import type { ApplicantActionCopy } from "../schemas/projects-page";
 import { formatDate, toIsoDate } from "../utils/date";
 import type { PermitStatus } from "../utils/permits";
+import ApplicantActionAlert from "./ApplicantActionAlert.astro";
 
 interface Props {
   permit: Permit;
+  applicantActionCopy: ApplicantActionCopy;
 }
 
-const { permit } = Astro.props;
-const { name, agency, division, status, steps } = permit;
+const { permit, applicantActionCopy } = Astro.props;
+const { name, agency, division, status, steps, openRequest } = permit;
 
 const statusTokens: Record<PermitStatus, string> = {
   "Pre-Application": "on-hold",
@@ -68,6 +71,12 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
       })}
     </ol>
   )}
+
+  {openRequest && (
+    <div class="permit-card__action">
+      <ApplicantActionAlert copy={applicantActionCopy} agency={agency} request={openRequest} />
+    </div>
+  )}
 </article>
 
 <style>
@@ -113,6 +122,14 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.permit-card__action {
+  margin: 1.25rem -1.5rem -1.25rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-gray-cool-10);
+  border-radius: 0 0 calc(0.5rem - 1px) calc(0.5rem - 1px);
+  background: var(--color-gray-cool-2);
 }
 
 .permit-steps {
@@ -193,6 +210,16 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
 
 @media (max-width: 39.99rem) {
   .permit-card {
+    padding: 1rem;
+  }
+
+  .permit-card__header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .permit-card__action {
+    margin: 1rem -1rem -1rem;
     padding: 1rem;
   }
 

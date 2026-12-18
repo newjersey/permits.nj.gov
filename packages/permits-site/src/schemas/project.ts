@@ -12,6 +12,17 @@ export const permitStepSchema = z.object({
   startedDate: contentDateSchema.optional(),
 });
 
+const permitRequestSchema = z
+  .object({
+    step: z.string().min(1),
+    sentDate: contentDateSchema.optional(),
+    responseDate: contentDateSchema.optional(),
+  })
+  .refine(({ sentDate, responseDate }) => !sentDate || !responseDate || responseDate >= sentDate, {
+    message: "A request's responseDate cannot be before its sentDate",
+    path: ["responseDate"],
+  });
+
 export const permitSchema = z
   .object({
     name: z.string().min(1),
@@ -20,6 +31,18 @@ export const permitSchema = z
     depActivityNumber: depActivityNumberSchema.optional(),
     status: permitStatusSchema,
     steps: z.array(permitStepSchema).optional(),
+    requests: z.array(permitRequestSchema).optional(),
+  })
+  .superRefine((permit, context) => {
+    const stepNames = new Set(permit.steps?.map((step) => step.name));
+    permit.requests?.forEach((request, index) => {
+      if (stepNames.has(request.step)) return;
+      context.addIssue({
+        code: "custom",
+        message: `Request step "${request.step}" must match one of the permit's step names`,
+        path: ["requests", index, "step"],
+      });
+    });
   })
   .refine(
     (permit) =>

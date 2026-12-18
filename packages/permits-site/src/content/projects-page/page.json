@@ -11,5 +11,10 @@
     "county": "County"
   },
   "proposedByLabel": "Proposed by",
-  "locationLabel": "Location"
+  "locationLabel": "Location",
+  "applicantAction": {
+    "chip": "waiting on applicant",
+    "alertHeading": "Applicant action required",
+    "alertMessage": "{agency} requested more information for the {step} step"
+  }
 }

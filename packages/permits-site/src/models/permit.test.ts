@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { PermitInput } from "../schemas/project.ts";
 import { buildPermit, generatePermit } from "../test/factories.ts";
 import type { PermitStatus } from "../utils/permits.ts";
 import { Permit } from "./permit.ts";
@@ -88,6 +89,58 @@ describe("Permit", () => {
 
     it("is pending, with no date, before a step starts", () => {
       expect(permit.stepState(decision)).toEqual({ state: "pending", date: undefined });
+    });
+  });
+  describe("requests", () => {
+    const steps = [
+      { name: "Application", completedDate: "2026-05-02" },
+      { name: "Completeness Review", startedDate: "2026-05-16" },
+      { name: "Technical Review" },
+    ];
+    const withRequests = (requests: PermitInput["requests"], status: PermitStatus = "In Review") =>
+      buildPermit({ status, steps, requests });
+
+    it("round-trips requests through toJSON, omitting missing dates", () => {
+      const json = generatePermit({
+        steps,
+        requests: [
+          { step: "Completeness Review", sentDate: "2026-05-16", responseDate: "2026-05-20" },
+          { step: "Technical Review" },
+        ],
+      });
+      const written = new Permit(json).toJSON();
+      expect(written).toEqual(json);
+      expect(Object.keys(written.requests?.[1] ?? {})).toEqual(["step"]);
+    });
+
+    it("has an open request only while unanswered and In Review", () => {
+      const open = [{ step: "Completeness Review", sentDate: "2026-05-16" }];
+      expect(withRequests(open).openRequest?.step).toBe("Completeness Review");
+      expect(
+        withRequests([{ ...open[0], responseDate: "2026-05-20" }]).openRequest,
+      ).toBeUndefined();
+      expect(withRequests(open, "On Hold").openRequest).toBeUndefined();
+      expect(withRequests(open, "Approved").openRequest).toBeUndefined();
+    });
+
+    it("shows the newest open request", () => {
+      const newest = (requests: PermitInput["requests"]) =>
+        withRequests(requests).openRequest?.step;
+      expect(
+        newest([
+          { step: "Technical Review", sentDate: "2026-07-01" },
+          { step: "Completeness Review", sentDate: "2026-05-16" },
+        ]),
+      ).toBe("Technical Review");
+      expect(
+        newest([
+          { step: "Completeness Review", sentDate: "2026-05-16" },
+          { step: "Technical Review" },
+        ]),
+      ).toBe("Completeness Review");
+      expect(newest([{ step: "Completeness Review" }, { step: "Technical Review" }])).toBe(
+        "Technical Review",
+      );
     });
   });
 });

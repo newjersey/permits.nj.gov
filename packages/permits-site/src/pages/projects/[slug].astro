@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 
+import ApplicantActionChip from "../../components/ApplicantActionChip.astro";
 import PermitCard from "../../components/PermitCard.astro";
 import ProjectTypeBadge from "../../components/ProjectTypeBadge.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -46,7 +47,13 @@ const { data } = projectsPage;
             </li>
           </ol>
         </nav>
-        <ProjectTypeBadge category={project.category} variant="outlined" />
+        <div class="project-badges">
+          <ProjectTypeBadge category={project.category} variant="outlined" />
+          <ApplicantActionChip
+            copy={data.applicantAction}
+            count={project.waitingOnApplicantCount}
+          />
+        </div>
         <h1 class="project-title font-heading-xl margin-top-1" id="project-title">
           {project.name}
         </h1>
@@ -64,7 +71,9 @@ const { data } = projectsPage;
     </section>
     <section class="section" aria-label="Permits">
       <div class="grid-container">
-        {project.permits.map((permit) => <PermitCard permit={permit} />)}
+        {project.permits.map((permit) => (
+          <PermitCard permit={permit} applicantActionCopy={data.applicantAction} />
+        ))}
       </div>
     </section>
   </main>
@@ -79,6 +88,13 @@ const { data } = projectsPage;
   background: transparent;
   padding-top: 0;
   margin-bottom: 1.5rem;
+}
+
+.project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .project-facts {

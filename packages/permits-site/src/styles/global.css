@@ -7,6 +7,7 @@
   /* Grove (NJWDS) palette tokens; Grove ships no CSS variables, so values mirror its USWDS system colors. */
   --color-white: #fff;
   --color-white-overlay: rgba(255, 255, 255, 0.1);
+  --color-gray-cool-2: #f7f9fa;
   --color-gray-5: #f0f0f0;
   --color-gray-60: #5c5c5c;
   --color-gray-70: #454545;
@@ -23,6 +24,7 @@
   --color-blue-60v: #005ea2;
   --color-blue-warm-60v: #0050d8;
   --color-yellow-5v: #fff5c2;
+  --color-gold-20v: #ffbe2e;
   --color-gold-60v: #7a591a;
   --color-indigo-cool-10: #e1e6f9;
   --color-indigo-20v: #b8c8ff;
