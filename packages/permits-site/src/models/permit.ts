@@ -45,14 +45,6 @@ const writeRequest = ({ step, sentDate, responseDate }: PermitRequest): PermitRe
   ...(responseDate && { responseDate: toIsoDate(responseDate) }),
 });
 
-const newestRequest = (requests: PermitRequest[]) =>
-  requests.reduce<PermitRequest | undefined>((newest, request) => {
-    if (!newest) return request;
-    if (!request.sentDate) return newest.sentDate ? newest : request;
-    if (!newest.sentDate) return request;
-    return request.sentDate >= newest.sentDate ? request : newest;
-  }, undefined);
-
 export class Permit {
   name: string;
   agency: PermitInput["agency"];
@@ -78,7 +70,7 @@ export class Permit {
 
   get openRequest(): PermitRequest | undefined {
     if (this.status !== "In Review") return undefined;
-    return newestRequest(this.requests?.filter((request) => !request.responseDate) ?? []);
+    return this.requests?.findLast((request) => !request.responseDate);
   }
 
   stepState(step: PermitStep): { state: StepState; date: Date | undefined } {

@@ -13,8 +13,10 @@
   "proposedByLabel": "Proposed by",
   "locationLabel": "Location",
   "applicantAction": {
-    "chip": "waiting on applicant",
+    "chipOne": "1 permit waiting on applicant",
+    "chipMany": "{count} permits waiting on applicant",
     "alertHeading": "Applicant action required",
-    "alertMessage": "{agency} requested more information for the {step} step"
+    "alertMessage": "{agency} requested more information for the {step} step on {date}.",
+    "alertMessageNoDate": "{agency} requested more information for the {step} step."
   }
 }

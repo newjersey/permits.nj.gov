@@ -123,24 +123,13 @@ describe("Permit", () => {
       expect(withRequests(open, "Approved").openRequest).toBeUndefined();
     });
 
-    it("shows the newest open request", () => {
-      const newest = (requests: PermitInput["requests"]) =>
-        withRequests(requests).openRequest?.step;
-      expect(
-        newest([
-          { step: "Technical Review", sentDate: "2026-07-01" },
-          { step: "Completeness Review", sentDate: "2026-05-16" },
-        ]),
-      ).toBe("Technical Review");
-      expect(
-        newest([
-          { step: "Completeness Review", sentDate: "2026-05-16" },
-          { step: "Technical Review" },
-        ]),
-      ).toBe("Completeness Review");
-      expect(newest([{ step: "Completeness Review" }, { step: "Technical Review" }])).toBe(
-        "Technical Review",
-      );
+    it("shows the last open request in the list", () => {
+      const permit = withRequests([
+        { step: "Completeness Review", sentDate: "2026-05-16" },
+        { step: "Technical Review" },
+        { step: "Completeness Review", sentDate: "2026-04-01", responseDate: "2026-04-10" },
+      ]);
+      expect(permit.openRequest?.step).toBe("Technical Review");
     });
   });
 });
