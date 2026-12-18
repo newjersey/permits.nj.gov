@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { generatePermit, generateProject, generateReportRow } from "../../src/test/factories.ts";
 import { importReport, reportDate } from "./import.ts";
 
@@ -35,7 +35,19 @@ describe("reportDate", () => {
   });
 });
 
+const RUN_TIME = new Date("2026-12-15T17:00:00Z");
+const RUN_DATE = "2026-12-15";
+
 describe("importReport", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(RUN_TIME);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("fills step dates from the report, in the content files' key order", () => {
     const { permit, changes } = run({
       "Start Admin Review": "6/22/2026",
@@ -69,18 +81,99 @@ describe("importReport", () => {
   });
 
   it("flags a decision with no site status and leaves the permit alone", () => {
-    const { updated, review } = run({
+    const { permit, changes, review } = run({
       "Final Decision Status": "Not a Real Appeal Status",
       "Final Decision Status Date": "8/21/2026",
     });
-    expect(updated).toEqual([]);
+    expect(changes).toEqual([]);
+    expect(permit.status).toBe("In Review");
+    expect(permit.steps?.at(-1)).toEqual({ name: "Final Decision" });
     expect(review).toHaveLength(1);
     expect(review[0]).toContain('"Not a Real Appeal Status" has no site status');
   });
 
   it("never erases a site date with a blank report cell", () => {
-    const { updated } = run({ "Completeness Date": "" });
-    expect(updated).toEqual([]);
+    const { permit, changes } = run({ "Completeness Date": "" });
+    expect(changes).toEqual([]);
+    expect(permit.steps?.[1]).toEqual({ name: "Completeness Review", completedDate: "2026-07-24" });
+  });
+
+  describe("lastSeen", () => {
+    it("stamps a matched permit with the run date, even when nothing else changed", () => {
+      const { permit, updated, changes, seen, notSeen } = run();
+      expect(permit.lastSeen).toBe(RUN_DATE);
+      expect(updated).toHaveLength(1);
+      expect(changes).toEqual([]);
+      const { project } = updated[0];
+      expect(seen).toEqual([
+        `${project.name} - ${permit.name}: [${project.depProjectId}] [${permit.depActivityNumber}] — ${RUN_DATE}`,
+      ]);
+      expect(notSeen).toEqual([]);
+    });
+
+    it("doesn't rewrite a file when the permit was already seen today", () => {
+      const { permit, project, row } = setup();
+      permit.lastSeen = RUN_DATE;
+      const result = importReport({
+        rows: [row],
+        projects: [{ file: "project.json", project }],
+        skipList: [],
+      });
+      expect(result.updated).toEqual([]);
+      expect(result.seen).toHaveLength(1);
+    });
+
+    it("stamps a permit whose decision needs review", () => {
+      const { permit, review } = run({ "Final Decision Status": "Not a Real Appeal Status" });
+      expect(review).toHaveLength(1);
+      expect(permit.lastSeen).toBe(RUN_DATE);
+    });
+
+    it("stamps a newly added permit", () => {
+      const project = generateProject({ permits: [generatePermit()] });
+      const row = generateReportRow({ "Project ID": project.depProjectId });
+      const result = importReport({
+        rows: [row],
+        projects: [{ file: "project.json", project }],
+        skipList: [],
+      });
+      expect(result.updated[0].project.permits.at(-1)?.lastSeen).toBe(RUN_DATE);
+      expect(result.seen).toHaveLength(1);
+    });
+
+    it("lists DEP permits missing from the report with their earlier date or never", () => {
+      const inReport = generatePermit();
+      const earlier = generatePermit({ lastSeen: "2026-11-03" });
+      const placeholder = generatePermit({
+        name: "No Permits Filed Yet",
+        status: "Pre-Application",
+        depActivityNumber: undefined,
+        steps: undefined,
+      });
+      const dot = generatePermit({ agency: "DOT", depActivityNumber: undefined });
+      const project = generateProject({ permits: [inReport, earlier, placeholder, dot] });
+      const row = generateReportRow({
+        "Project ID": project.depProjectId,
+        "Project Activity Number": inReport.depActivityNumber,
+      });
+
+      const result = importReport({
+        rows: [row],
+        projects: [{ file: "project.json", project }],
+        skipList: [],
+      });
+
+      expect(result.seen).toEqual([
+        `${project.name} - ${inReport.name}: [${project.depProjectId}] [${inReport.depActivityNumber}] — ${RUN_DATE}`,
+      ]);
+      expect(result.notSeen).toEqual([
+        `${project.name} - ${earlier.name}: [${project.depProjectId}] [${earlier.depActivityNumber}] — 2026-11-03`,
+        expect.stringMatching(/^.* - No Permits Filed Yet: .* — never$/),
+      ]);
+      const [, earlierAfter, , dotAfter] = result.updated[0].project.permits;
+      expect(earlierAfter.lastSeen).toBe("2026-11-03");
+      expect(dotAfter.lastSeen).toBeNull();
+    });
   });
 
   it("skips records on the skip list", () => {
@@ -136,6 +229,7 @@ describe("importReport", () => {
           { name: "Technical Review" },
           { name: "Final Decision" },
         ],
+        lastSeen: RUN_DATE,
       });
       expect(result.added).toHaveLength(1);
       expect(result.unmatched).toEqual([]);

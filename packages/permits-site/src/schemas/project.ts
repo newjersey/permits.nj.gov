@@ -20,6 +20,7 @@ export const permitSchema = z
     depActivityNumber: depActivityNumberSchema.optional(),
     status: permitStatusSchema,
     steps: z.array(permitStepSchema).optional(),
+    lastSeen: contentDateSchema.nullable(),
   })
   .refine(
     (permit) =>
