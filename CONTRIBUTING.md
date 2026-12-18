@@ -26,6 +26,29 @@ constrained values where the allowed content is known. Do not bypass collection 
 Project and FAQ filenames begin with their display order for readability, but rendering uses the
 numeric `order` field. Keep both in sync.
 
+### Requests for more information
+
+When an agency asks the applicant for more information, add an entry to the permit's `requests`
+list. For DEP, a Notice of Administrative Deficiency (NAD) is a Completeness Review request and a
+Notice of Technical Deficiency (NTD) is a Technical Review request.
+
+```json
+"requests": [
+  { "step": "Completeness Review", "sentDate": "2026-05-16", "responseDate": "2026-05-20" },
+  { "step": "Technical Review", "sentDate": "2026-07-16" }
+]
+```
+
+- `step` must match the name of one of the permit's `steps`.
+- `sentDate` is when the agency sent the request. Leave it out if it is unknown.
+- `responseDate` is when the applicant responded. It cannot be before `sentDate`.
+- Add a new entry at the end of the list for each request. Never delete or replace earlier
+  entries; they are the permit's request history.
+
+A request without a `responseDate` is open. While a permit is In Review, the last open request in
+the list shows as an alert on the permit card. The alert and chip copy lives in
+`packages/permits-site/src/content/projects-page/page.json`.
+
 ## Component Design
 
 Use focused Astro components under `packages/permits-site/src/components/`. Organize by meaningful page section or

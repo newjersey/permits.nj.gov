@@ -38,6 +38,10 @@ export class Project {
     return this.#permits.filter((permit) => permit.isVisible);
   }
 
+  get waitingOnApplicantCount() {
+    return this.permits.filter((permit) => permit.openRequest).length;
+  }
+
   toJSON(): ProjectInput {
     return {
       order: this.order,
