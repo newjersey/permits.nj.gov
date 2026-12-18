@@ -1,5 +1,5 @@
 ---
-import type { Permit } from "../models/permit";
+import type { Permit, StepState } from "../models/permit";
 import { formatDate, toIsoDate } from "../utils/date";
 import type { PermitStatus } from "../utils/permits";
 
@@ -24,6 +24,20 @@ const statusToken = statusTokens[status];
 const badgeBg = `var(--color-status-${statusToken}-bg)`;
 const badgeText = `var(--color-status-${statusToken}-text)`;
 
+const stepStateStatuses: Record<StepState, string> = {
+  completed: "Completed",
+  active: "Started",
+  pending: "Not Started",
+};
+
+const getStepStatus = (stepState: StepState, stepName: string) => {
+  if (stepState === "completed" && stepName === "Application") {
+    return "Received";
+  }
+
+  return stepStateStatuses[stepState];
+};
+
 const hasSteps = Array.isArray(steps) && steps.length > 0;
 ---
 
@@ -45,9 +59,7 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
     >
       {steps?.map((step) => {
         const { state, date } = permit.stepState(step);
-        const stepStatus = { completed: "Completed", active: "Started", pending: "Not Started" }[
-          state
-        ];
+        const stepStatus = getStepStatus(state, step.name);
         return (
           <li class={`permit-step permit-step--${state}`}>
             <div class="permit-step__bar" aria-hidden="true"></div>
