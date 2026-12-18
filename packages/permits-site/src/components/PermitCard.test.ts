@@ -1,8 +1,9 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import type { PermitInput } from "../schemas/project.ts";
+import { renderAstroComponent } from "../test/astroHelpers.ts";
 import { buildPermit } from "../test/factories.ts";
-import PermitCard from "./PermitCard.astro";
+import PermitCard from "./PermitCard.astro?container";
 
 const copy = {
   chipOne: "one waiting",
@@ -34,5 +35,25 @@ describe("PermitCard", () => {
       { step: "Technical Review", sentDate: "2026-09-10", responseDate: "2026-09-20" },
     ]);
     expect(html).not.toContain("usa-alert");
+  });
+
+  it("uses the step-state 'Received' for completed 'Application' permit steps", async () => {
+    const permit = buildPermit({
+      steps: [{ name: "Application", startedDate: "2025-01-01", completedDate: "2025-02-02" }],
+    });
+    const permitCard = await renderAstroComponent(PermitCard, { props: { permit } });
+    const stepInfoList = permitCard.querySelectorAll(".permit-step__date");
+    expect(stepInfoList).toHaveLength(1);
+    expect(stepInfoList[0]?.textContent).toBe("Received Feb 2, 2025");
+  });
+
+  it("uses the step-state 'Completed' for any other type of completed permit steps", async () => {
+    const permit = buildPermit({
+      steps: [{ name: "Technical Review", startedDate: "2025-01-01", completedDate: "2025-02-02" }],
+    });
+    const permitCard = await renderAstroComponent(PermitCard, { props: { permit } });
+    const stepInfoList = permitCard.querySelectorAll(".permit-step__date");
+    expect(stepInfoList).toHaveLength(1);
+    expect(stepInfoList[0]?.textContent).toBe("Completed Feb 2, 2025");
   });
 });
