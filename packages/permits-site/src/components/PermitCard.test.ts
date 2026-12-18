@@ -1,40 +1,39 @@
-import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
-import type { PermitInput } from "../schemas/project.ts";
 import { renderAstroComponent } from "../test/astroHelpers.ts";
 import { buildPermit } from "../test/factories.ts";
 import PermitCard from "./PermitCard.astro?container";
 
-const copy = {
-  chipOne: "one waiting",
-  chipMany: "{count} waiting",
-  alertHeading: "Action heading",
-  alertMessage: "{agency} asked about {step} on {date}",
-  alertMessageNoDate: "{agency} asked about {step}",
-};
+describe(PermitCard, () => {
+  it("adds the DEP activity number along with screen reader text when a DEP activity number is present", async () => {
+    const permit = buildPermit();
+    const card = await renderAstroComponent(PermitCard, {
+      props: { permit, activityNumberLabel: "DEP activity number" },
+    });
 
-const steps = [{ name: "Application" }, { name: "Technical Review" }];
+    const activityNumberContainer = card.querySelector(".permit-card__activity-number");
+    const agencyLineContainer = card.querySelector(".permit-card__agency");
+    const agencyLineText = agencyLineContainer?.textContent;
+    const screenReaderTextContainer = agencyLineContainer?.querySelector(".usa-sr-only");
+    const screenReaderText = screenReaderTextContainer?.textContent;
 
-const render = async (requests: PermitInput["requests"]) => {
-  const container = await AstroContainer.create();
-  const permit = buildPermit({ agency: "DOT", status: "In Review", steps, requests });
-  return container.renderToString(PermitCard, { props: { permit, applicantActionCopy: copy } });
-};
-
-describe("PermitCard", () => {
-  it("shows the applicant action alert for an open request, keeping the status badge", async () => {
-    const html = await render([{ step: "Technical Review", sentDate: "2026-09-10" }]);
-    expect(html).toMatch(/<h3 class="usa-alert__heading"[^>]*>Action heading<\/h3>/);
-    expect(html).toContain("DOT asked about Technical Review on Sep 10, 2026");
-    expect(html).toContain(">In Review</span>");
-    expect(html).not.toContain('role="alert"');
+    expect(activityNumberContainer).not.toBeNull();
+    expect(agencyLineText).toContain(permit.depActivityNumber);
+    expect(screenReaderTextContainer).not.toBeNull();
+    expect(screenReaderText).toBe("DEP activity number ");
   });
 
-  it("shows no alert once the request is answered", async () => {
-    const html = await render([
-      { step: "Technical Review", sentDate: "2026-09-10", responseDate: "2026-09-20" },
-    ]);
-    expect(html).not.toContain("usa-alert");
+  it("omits the DEP activity number and relevant containers when a DEP activity number is not present", async () => {
+    const permit = buildPermit({ depActivityNumber: undefined });
+    const card = await renderAstroComponent(PermitCard, {
+      props: { permit, activityNumberLabel: "DEP activity number" },
+    });
+
+    const activityNumberContainer = card.querySelector(".permit-card__activity-number");
+    const agencyLineContainer = card.querySelector(".permit-card__agency");
+    const screenReaderTextContainer = agencyLineContainer?.querySelector(".usa-sr-only");
+
+    expect(activityNumberContainer).toBeNull();
+    expect(screenReaderTextContainer).toBeNull();
   });
 
   it("uses the step-state 'Received' for completed 'Application' permit steps", async () => {
