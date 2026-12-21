@@ -1,39 +1,81 @@
+import { getByRole, queryByRole } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 import { renderAstroComponent } from "../test/astroHelpers.ts";
 import { buildPermit } from "../test/factories.ts";
 import PermitCard from "./PermitCard.astro?container";
 
 describe(PermitCard, () => {
-  it("adds the DEP activity number along with screen reader text when a DEP activity number is present", async () => {
-    const permit = buildPermit();
-    const card = await renderAstroComponent(PermitCard, {
-      props: { permit, activityNumberLabel: "DEP activity number" },
+  describe("openRequest", () => {
+    const APPLICANT_ACTION_COPY = {
+      chipOne: "one waiting",
+      chipMany: "{count} waiting",
+      alertHeading: "Action heading",
+      alertMessage: "{agency} asked about {step} on {date}",
+      alertMessageNoDate: "{agency} asked about {step}",
+    };
+    const STEPS = [{ name: "Application" }, { name: "Technical Review" }];
+
+    it("shows the applicant action alert for an open request, keeping the status badge", async () => {
+      const requests = [{ step: "Technical Review", sentDate: "2026-09-10" }];
+      const permit = buildPermit({ agency: "DOT", status: "In Review", steps: STEPS, requests });
+      const permitCard = await renderAstroComponent(PermitCard, {
+        props: { permit, applicantActionCopy: APPLICANT_ACTION_COPY },
+      });
+
+      const heading = getByRole(permitCard, "heading", { level: 3, name: "Action heading" });
+      expect(heading.classList).toContain("usa-alert__heading");
+      expect(permitCard.querySelector(".usa-alert__text")?.textContent).toBe(
+        "DOT asked about Technical Review on Sep 10, 2026",
+      );
+      expect(permitCard.querySelector(".permit-badge")?.textContent).toBe("In Review");
+      expect(queryByRole(permitCard, "alert")).toBeNull();
     });
 
-    const activityNumberContainer = card.querySelector(".permit-card__activity-number");
-    const agencyLineContainer = card.querySelector(".permit-card__agency");
-    const agencyLineText = agencyLineContainer?.textContent;
-    const screenReaderTextContainer = agencyLineContainer?.querySelector(".usa-sr-only");
-    const screenReaderText = screenReaderTextContainer?.textContent;
+    it("shows no alert once the request is answered", async () => {
+      const requests = [
+        { step: "Technical Review", sentDate: "2026-09-10", responseDate: "2026-09-20" },
+      ];
+      const permit = buildPermit({ agency: "DOT", status: "In Review", steps: STEPS, requests });
+      const permitCard = await renderAstroComponent(PermitCard, {
+        props: { permit, applicantActionCopy: APPLICANT_ACTION_COPY },
+      });
 
-    expect(activityNumberContainer).not.toBeNull();
-    expect(agencyLineText).toContain(permit.depActivityNumber);
-    expect(screenReaderTextContainer).not.toBeNull();
-    expect(screenReaderText).toBe("DEP activity number ");
+      expect(permitCard.querySelector(".usa-alert")).toBeNull();
+    });
   });
 
-  it("omits the DEP activity number and relevant containers when a DEP activity number is not present", async () => {
-    const permit = buildPermit({ depActivityNumber: undefined });
-    const card = await renderAstroComponent(PermitCard, {
-      props: { permit, activityNumberLabel: "DEP activity number" },
+  describe("depActivityNumber", () => {
+    it("adds the DEP activity number along with screen reader text when a DEP activity number is present", async () => {
+      const permit = buildPermit();
+      const permitCard = await renderAstroComponent(PermitCard, {
+        props: { permit, activityNumberLabel: "DEP activity number" },
+      });
+
+      const activityNumberContainer = permitCard.querySelector(".permit-card__activity-number");
+      const agencyLineContainer = permitCard.querySelector(".permit-card__agency");
+      const agencyLineText = agencyLineContainer?.textContent;
+      const screenReaderTextContainer = agencyLineContainer?.querySelector(".usa-sr-only");
+      const screenReaderText = screenReaderTextContainer?.textContent;
+
+      expect(activityNumberContainer).not.toBeNull();
+      expect(agencyLineText).toContain(permit.depActivityNumber);
+      expect(screenReaderTextContainer).not.toBeNull();
+      expect(screenReaderText).toBe("DEP activity number ");
     });
 
-    const activityNumberContainer = card.querySelector(".permit-card__activity-number");
-    const agencyLineContainer = card.querySelector(".permit-card__agency");
-    const screenReaderTextContainer = agencyLineContainer?.querySelector(".usa-sr-only");
+    it("omits the DEP activity number and relevant containers when a DEP activity number is not present", async () => {
+      const permit = buildPermit({ depActivityNumber: undefined });
+      const permitCard = await renderAstroComponent(PermitCard, {
+        props: { permit, activityNumberLabel: "DEP activity number" },
+      });
 
-    expect(activityNumberContainer).toBeNull();
-    expect(screenReaderTextContainer).toBeNull();
+      const activityNumberContainer = permitCard.querySelector(".permit-card__activity-number");
+      const agencyLineContainer = permitCard.querySelector(".permit-card__agency");
+      const screenReaderTextContainer = agencyLineContainer?.querySelector(".usa-sr-only");
+
+      expect(activityNumberContainer).toBeNull();
+      expect(screenReaderTextContainer).toBeNull();
+    });
   });
 
   it("uses the step-state 'Received' for completed 'Application' permit steps", async () => {
