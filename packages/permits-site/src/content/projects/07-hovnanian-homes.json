@@ -69,7 +69,8 @@
           "completedDate": "2026-12-09"
         },
         {
-          "name": "Technical Review"
+          "name": "Technical Review",
+          "startedDate": "2026-12-09"
         },
         {
           "name": "Final Decision"

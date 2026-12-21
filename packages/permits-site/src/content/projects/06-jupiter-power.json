@@ -63,28 +63,6 @@
       ]
     },
     {
-      "name": "Tidelands Grant",
-      "agency": "DEP",
-      "division": "Watershed & Land Management",
-      "depActivityNumber": "TDG250001",
-      "status": "In Review",
-      "steps": [
-        {
-          "name": "Application",
-          "completedDate": "2025-12-17"
-        },
-        {
-          "name": "Completeness Review"
-        },
-        {
-          "name": "Technical Review"
-        },
-        {
-          "name": "Final Decision"
-        }
-      ]
-    },
-    {
       "name": "Remedial Action Permit",
       "agency": "DEP",
       "division": "Contaminated Site Remediation and Redevelopment",
@@ -126,7 +104,8 @@
           "completedDate": "2026-11-20"
         },
         {
-          "name": "Technical Review"
+          "name": "Technical Review",
+          "startedDate": "2026-12-11"
         },
         {
           "name": "Final Decision"
