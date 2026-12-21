@@ -161,6 +161,10 @@ and local testing stay out of the shared feedback dataset. The widget still push
 - **Biome** handles formatting and linting, including experimental Astro file support.
 - **Astro Check** validates templates and collection types.
 - **CSpell** catches copy errors across source and documentation.
+- **Vitest** runs unit tests.
+  - Component tests can render Astro components using
+    [Astro's Container API](https://docs.astro.build/en/reference/container-reference/), parse their
+    HTML using `jsdom`, and query them using `@testing-library/dom`.
 - **Playwright** tests the production build at desktop and mobile viewports, verifying primary page
   content, image loading, local links, and safe new-tab links.
 - **`@axe-core/playwright`** asserts WCAG 2.1 A and AA rules against the built page.
