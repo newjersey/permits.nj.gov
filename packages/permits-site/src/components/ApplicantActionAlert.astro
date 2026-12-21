@@ -1,0 +1,43 @@
+---
+import type { PermitRequest } from "../models/permit";
+import type { ApplicantActionCopy } from "../schemas/projects-page";
+import { alertMessage } from "../utils/applicant-action";
+
+interface Props {
+  copy: ApplicantActionCopy;
+  agency: string;
+  request: PermitRequest;
+}
+
+const { copy, agency, request } = Astro.props;
+---
+
+<div class="usa-alert usa-alert--warning usa-alert--no-icon applicant-action-alert">
+  <div class="usa-alert__body">
+    <h3 class="usa-alert__heading">{copy.alertHeading}</h3>
+    <p class="usa-alert__text">{alertMessage({ copy, agency, request })}</p>
+  </div>
+</div>
+
+<style>
+.applicant-action-alert {
+  border: 1px solid var(--color-gold-20v);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.applicant-action-alert .usa-alert__body {
+  padding: 0.75rem 1rem;
+}
+
+.applicant-action-alert .usa-alert__heading {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.applicant-action-alert .usa-alert__text {
+  max-width: none;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+</style>

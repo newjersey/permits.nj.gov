@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { alertMessage, chipText } from "../src/utils/applicant-action";
 import { projectsPage } from "./helpers/content";
 import { projects } from "./helpers/projects";
 
@@ -49,6 +50,36 @@ for (const project of projects) {
         .getByRole("article")
         .getByRole("heading", { level: 2 });
       await expect(cardNames).toHaveText(shownNames);
+    });
+
+    test("shows the applicant action chip only when permits are waiting", async ({ page }) => {
+      const header = page.getByRole("region", { name: project.name });
+      const chip = header.locator(".applicant-action-chip");
+      const count = project.waitingOnApplicantCount;
+      if (count === 0) {
+        await expect(chip).toHaveCount(0);
+      } else {
+        await expect(chip).toHaveText(chipText(projectsPage.applicantAction, count));
+      }
+    });
+
+    test("shows an applicant action alert on each waiting permit", async ({ page }) => {
+      const copy = projectsPage.applicantAction;
+      const cards = page.getByRole("region", { name: "Permits" }).getByRole("article");
+      for (const [index, permit] of project.permits.entries()) {
+        const card = cards.nth(index);
+        const heading = card.getByRole("heading", { level: 3, name: copy.alertHeading });
+        const request = permit.openRequest;
+        if (!request) {
+          await expect(heading).toHaveCount(0);
+          continue;
+        }
+        await expect(heading).toBeVisible();
+        await expect(
+          card.getByText(alertMessage({ copy, agency: permit.agency, request })),
+        ).toBeVisible();
+        await expect(card.getByText(permit.status, { exact: true })).toBeVisible();
+      }
     });
 
     test("keeps the project page within the viewport", async ({ page }) => {

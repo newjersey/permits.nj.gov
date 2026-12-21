@@ -3,11 +3,18 @@ import { toIsoDate } from "../utils/date.ts";
 import { PERMIT_STATUSES, type PermitStatus } from "../utils/permits.ts";
 
 type PermitStepInput = NonNullable<PermitInput["steps"]>[number];
+type PermitRequestInput = NonNullable<PermitInput["requests"]>[number];
 
 export interface PermitStep {
   name: string;
   startedDate?: Date;
   completedDate?: Date;
+}
+
+export interface PermitRequest {
+  step: string;
+  sentDate?: Date;
+  responseDate?: Date;
 }
 
 export type StepState = "completed" | "active" | "pending";
@@ -26,6 +33,18 @@ const writeStep = ({ name, startedDate, completedDate }: PermitStep): PermitStep
   ...(completedDate && { completedDate: toIsoDate(completedDate) }),
 });
 
+const parseRequest = ({ step, sentDate, responseDate }: PermitRequestInput): PermitRequest => ({
+  step,
+  sentDate: parseDate(sentDate),
+  responseDate: parseDate(responseDate),
+});
+
+const writeRequest = ({ step, sentDate, responseDate }: PermitRequest): PermitRequestInput => ({
+  step,
+  ...(sentDate && { sentDate: toIsoDate(sentDate) }),
+  ...(responseDate && { responseDate: toIsoDate(responseDate) }),
+});
+
 export class Permit {
   name: string;
   agency: PermitInput["agency"];
@@ -33,6 +52,7 @@ export class Permit {
   depActivityNumber?: string;
   status: PermitStatus;
   steps?: PermitStep[];
+  requests?: PermitRequest[];
 
   constructor(data: PermitInput) {
     this.name = data.name;
@@ -41,10 +61,16 @@ export class Permit {
     this.depActivityNumber = data.depActivityNumber;
     this.status = data.status;
     this.steps = data.steps?.map(parseStep);
+    this.requests = data.requests?.map(parseRequest);
   }
 
   get isVisible() {
     return PERMIT_STATUSES[this.status].showOnDashboard;
+  }
+
+  get openRequest(): PermitRequest | undefined {
+    if (this.status !== "In Review") return undefined;
+    return this.requests?.findLast((request) => !request.responseDate);
   }
 
   stepState(step: PermitStep): { state: StepState; date: Date | undefined } {
@@ -61,6 +87,7 @@ export class Permit {
       ...(this.depActivityNumber !== undefined && { depActivityNumber: this.depActivityNumber }),
       status: this.status,
       ...(this.steps && { steps: this.steps.map(writeStep) }),
+      ...(this.requests && { requests: this.requests.map(writeRequest) }),
     };
   }
 }

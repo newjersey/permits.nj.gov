@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
+import type { ApplicantActionCopy } from "../../src/schemas/projects-page";
 
 const contentDir = new URL("../../src/content/", import.meta.url);
 
@@ -34,6 +35,7 @@ export const projectsPage = readContent<{
   proposedByLabel: string;
   locationLabel: string;
   headers: { county: string };
+  applicantAction: ApplicantActionCopy;
 }>("projects-page/page.json");
 
 export const siteFooter = readContent<{ siteName: string }>("components/site-footer.json");

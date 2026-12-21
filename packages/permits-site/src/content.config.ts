@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { projectSchema } from "./schemas/project";
+import { applicantActionCopySchema } from "./schemas/projects-page";
 import { withMarkdownBodies } from "./utils/markdown";
 
 const linkSchema = z.object({
@@ -167,6 +168,7 @@ const projectsPage = defineCollection({
     }),
     proposedByLabel: z.string().min(1),
     locationLabel: z.string().min(1),
+    applicantAction: applicantActionCopySchema,
   }),
 });
 
