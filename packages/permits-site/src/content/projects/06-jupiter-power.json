@@ -87,7 +87,10 @@
         }
       ],
       "requests": [
-      { "step": "Technical Review", "sentDate": "2026-12-17" }
+        {
+          "step": "Technical Review",
+          "sentDate": "2026-12-17"
+        }
       ]
     },
     {
@@ -114,8 +117,11 @@
           "name": "Final Decision"
         }
       ],
-       "requests": [
-      { "step": "Technical Review", "sentDate": "2026-12-17" }
+      "requests": [
+        {
+          "step": "Technical Review",
+          "sentDate": "2026-12-17"
+        }
       ]
     }
   ]
