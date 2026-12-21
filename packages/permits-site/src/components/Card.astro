@@ -1,6 +1,5 @@
 ---
 import ArrowRightIcon from "../assets/icons/arrow-right.svg";
-import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
   title: string;
@@ -26,6 +25,7 @@ const {
   class: className,
 } = Astro.props;
 const Heading = `h${headingLevel}` as const;
+const newTab = cta?.href.startsWith("http") ?? false;
 ---
 
 <li class={className}>
@@ -36,15 +36,17 @@ const Heading = `h${headingLevel}` as const;
     {body && <div class="card-body" set:html={body} />}
     <slot />
     {cta && (
-      <ExternalLink
+      <a
         class="usa-button button-with-icon card-button"
         href={cta.href}
-        newTab={cta.href.startsWith("http")}
+        target={newTab ? "_blank" : undefined}
+        rel={newTab ? "noopener noreferrer" : undefined}
       >
+        {newTab && <span class="usa-sr-only">External, opens in a new tab. </span>}
         {cta.label}
         <span class="usa-sr-only">: {title}</span>
         <ArrowRightIcon />
-      </ExternalLink>
+      </a>
     )}
   </div>
 </li>

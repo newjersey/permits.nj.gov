@@ -4,7 +4,6 @@ import { Image } from "astro:assets";
 import ArrowRightIcon from "../assets/icons/arrow-right.svg";
 import backgroundImage from "../assets/images/cta-card.png";
 import { slugify } from "../utils/slugify";
-import ExternalLink from "./ExternalLink.astro";
 import Heading from "./Heading.astro";
 
 type Link = { label: string; href: string };
@@ -23,6 +22,7 @@ const { headingLevel = 2, large = false, id } = Astro.props;
 const content = Astro.props.content;
 const cta = Astro.props.content ? Astro.props.content.cta : Astro.props.cta;
 const headingId = content ? (id ?? slugify(content.title)) : id;
+const newTab = cta.href.startsWith("http");
 ---
 
 <div class="cta-banner">
@@ -48,14 +48,16 @@ const headingId = content ? (id ?? slugify(content.title)) : id;
     )}
     {content?.body && <div class="cta-banner-body" set:html={content.body} />}
     <slot />
-    <ExternalLink
+    <a
       class="usa-button primary-button button-with-icon cta-banner-button"
       href={cta.href}
-      newTab={cta.href.startsWith("http")}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener noreferrer" : undefined}
     >
+      {newTab && <span class="usa-sr-only">External, opens in a new tab. </span>}
       {cta.label}
       <slot name="icon"><ArrowRightIcon /></slot>
-    </ExternalLink>
+    </a>
     {content?.disclaimer && <p class="cta-banner-disclaimer">{content.disclaimer}</p>}
   </div>
 </div>

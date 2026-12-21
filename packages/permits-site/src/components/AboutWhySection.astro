@@ -3,8 +3,8 @@ import type { CollectionEntry } from "astro:content";
 
 import Card from "./Card.astro";
 import CardContainer from "./CardContainer.astro";
-import ExternalLink from "./ExternalLink.astro";
 import Heading from "./Heading.astro";
+import InlineExternalLink from "./InlineExternalLink.astro";
 
 type Props = CollectionEntry<"aboutPage">["data"]["why"];
 
@@ -16,7 +16,7 @@ const { title, eo5Paragraph, paragraph, goalsTitle, goals } = Astro.props;
     <Heading level={2} id="why-title">{title}</Heading>
     <p class="usa-prose why-body">
       {eo5Paragraph.before}
-      <ExternalLink href={eo5Paragraph.linkHref} newTab>{eo5Paragraph.linkLabel}</ExternalLink>
+      <InlineExternalLink href={eo5Paragraph.linkHref}>{eo5Paragraph.linkLabel}</InlineExternalLink>
       {eo5Paragraph.after}
     </p>
     <p class="usa-prose why-body">{paragraph}</p>

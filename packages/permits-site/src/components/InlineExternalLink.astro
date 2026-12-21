@@ -1,0 +1,15 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+{/*
+  biome-ignore lint/a11y/useAnchorContent: False positive Biome error,
+  it can't tell that "accessible content" will be provided by `slot`.
+*/}
+<a href={href} class="usa-link usa-link--external" target="_blank" rel="noopener noreferrer">
+  <slot />
+</a>

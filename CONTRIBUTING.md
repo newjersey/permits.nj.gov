@@ -75,8 +75,8 @@ package. Put truly global tokens and compatibility rules in
 `packages/permits-site/src/styles/global.css`; keep component-specific rules in scoped component styles.
 
 Preserve keyboard access, visible focus, responsive behavior, heading order, and sufficient color
-contrast. New-tab links must use `rel="noopener"` and include accessible new-tab text; use
-`ExternalLink.astro` for this behavior.
+contrast. New-tab links must use `rel="noopener noreferrer"` and include accessible new-tab text;
+use `InlineExternalLink.astro` for external links in page text.
 
 ## Dependencies
 
