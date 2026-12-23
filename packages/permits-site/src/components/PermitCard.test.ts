@@ -60,7 +60,9 @@ describe(PermitCard, () => {
       expect(activityNumberContainer).not.toBeNull();
       expect(agencyLineText).toContain(permit.depActivityNumber);
       expect(screenReaderTextContainer).not.toBeNull();
-      expect(screenReaderText).toBe("Activity number");
+      // Note that the element includes a trailing space because Astro's default `compressHTML: jsx`
+      // setting incorrectly removes spacing between the usa-sr-only span and the activity number
+      expect(screenReaderText).toBe("Activity number ");
     });
 
     it("omits the activity number and relevant containers when an activity number is not present", async () => {
@@ -75,6 +77,28 @@ describe(PermitCard, () => {
 
       expect(activityNumberContainer).toBeNull();
       expect(screenReaderTextContainer).toBeNull();
+    });
+
+    it("gives a clean info-line when the activity number is present", async () => {
+      const permit = buildPermit({ depActivityNumber: "LUP260001" });
+      const permitCard = await renderAstroComponent(PermitCard, {
+        props: { permit, activityNumberLabel: "Activity number" },
+      });
+
+      const agencyLine = permitCard.querySelector(".permit-card__agency");
+      expect(agencyLine?.textContent).toBe(
+        "DEP · Watershed & Land Management · Activity number LUP260001",
+      );
+    });
+
+    it("gives a clean info-line when the activity number is not present", async () => {
+      const permit = buildPermit({ depActivityNumber: undefined });
+      const permitCard = await renderAstroComponent(PermitCard, {
+        props: { permit, activityNumberLabel: "Activity number" },
+      });
+
+      const agencyLine = permitCard.querySelector(".permit-card__agency");
+      expect(agencyLine?.textContent).toBe("DEP · Watershed & Land Management");
     });
   });
 
