@@ -182,8 +182,8 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  svgo>css-select: ^7.0.0
-  svgo>css-what: ^8.1.0
+  svgo>css-select: 7.0.0
+  svgo>css-what: 8.1.0
 
 packageExtensionsChecksum: sha256-QRbB427jafr2uug/EWFsqEu7c3tQtQOSJcLU8vaXoEA=
 
