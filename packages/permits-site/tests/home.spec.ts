@@ -37,6 +37,7 @@ test("renders the complete home page", async ({ page }) => {
   for (let index = 0; index < (await images.count()); index += 1) {
     const image = images.nth(index);
     await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
     await image.evaluate(async (element) => {
       if (element instanceof HTMLImageElement) {
         await element.decode();
