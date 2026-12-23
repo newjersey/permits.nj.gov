@@ -44,11 +44,11 @@ describe(PermitCard, () => {
     });
   });
 
-  describe("depActivityNumber", () => {
-    it("adds the DEP activity number along with screen reader text when a DEP activity number is present", async () => {
+  describe("activity number", () => {
+    it("adds the activity number along with screen reader text when an activity number is present", async () => {
       const permit = buildPermit();
       const permitCard = await renderAstroComponent(PermitCard, {
-        props: { permit, activityNumberLabel: "DEP activity number" },
+        props: { permit, activityNumberLabel: "Activity number" },
       });
 
       const activityNumberContainer = permitCard.querySelector(".permit-card__activity-number");
@@ -60,13 +60,13 @@ describe(PermitCard, () => {
       expect(activityNumberContainer).not.toBeNull();
       expect(agencyLineText).toContain(permit.depActivityNumber);
       expect(screenReaderTextContainer).not.toBeNull();
-      expect(screenReaderText).toBe("DEP activity number ");
+      expect(screenReaderText).toBe("Activity number");
     });
 
-    it("omits the DEP activity number and relevant containers when a DEP activity number is not present", async () => {
+    it("omits the activity number and relevant containers when an activity number is not present", async () => {
       const permit = buildPermit({ depActivityNumber: undefined });
       const permitCard = await renderAstroComponent(PermitCard, {
-        props: { permit, activityNumberLabel: "DEP activity number" },
+        props: { permit, activityNumberLabel: "Activity number" },
       });
 
       const activityNumberContainer = permitCard.querySelector(".permit-card__activity-number");
@@ -78,23 +78,27 @@ describe(PermitCard, () => {
     });
   });
 
-  it("uses the step-state 'Received' for completed 'Application' permit steps", async () => {
-    const permit = buildPermit({
-      steps: [{ name: "Application", startedDate: "2025-01-01", completedDate: "2025-02-02" }],
+  describe("step state", () => {
+    it("uses the step-state 'Received' for completed 'Application' permit steps", async () => {
+      const permit = buildPermit({
+        steps: [{ name: "Application", startedDate: "2025-01-01", completedDate: "2025-02-02" }],
+      });
+      const permitCard = await renderAstroComponent(PermitCard, { props: { permit } });
+      const stepInfoList = permitCard.querySelectorAll(".permit-step__date");
+      expect(stepInfoList).toHaveLength(1);
+      expect(stepInfoList[0]?.textContent).toBe("Received Feb 2, 2025");
     });
-    const permitCard = await renderAstroComponent(PermitCard, { props: { permit } });
-    const stepInfoList = permitCard.querySelectorAll(".permit-step__date");
-    expect(stepInfoList).toHaveLength(1);
-    expect(stepInfoList[0]?.textContent).toBe("Received Feb 2, 2025");
-  });
 
-  it("uses the step-state 'Completed' for any other type of completed permit steps", async () => {
-    const permit = buildPermit({
-      steps: [{ name: "Technical Review", startedDate: "2025-01-01", completedDate: "2025-02-02" }],
+    it("uses the step-state 'Completed' for any other type of completed permit steps", async () => {
+      const permit = buildPermit({
+        steps: [
+          { name: "Technical Review", startedDate: "2025-01-01", completedDate: "2025-02-02" },
+        ],
+      });
+      const permitCard = await renderAstroComponent(PermitCard, { props: { permit } });
+      const stepInfoList = permitCard.querySelectorAll(".permit-step__date");
+      expect(stepInfoList).toHaveLength(1);
+      expect(stepInfoList[0]?.textContent).toBe("Completed Feb 2, 2025");
     });
-    const permitCard = await renderAstroComponent(PermitCard, { props: { permit } });
-    const stepInfoList = permitCard.querySelectorAll(".permit-step__date");
-    expect(stepInfoList).toHaveLength(1);
-    expect(stepInfoList[0]?.textContent).toBe("Completed Feb 2, 2025");
   });
 });

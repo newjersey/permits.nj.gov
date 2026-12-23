@@ -12,7 +12,7 @@
   },
   "proposedByLabel": "Proposed by",
   "locationLabel": "Location",
-  "activityNumberLabel": "DEP activity number",
+  "activityNumberLabel": "Activity number",
   "applicantAction": {
     "chipOne": "1 permit waiting on applicant",
     "chipMany": "{count} permits waiting on applicant",
