@@ -7,11 +7,12 @@ import ApplicantActionAlert from "./ApplicantActionAlert.astro";
 
 interface Props {
   permit: Permit;
+  activityNumberLabel: string;
   applicantActionCopy: ApplicantActionCopy;
 }
 
-const { permit, applicantActionCopy } = Astro.props;
-const { name, agency, division, status, steps, openRequest } = permit;
+const { permit, activityNumberLabel, applicantActionCopy } = Astro.props;
+const { name, agency, division, depActivityNumber, status, steps, openRequest } = permit;
 
 const statusTokens: Record<PermitStatus, string> = {
   "Pre-Application": "on-hold",
@@ -48,7 +49,18 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
   <div class="permit-card__header">
     <div class="permit-card__title-group">
       <h2 class="permit-card__name">{name}</h2>
-      <p class="permit-card__agency">{division ? `${agency} · ${division}` : agency}</p>
+      <p class="permit-card__agency">
+        {division ? `${agency} · ${division}` : agency}
+        {depActivityNumber && (
+          <>
+            {" · "}
+            <span class="permit-card__activity-number">
+              <span class="usa-sr-only">{activityNumberLabel} </span>
+              {depActivityNumber}
+            </span>
+          </>
+        )}
+      </p>
     </div>
     <span class="permit-badge" style={`background:${badgeBg};color:${badgeText};`}>{status}</span>
   </div>
@@ -124,6 +136,10 @@ const hasSteps = Array.isArray(steps) && steps.length > 0;
   line-height: 1.5;
   color: var(--color-gray-60);
   margin: 0;
+}
+
+.permit-card__activity-number {
+  white-space: nowrap;
 }
 
 .permit-badge {
