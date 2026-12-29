@@ -27,7 +27,7 @@
     "clean": "pnpm --filter @newjersey/permits-site clean",
     "import:dep": "node packages/permits-site/scripts/dep-import/index.ts",
     "test:accessibility:install": "pnpm --recursive --workspace-concurrency=1 --if-present run test:accessibility:install",
-    "test:accessibility": "pnpm --recursive --workspace-concurrency=1 --if-present run test:accessibility",
+    "test:accessibility": "pnpm test:accessibility:install && pnpm --recursive --workspace-concurrency=1 --if-present run test:accessibility",
     "test:browser": "pnpm test:accessibility",
     "typecheck": "pnpm --recursive --if-present run typecheck",
     "format": "biome format --write .",
