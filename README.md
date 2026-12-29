@@ -13,7 +13,8 @@ system.
 
 ## Environments
 
-AWS Amplify builds and publishes the site on every push. Each branch is linked to one environment:
+AWS Amplify builds and publishes the site on every push to `main`, and will create a new environment for
+every pull request pointed at `main`. Each branch is linked to one environment:
 
 | Branch    | Environment | URL                                                      |
 | --------- | ----------- | -------------------------------------------------------- |
@@ -43,8 +44,21 @@ Amplify picks up the push and deploys to production; verify the change on
 `--ff-only` is deliberate. If `release` has drifted from `main`, the merge fails instead of creating a
 merge commit, which is the signal to stop and reconcile the branches by hand.
 
-Pushing to `release` also auto-creates a git tag (patch bump by default). Include `#minor` or
-`#major` in a commit message on `release` to bump differently.
+Pushing to `release` runs [semantic-release](https://semantic-release.gitbook.io/), which tags the
+commit and publishes a GitHub release with generated notes. Versions use `vYEAR.MINOR.PATCH`, and
+the largest bump among the commits since the last release wins (see `.releaserc.json`):
+
+| Commit                                                        | Bump  |
+| ------------------------------------------------------------- | ----- |
+| `chore(year): ...`                                            | Year  |
+| `feat: ...`, or any breaking change (`!`, `BREAKING CHANGE:`) | Minor |
+| Anything else, including commits without a type               | Patch |
+
+The year does not advance on its own. At the start of each year, merge a `chore(year): start YYYY`
+commit to `main` before the first release. Breaking changes bump the minor version so that the year only changes deliberately.
+
+If the **Tag Release** workflow fails, follow the instructions in its run summary, then use
+**Re-run failed jobs**.
 
 ## Getting started
 
