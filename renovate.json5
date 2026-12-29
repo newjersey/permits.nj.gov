@@ -43,6 +43,16 @@
       allowedVersions: ">=24 <25",
     },
     {
+      // semantic-release 26 requires Node.js 26; raise this with the Node.js range above.
+      matchPackageNames: ["semantic-release"],
+      allowedVersions: "<26",
+    },
+    {
+      // Preset 10 requires conventional-changelog-writer 9; semantic-release 25 bundles writer 8.
+      matchPackageNames: ["conventional-changelog-conventionalcommits"],
+      allowedVersions: "<10",
+    },
+    {
       // Keep Astro core, integrations, and tooling compatible.
       groupName: "Astro ecosystem",
       matchPackageNames: ["astro", "/^@astrojs\\//", "satteri"],
