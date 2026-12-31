@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# Validate the commit subject against Conventional Commits plus a Linear ticket.
+# Format: <type>[(scope)][!]: [PRMT-<number>] <description>
+# Types match the release notes sections in .releaserc.json.
+
+COMMIT_MSG_FILE="$1"
+
+# Check only the subject: the first line that is not blank or a git comment.
+SUBJECT=$(grep -v -e '^#' -e '^[[:space:]]*$' "$COMMIT_MSG_FILE" | head -n 1)
+
+# Let git-generated merge, revert, and autosquash messages through.
+case "$SUBJECT" in
+  "Merge "* | "Revert \""* | "fixup! "* | "squash! "* | "amend! "*) exit 0 ;;
+esac
+
+TYPES="build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test"
+COMMIT_MSG_REGEX="^($TYPES)(\([a-z0-9-]+\))?!?: \[PRMT-[0-9]+\] [^[:space:]].*$"
+
+if ! printf '%s\n' "$SUBJECT" | grep -Eq "$COMMIT_MSG_REGEX"; then
+  echo "❌ Commit message does not match the required format!"
+  echo "❌ Received: '$SUBJECT'"
+  echo "❌ Expected: '<type>[(scope)][!]: [PRMT-<ticket number>] <message>'"
+  echo "❌ Types:    $(echo "$TYPES" | sed 's/|/, /g')"
+  echo "❌ Example:  'feat: [PRMT-123] new feature added'"
+  echo "---- To bypass this check, pass '--no-verify' to git commit."
+  exit 1
+fi
+
+exit 0
